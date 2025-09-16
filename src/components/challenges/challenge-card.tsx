@@ -9,25 +9,21 @@ import type { Challenge } from '@/lib/types';
 import { revalidatePath } from 'next/cache';
 
 async function handleJoin() {
-    'use server';
     // In a real app, you would update the user's challenge status in the database here.
     revalidatePath('/challenges');
 }
 
 async function handleAddProgress() {
-    'use server';
     // In a real app, you would update the user's challenge progress in the database here.
     revalidatePath('/challenges');
 }
 
 async function handleSubtractProgress() {
-    'use server';
     // In a real app, you would update the user's challenge progress in the database here.
     revalidatePath('/challenges');
 }
 
 async function handleShare() {
-    'use server';
     // In a real app, you would create a new post in the social feed here.
     revalidatePath('/challenges');
 }
