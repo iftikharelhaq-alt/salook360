@@ -15,16 +15,19 @@ export async function ChallengeCard({ challenge }: { challenge: Challenge }) {
 
   const handleJoin = async () => {
     'use server';
+    // In a real app, you would update the user's challenge status in the database here.
     revalidatePath('/challenges');
   };
 
   const handleProgress = async (amount: number) => {
     'use server';
+     // In a real app, you would update the user's challenge progress in the database here.
     revalidatePath('/challenges');
   };
 
   const handleShare = async () => {
     'use server';
+    // In a real app, you would create a new post in the social feed here.
     revalidatePath('/challenges');
   }
 
@@ -58,12 +61,18 @@ export async function ChallengeCard({ challenge }: { challenge: Challenge }) {
             <CardFooter className="flex gap-2">
                 {!isCompleted ? (
                     <>
-                        <form action={() => handleProgress(-1)}>
+                        <form action={async () => {
+                          'use server';
+                          await handleProgress(-1);
+                        }}>
                           <Button variant="outline" size="icon" disabled={progress === 0}>
                               <Minus className="h-4 w-4" />
                           </Button>
                         </form>
-                        <form action={() => handleProgress(1)} className="flex-1">
+                        <form action={async () => {
+                          'use server';
+                          await handleProgress(1);
+                        }} className="flex-1">
                           <Button variant="outline" className="w-full">
                               <Plus className="mr-2 h-4 w-4" /> Add Progress
                           </Button>
