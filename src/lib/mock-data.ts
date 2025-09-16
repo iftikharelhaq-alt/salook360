@@ -88,6 +88,21 @@ export const mockRoutines: Routine[] = [
     ],
   },
   {
+    id: '4',
+    title: 'Water Intake',
+    pillar: 'Fitness',
+    steps: [
+      { id: '4-1', text: 'Glass 1', completed: true },
+      { id: '4-2', text: 'Glass 2', completed: true },
+      { id: '4-3', text: 'Glass 3', completed: false },
+      { id: '4-4', text: 'Glass 4', completed: false },
+      { id: '4-5', text: 'Glass 5', completed: false },
+      { id: '4-6', text: 'Glass 6', completed: false },
+      { id: '4-7', text: 'Glass 7', completed: false },
+      { id: '4-8', text: 'Glass 8', completed: false },
+    ]
+  },
+  {
     id: '2',
     title: 'Daily Steps Goal',
     pillar: 'Fitness',
