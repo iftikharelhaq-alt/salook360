@@ -5,7 +5,7 @@ import { Routines } from "./routines";
 import Logo from "../logo";
 import { mockRoutines } from "@/lib/mock-data";
 import { Card } from "../ui/card";
-import { BookCopy, Dumbbell, Hand, Search, BookOpenCheck, ShieldCheck } from "lucide-react";
+import { BookCopy, Dumbbell, Hand, Search, BookOpenCheck, ShieldCheck, HeartPulse, Salad } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 import { WaterIntakeCard } from "./water-intake-card";
 
@@ -71,6 +71,28 @@ export function DashboardView() {
                 <TabsContent value="fitness" className="space-y-4">
                     {waterRoutine && <WaterIntakeCard routine={waterRoutine} />}
                     <Routines routines={fitnessRoutines} pillar="Fitness" />
+                    <Link href="#">
+                        <Card className="flex items-center p-4 gap-4 hover:bg-primary/5 transition-colors">
+                            <div className="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
+                                <HeartPulse className="h-6 w-6 text-blue-600" />
+                            </div>
+                            <div>
+                                <h3 className="font-headline text-lg text-primary">Light Workout</h3>
+                                <p className="text-sm text-muted-foreground">Quick exercises to stay active.</p>
+                            </div>
+                        </Card>
+                    </Link>
+                     <Link href="#">
+                        <Card className="flex items-center p-4 gap-4 hover:bg-primary/5 transition-colors">
+                            <div className="p-3 bg-green-100 dark:bg-green-900/30 rounded-lg">
+                                <Salad className="h-6 w-6 text-green-600" />
+                            </div>
+                            <div>
+                                <h3 className="font-headline text-lg text-primary">Healthy Diet</h3>
+                                <p className="text-sm text-muted-foreground">Tips and recipes for a balanced diet.</p>
+                            </div>
+                        </Card>
+                    </Link>
                 </TabsContent>
                 <TabsContent value="focus" className="space-y-4">
                     <Routines routines={focusRoutines} pillar="Focus" />
