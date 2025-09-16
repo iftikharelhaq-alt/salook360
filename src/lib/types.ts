@@ -55,5 +55,5 @@ export type Challenge = {
   category: ChallengeCategory;
   goal: number;
   unit: string;
-  icon: string; // Changed from React.ElementType to string
+  icon: string;
 };

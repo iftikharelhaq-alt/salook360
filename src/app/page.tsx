@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useState, useRef } from 'react';
-import { LayoutDashboard, Users, User, ShoppingBag, Menu } from 'lucide-react';
+import { LayoutDashboard, Users, User, ShoppingBag, Menu, ClipboardList } from 'lucide-react';
 
 import { DashboardView } from '@/components/dashboard/dashboard-view';
 import { SocialHubView } from '@/components/social/social-hub-view';
@@ -27,8 +27,9 @@ import {
 } from "@/components/ui/sheet";
 import { RoutineForm } from '@/components/dashboard/routine-form';
 import Logo from '@/components/logo';
+import { RoutinesView } from '@/components/routines/routines-view';
 
-type ActiveView = 'dashboard' | 'social' | 'profile' | 'store';
+type ActiveView = 'dashboard' | 'routines' | 'social' | 'profile' | 'store';
 
 export default function Home() {
   const [activeView, setActiveView] = useState<ActiveView>('dashboard');
@@ -38,84 +39,78 @@ export default function Home() {
 
 
   const renderHeader = () => {
+    const defaultHeader = (
+        <header className="p-4 md:p-6 flex items-center justify-between sticky top-0 bg-background/80 backdrop-blur-sm z-10 border-b">
+            <div>
+                <h1 className="text-2xl font-bold text-foreground">Hello,</h1>
+                <p className="text-3xl font-headline text-primary">Sincere Seeker</p>
+            </div>
+            <Sheet open={isMenuOpen} onOpenChange={setMenuOpen}>
+                <SheetTrigger asChild>
+                    <Button variant="ghost" size="icon">
+                        <Menu className="h-6 w-6" />
+                    </Button>
+                </SheetTrigger>
+                <SheetPortal container={mainContainerRef.current}>
+                  <SheetContent side="left">
+                      <SheetHeader>
+                          <SheetTitle className="font-headline">Menu</SheetTitle>
+                      </SheetHeader>
+                      <div className="grid gap-4 py-4">
+                          <Button variant="ghost" className="justify-start gap-3" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
+                              <User /> Profile
+                          </Button>
+                          <Button variant="ghost" className="justify-start gap-3" onClick={() => {setActiveView('store'); setMenuOpen(false);}}>
+                              <ShoppingBag /> Store
+                          </Button>
+                      </div>
+                  </SheetContent>
+                </SheetPortal>
+            </Sheet>
+        </header>
+    );
+
+    const centeredHeader = (title: string) => (
+        <header className="sticky top-0 bg-background/80 backdrop-blur-sm z-10 p-4 border-b flex justify-between items-center">
+            <h1 className="text-2xl font-headline font-bold text-primary text-center flex-1">
+                {title}
+            </h1>
+             <Sheet open={isMenuOpen} onOpenChange={setMenuOpen}>
+                <SheetTrigger asChild>
+                    <Button variant="ghost" size="icon">
+                        <Menu className="h-6 w-6" />
+                    </Button>
+                </SheetTrigger>
+                <SheetPortal container={mainContainerRef.current}>
+                  <SheetContent side="left">
+                      <SheetHeader>
+                          <SheetTitle className="font-headline">Menu</SheetTitle>
+                      </SheetHeader>
+                      <div className="grid gap-4 py-4">
+                          <Button variant="ghost" className="justify-start gap-3" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
+                              <User /> Profile
+                          </Button>
+                          <Button variant="ghost" className="justify-start gap-3" onClick={() => {setActiveView('store'); setMenuOpen(false);}}>
+                              <ShoppingBag /> Store
+                          </Button>
+                      </div>
+                  </SheetContent>
+                </SheetPortal>
+            </Sheet>
+        </header>
+    );
+    
     switch (activeView) {
         case 'dashboard':
-            return (
-                <header className="p-4 md:p-6 flex items-center justify-between sticky top-0 bg-background/80 backdrop-blur-sm z-10 border-b">
-                    <div>
-                        <h1 className="text-2xl font-bold text-foreground">Hello,</h1>
-                        <p className="text-3xl font-headline text-primary">Sincere Seeker</p>
-                    </div>
-                    <Sheet open={isMenuOpen} onOpenChange={setMenuOpen}>
-                        <SheetTrigger asChild>
-                            <Button variant="ghost" size="icon">
-                                <Menu className="h-6 w-6" />
-                            </Button>
-                        </SheetTrigger>
-                        <SheetPortal container={mainContainerRef.current}>
-                          <SheetContent side="left">
-                              <SheetHeader>
-                                  <SheetTitle className="font-headline">Menu</SheetTitle>
-                              </SheetHeader>
-                              <div className="grid gap-4 py-4">
-                                  <Button variant="ghost" className="justify-start gap-3" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
-                                      <User /> Profile
-                                  </Button>
-                                  <Button variant="ghost" className="justify-start gap-3" onClick={() => {setActiveView('store'); setMenuOpen(false);}}>
-                                      <ShoppingBag /> Store
-                                  </Button>
-                              </div>
-                          </SheetContent>
-                        </SheetPortal>
-                    </Sheet>
-                </header>
-            );
+            return defaultHeader;
+        case 'routines':
+            return centeredHeader("My Routines");
         case 'social':
-             return (
-                <header className="sticky top-0 bg-background/80 backdrop-blur-sm z-10 p-4 border-b flex justify-between items-center">
-                    <h1 className="text-2xl font-headline font-bold text-primary text-center flex-1">
-                        Social Hub
-                    </h1>
-                     <Sheet open={isMenuOpen} onOpenChange={setMenuOpen}>
-                        <SheetTrigger asChild>
-                            <Button variant="ghost" size="icon">
-                                <Menu className="h-6 w-6" />
-                            </Button>
-                        </SheetTrigger>
-                        <SheetPortal container={mainContainerRef.current}>
-                          <SheetContent side="left">
-                              <SheetHeader>
-                                  <SheetTitle className="font-headline">Menu</SheetTitle>
-                              </SheetHeader>
-                              <div className="grid gap-4 py-4">
-                                  <Button variant="ghost" className="justify-start gap-3" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
-                                      <User /> Profile
-                                  </Button>
-                                  <Button variant="ghost" className="justify-start gap-3" onClick={() => {setActiveView('store'); setMenuOpen(false);}}>
-                                      <ShoppingBag /> Store
-                                  </Button>
-                              </div>
-                          </SheetContent>
-                        </SheetPortal>
-                    </Sheet>
-                </header>
-            );
+             return centeredHeader("Social Hub");
         case 'profile':
-            return (
-                 <header className="sticky top-0 bg-background/80 backdrop-blur-sm z-10 p-4 border-b">
-                    <h1 className="text-2xl font-headline font-bold text-primary text-center">
-                        My Profile
-                    </h1>
-                </header>
-            );
+            return centeredHeader("My Profile");
         case 'store':
-             return (
-                <header className="sticky top-0 bg-background/80 backdrop-blur-sm z-10 p-4 border-b">
-                    <h1 className="text-2xl font-headline font-bold text-primary text-center">
-                        Store
-                    </h1>
-                </header>
-            );
+             return centeredHeader("Store");
         default:
              return null;
     }
@@ -125,6 +120,8 @@ export default function Home() {
     switch (activeView) {
       case 'dashboard':
         return <DashboardView header={renderHeader()} />;
+      case 'routines':
+        return <RoutinesView header={renderHeader()} />;
       case 'social':
         return <SocialHubView header={renderHeader()} />;
       case 'profile':
@@ -156,8 +153,9 @@ export default function Home() {
       </main>
 
       <footer className="h-20 bg-card border-t shadow-inner">
-        <div className="grid grid-cols-3 h-full items-center">
+        <div className="grid grid-cols-4 h-full items-center">
             <NavButton view="dashboard" icon={LayoutDashboard} label="Dashboard" />
+            <NavButton view="routines" icon={ClipboardList} label="My Routines" />
             
             <div className="flex justify-center items-center h-full">
                 <Button 
