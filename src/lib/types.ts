@@ -1,4 +1,5 @@
 
+
 export type Pillar = 'Faith' | 'Fitness' | 'Focus';
 
 export type Step = {
@@ -54,5 +55,5 @@ export type Challenge = {
   category: ChallengeCategory;
   goal: number;
   unit: string;
-  icon: React.ElementType;
+  icon: string; // Changed from React.ElementType to string
 };

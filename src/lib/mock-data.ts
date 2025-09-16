@@ -1,7 +1,7 @@
 
 import type { Routine, Post, User, Pillar, Challenge, ChallengeCategory } from './types';
 import { HandHeart, Smile, BookOpen, Users } from 'lucide-react';
-
+import type { LucideIcon } from 'lucide-react';
 
 export const mockUsers: User[] = [
     { id: 'u1', name: 'Aisha Ahmed', avatarUrl: 'https://picsum.photos/seed/avatar1/100/100' },
@@ -168,6 +168,13 @@ export const mockFeed: Post[] = [
     },
 ];
 
+export const challengeIcons: { [key: string]: LucideIcon } = {
+    Smile,
+    HandHeart,
+    BookOpen,
+    Users
+};
+
 export const mockChallenges: Challenge[] = [
     {
         id: 'c1',
@@ -176,7 +183,7 @@ export const mockChallenges: Challenge[] = [
         category: 'Good Deeds',
         goal: 7,
         unit: 'days',
-        icon: Smile,
+        icon: 'Smile',
     },
     {
         id: 'c2',
@@ -185,7 +192,7 @@ export const mockChallenges: Challenge[] = [
         category: 'Good Deeds',
         goal: 1,
         unit: 'time',
-        icon: HandHeart,
+        icon: 'HandHeart',
     },
     {
         id: 'c3',
@@ -194,7 +201,7 @@ export const mockChallenges: Challenge[] = [
         category: 'Community Wellness',
         goal: 1,
         unit: 'book',
-        icon: BookOpen
+        icon: 'BookOpen'
     },
     {
         id: 'c4',
@@ -203,11 +210,11 @@ export const mockChallenges: Challenge[] = [
         category: 'Social Impact',
         goal: 1,
         unit: 'event',
-        icon: Users,
+        icon: 'Users',
     }
 ];
 
-export const challengeCategories: {title: ChallengeCategory, description: string, icon: React.ElementType, href: string}[] = [
+export const challengeCategories: {title: ChallengeCategory, description: string, icon: LucideIcon, href: string}[] = [
     {
         title: 'Good Deeds',
         description: 'Small acts, big rewards. Spread kindness every day.',

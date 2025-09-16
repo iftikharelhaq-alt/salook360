@@ -8,6 +8,7 @@ import { Progress } from '@/components/ui/progress';
 import { Share2, Plus, Minus, CheckCircle, Award } from 'lucide-react';
 import type { Challenge } from '@/lib/types';
 import { handleAddProgress, handleJoin, handleShare, handleSubtractProgress } from '@/lib/challenge-actions';
+import { challengeIcons } from '@/lib/mock-data';
 
 
 export function ChallengeCard({ challenge }: { challenge: Challenge }) {
@@ -15,7 +16,7 @@ export function ChallengeCard({ challenge }: { challenge: Challenge }) {
   const [joined, setJoined] = useState(false);
 
   const progressPercentage = (progress / challenge.goal) * 100;
-  const Icon = challenge.icon;
+  const Icon = challengeIcons[challenge.icon];
   const isCompleted = progress >= challenge.goal;
 
   const onJoin = async () => {
@@ -33,6 +34,10 @@ export function ChallengeCard({ challenge }: { challenge: Challenge }) {
     setProgress(p => Math.max(p - 1, 0));
   }
 
+
+  if (!Icon) {
+    return null;
+  }
 
   return (
     <Card className={isCompleted ? 'border-accent' : ''}>
