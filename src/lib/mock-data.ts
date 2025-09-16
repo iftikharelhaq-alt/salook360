@@ -1,6 +1,6 @@
 
 import type { Routine, Post, User, Pillar, Challenge, ChallengeCategory } from './types';
-import { HandHeart, Smile, BookOpen, Users } from 'lucide-react';
+import { HandHeart, Smile, BookOpen, Users, Droplets, Bird, Briefcase } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 export const mockUsers: User[] = [
@@ -172,7 +172,10 @@ export const challengeIcons: { [key: string]: LucideIcon } = {
     Smile,
     HandHeart,
     BookOpen,
-    Users
+    Users,
+    Droplets,
+    Bird,
+    Briefcase,
 };
 
 export const mockChallenges: Challenge[] = [
@@ -193,6 +196,42 @@ export const mockChallenges: Challenge[] = [
         goal: 1,
         unit: 'time',
         icon: 'HandHeart',
+    },
+    {
+        id: 'c5',
+        title: 'Donate Blood, Save a Life',
+        description: 'Participate in a blood donation drive or visit a local blood bank.',
+        category: 'Social Impact',
+        goal: 1,
+        unit: 'donation',
+        icon: 'Droplets'
+    },
+    {
+        id: 'c6',
+        title: 'Help a Stray Animal',
+        description: 'Provide food and water for a street animal or bird.',
+        category: 'Good Deeds',
+        goal: 1,
+        unit: 'act',
+        icon: 'Bird'
+    },
+    {
+        id: 'c7',
+        title: 'Share a Job Opportunity',
+        description: 'Help someone in your network by sharing a relevant job opening.',
+        category: 'Social Impact',
+        goal: 1,
+        unit: 'share',
+        icon: 'Briefcase',
+    },
+    {
+        id: 'c8',
+        title: 'Mentor a Job Seeker',
+        description: 'Offer to review a resume or conduct a mock interview for someone looking for a job.',
+        category: 'Community Wellness',
+        goal: 1,
+        unit: 'person',
+        icon: 'Users',
     },
     {
         id: 'c3',
@@ -234,3 +273,5 @@ export const challengeCategories: {title: ChallengeCategory, description: string
         href: '/challenges/community-wellness'
     }
 ];
+
+    
