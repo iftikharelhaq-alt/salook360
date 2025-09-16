@@ -3,24 +3,15 @@ import Link from "next/link";
 import { DailyTip } from "./daily-tip";
 import { Routines } from "./routines";
 import Logo from "../logo";
-import { mockRoutines, mockTemplates } from "@/lib/mock-data";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card";
-import { BookCopy, CheckCircle2, Dumbbell, Hand, PlusCircle } from "lucide-react";
-import { Button } from "../ui/button";
+import { mockRoutines } from "@/lib/mock-data";
+import { Card } from "../ui/card";
+import { BookCopy, Dumbbell, Hand, Search } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
-import { Pillar } from "@/lib/types";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "../ui/carousel";
 
 export function DashboardView() {
   const faithRoutines = mockRoutines.filter(r => r.pillar === 'Faith');
   const fitnessRoutines = mockRoutines.filter(r => r.pillar === 'Fitness');
   const focusRoutines = mockRoutines.filter(r => r.pillar === 'Focus');
-  
-  const pillarIcons: Record<Pillar, React.ElementType> = {
-    Faith: Hand,
-    Fitness: Dumbbell,
-    Focus: BookCopy,
-  };
 
   return (
     <div className="bg-background flex-1 flex flex-col">
@@ -63,55 +54,15 @@ export function DashboardView() {
 
 
         <div className="relative">
-          <h2 className="text-2xl font-headline text-primary mb-4">Discover Templates</h2>
-          <Carousel opts={{
-            align: "start",
-          }} className="w-full">
-            <CarouselContent>
-              {mockTemplates.map((template) => {
-                const Icon = pillarIcons[template.pillar];
-                return (
-                  <CarouselItem key={template.id} className="basis-11/12 md:basis-1/2 lg:basis-1/3">
-                     <div className="p-1 h-full">
-                        <Link href={`/templates/${template.id}`} className="block h-full">
-                            <Card className="flex flex-col justify-between bg-card border shadow-sm h-full rounded-xl hover:border-primary transition-colors">
-                                <CardHeader>
-                                    <div className="flex justify-between items-start">
-                                        <div>
-                                            <CardTitle className="font-headline text-lg mb-1">{template.title}</CardTitle>
-                                            <CardDescription>{template.description}</CardDescription>
-                                        </div>
-                                        <div className="p-3 bg-primary/10 rounded-lg shrink-0">
-                                            <Icon className="text-primary h-6 w-6" />
-                                        </div>
-                                    </div>
-                                </CardHeader>
-                                <CardContent>
-                                    <ul className="space-y-3">
-                                        {template.steps.slice(0, 2).map(step => (
-                                            <li key={step.id} className="flex items-center gap-3 text-sm text-muted-foreground">
-                                                <CheckCircle2 className="h-4 w-4 text-primary/50" />
-                                                <span>{step.text}</span>
-                                            </li>
-                                        ))}
-                                        {template.steps.length > 2 && (
-                                        <li className="flex items-center gap-3 text-sm text-muted-foreground font-medium">
-                                            <CheckCircle2 className="h-4 w-4 text-primary/50" />
-                                            <span>...and {template.steps.length - 2} more steps.</span>
-                                        </li>
-                                        )}
-                                    </ul>
-                                </CardContent>
-                            </Card>
-                        </Link>
-                     </div>
-                  </CarouselItem>
-                )
-              })}
-            </CarouselContent>
-            <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-background/50 backdrop-blur-sm" />
-            <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-background/50 backdrop-blur-sm" />
-          </Carousel>
+          <Link href="/discover">
+            <Card className="flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-accent/20 to-accent/5 border-accent/30 hover:border-accent transition-colors shadow-sm">
+                <div className="p-3 bg-accent rounded-full mb-3">
+                    <Search className="h-8 w-8 text-accent-foreground" />
+                </div>
+                <h2 className="text-xl font-headline text-accent-foreground">Discover Templates</h2>
+                <p className="text-sm text-muted-foreground">Browse our library of expert-curated routines.</p>
+            </Card>
+          </Link>
         </div>
       </div>
     </div>
