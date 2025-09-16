@@ -1,6 +1,7 @@
 
-'use server';
+'use client';
 
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
@@ -10,13 +11,28 @@ import { handleAddProgress, handleJoin, handleShare, handleSubtractProgress } fr
 
 
 export function ChallengeCard({ challenge }: { challenge: Challenge }) {
-
-  const progress = 0;
-  const joined = false;
+  const [progress, setProgress] = useState(0);
+  const [joined, setJoined] = useState(false);
 
   const progressPercentage = (progress / challenge.goal) * 100;
   const Icon = challenge.icon;
   const isCompleted = progress >= challenge.goal;
+
+  const onJoin = async () => {
+    await handleJoin();
+    setJoined(true);
+  }
+
+  const onAddProgress = async () => {
+    await handleAddProgress();
+    setProgress(p => Math.min(p + 1, challenge.goal));
+  }
+
+  const onSubtractProgress = async () => {
+    await handleSubtractProgress();
+    setProgress(p => Math.max(p - 1, 0));
+  }
+
 
   return (
     <Card className={isCompleted ? 'border-accent' : ''}>
@@ -44,12 +60,12 @@ export function ChallengeCard({ challenge }: { challenge: Challenge }) {
             <CardFooter className="flex gap-2">
                 {!isCompleted ? (
                     <>
-                        <form action={handleSubtractProgress}>
+                        <form action={onSubtractProgress}>
                           <Button variant="outline" size="icon" disabled={progress === 0}>
                               <Minus className="h-4 w-4" />
                           </Button>
                         </form>
-                        <form action={handleAddProgress} className="flex-1">
+                        <form action={onAddProgress} className="flex-1">
                           <Button variant="outline" className="w-full">
                               <Plus className="mr-2 h-4 w-4" /> Add Progress
                           </Button>
@@ -74,7 +90,7 @@ export function ChallengeCard({ challenge }: { challenge: Challenge }) {
 
       {!joined && (
         <CardFooter>
-          <form action={handleJoin} className="w-full">
+          <form action={onJoin} className="w-full">
             <Button className="w-full">
                 <CheckCircle className="mr-2 h-4 w-4" /> Join Challenge
             </Button>
