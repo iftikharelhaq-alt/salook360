@@ -8,16 +8,34 @@ import { Share2, Plus, Minus, CheckCircle, Award } from 'lucide-react';
 import type { Challenge } from '@/lib/types';
 import { revalidatePath } from 'next/cache';
 
-export async function ChallengeCard({ challenge }: { challenge: Challenge }) {
+async function handleJoin() {
+    'use server';
+    // In a real app, you would update the user's challenge status in the database here.
+    revalidatePath('/challenges');
+}
 
-  const progress = 0;
-  const joined = false;
+async function handleAddProgress() {
+    'use server';
+    // In a real app, you would update the user's challenge progress in the database here.
+    revalidatePath('/challenges');
+}
 
-  const handleShare = async () => {
+async function handleSubtractProgress() {
+    'use server';
+    // In a real app, you would update the user's challenge progress in the database here.
+    revalidatePath('/challenges');
+}
+
+async function handleShare() {
     'use server';
     // In a real app, you would create a new post in the social feed here.
     revalidatePath('/challenges');
-  }
+}
+
+export function ChallengeCard({ challenge }: { challenge: Challenge }) {
+
+  const progress = 0;
+  const joined = false;
 
   const progressPercentage = (progress / challenge.goal) * 100;
   const Icon = challenge.icon;
@@ -49,20 +67,12 @@ export async function ChallengeCard({ challenge }: { challenge: Challenge }) {
             <CardFooter className="flex gap-2">
                 {!isCompleted ? (
                     <>
-                        <form action={async () => {
-                          'use server';
-                          // In a real app, you would update the user's challenge progress in the database here.
-                          revalidatePath('/challenges');
-                        }}>
+                        <form action={handleSubtractProgress}>
                           <Button variant="outline" size="icon" disabled={progress === 0}>
                               <Minus className="h-4 w-4" />
                           </Button>
                         </form>
-                        <form action={async () => {
-                          'use server';
-                          // In a real app, you would update the user's challenge progress in the database here.
-                          revalidatePath('/challenges');
-                        }} className="flex-1">
+                        <form action={handleAddProgress} className="flex-1">
                           <Button variant="outline" className="w-full">
                               <Plus className="mr-2 h-4 w-4" /> Add Progress
                           </Button>
@@ -87,11 +97,7 @@ export async function ChallengeCard({ challenge }: { challenge: Challenge }) {
 
       {!joined && (
         <CardFooter>
-          <form action={async () => {
-             'use server';
-             // In a real app, you would update the user's challenge status in the database here.
-             revalidatePath('/challenges');
-          }} className="w-full">
+          <form action={handleJoin} className="w-full">
             <Button className="w-full">
                 <CheckCircle className="mr-2 h-4 w-4" /> Join Challenge
             </Button>
