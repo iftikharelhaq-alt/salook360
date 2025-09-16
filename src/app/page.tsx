@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useState, useRef } from 'react';
-import { LayoutDashboard, Users, User, ShoppingBag, Menu, ClipboardList } from 'lucide-react';
+import { Home as HomeIcon, Users, User, ShoppingBag, Menu, ClipboardList } from 'lucide-react';
 
 import { DashboardView } from '@/components/dashboard/dashboard-view';
 import { SocialHubView } from '@/components/social/social-hub-view';
@@ -154,7 +154,7 @@ export default function Home() {
 
       <footer className="h-20 bg-card border-t shadow-inner">
         <div className="grid grid-cols-5 h-full items-center">
-            <NavButton view="dashboard" icon={LayoutDashboard} label="Dashboard" />
+            <NavButton view="dashboard" icon={HomeIcon} label="Home" />
             <NavButton view="routines" icon={ClipboardList} label="My Routines" />
             
             <div className="flex justify-center items-center">
