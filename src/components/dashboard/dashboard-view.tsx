@@ -5,7 +5,7 @@ import { Routines } from "./routines";
 import Logo from "../logo";
 import { mockRoutines } from "@/lib/mock-data";
 import { Card } from "../ui/card";
-import { BookCopy, Dumbbell, Hand, Search } from "lucide-react";
+import { BookCopy, Dumbbell, Hand, Search, BookOpenCheck } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 
 export function DashboardView() {
@@ -42,6 +42,17 @@ export function DashboardView() {
                 </TabsList>
                 <TabsContent value="faith" className="space-y-4">
                     <Routines routines={faithRoutines} pillar="Faith" />
+                    <Link href="/quran">
+                        <Card className="flex items-center p-4 gap-4 hover:bg-primary/5 transition-colors">
+                            <div className="p-3 bg-primary/10 rounded-lg">
+                                <BookOpenCheck className="h-6 w-6 text-primary" />
+                            </div>
+                            <div>
+                                <h3 className="font-headline text-lg text-primary">Quran Recitation</h3>
+                                <p className="text-sm text-muted-foreground">Listen, learn, and reflect.</p>
+                            </div>
+                        </Card>
+                    </Link>
                 </TabsContent>
                 <TabsContent value="fitness" className="space-y-4">
                     <Routines routines={fitnessRoutines} pillar="Fitness" />
