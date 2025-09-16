@@ -5,9 +5,10 @@ import { PostCard } from "./post-card";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card";
 import { Textarea } from "../ui/textarea";
 import { Button } from "../ui/button";
-import { Send, Users, Shield, Trophy } from "lucide-react";
+import { Send, Users, Shield, Trophy, PlusCircle } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Link from "next/link";
+import { CreateChallengeDialog } from "../challenges/create-challenge-dialog";
 
 export function SocialHubView({ header }: { header: React.ReactNode }) {
   return (
@@ -53,24 +54,35 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
                 </div>
             </TabsContent>
             <TabsContent value="challenges" className="flex-1">
-                 <div className="p-4 md:p-6 space-y-4">
-                    <h2 className="text-2xl font-headline text-primary text-center mb-4">Join a Challenge</h2>
-                    {challengeCategories.map((category) => {
-                       const Icon = category.icon;
-                       return (
-                        <Link href={category.href} key={category.title}>
-                            <Card className="hover:border-primary transition-colors">
-                                <CardHeader className="flex flex-row items-center gap-4">
-                                    <Icon className="h-8 w-8 text-primary"/>
-                                    <div>
-                                        <CardTitle className="font-headline text-xl">{category.title}</CardTitle>
-                                        <CardDescription>{category.description}</CardDescription>
-                                    </div>
-                                </CardHeader>
-                            </Card>
-                        </Link>
-                       )
-                    })}
+                 <div className="p-4 md:p-6 space-y-6">
+                    <CreateChallengeDialog>
+                        <Button variant="default" className="w-full">
+                            <PlusCircle className="mr-2 h-4 w-4" />
+                            Create a Challenge
+                        </Button>
+                    </CreateChallengeDialog>
+
+                    <div>
+                        <h2 className="text-2xl font-headline text-primary text-center my-4">Join a Challenge</h2>
+                        <div className="space-y-4">
+                        {challengeCategories.map((category) => {
+                           const Icon = category.icon;
+                           return (
+                            <Link href={category.href} key={category.title}>
+                                <Card className="hover:border-primary transition-colors">
+                                    <CardHeader className="flex flex-row items-center gap-4">
+                                        <Icon className="h-8 w-8 text-primary"/>
+                                        <div>
+                                            <CardTitle className="font-headline text-xl">{category.title}</CardTitle>
+                                            <CardDescription>{category.description}</CardDescription>
+                                        </div>
+                                    </CardHeader>
+                                </Card>
+                            </Link>
+                           )
+                        })}
+                        </div>
+                    </div>
                 </div>
             </TabsContent>
         </Tabs>
