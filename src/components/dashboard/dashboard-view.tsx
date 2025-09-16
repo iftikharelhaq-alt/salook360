@@ -6,7 +6,7 @@ import { Routines } from "./routines";
 import Logo from "../logo";
 import { mockRoutines } from "@/lib/mock-data";
 import { Card } from "../ui/card";
-import { BookCopy, Dumbbell, Hand, Search, BookOpenCheck, ShieldCheck, HeartPulse, Salad, Check, ChevronDown } from "lucide-react";
+import { BookCopy, Dumbbell, Hand, Search, BookOpenCheck, ShieldCheck, HeartPulse, Salad, Check, ChevronDown, Target } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 import { WaterIntakeCard } from "./water-intake-card";
 import {
@@ -98,6 +98,17 @@ export function DashboardView({ header }: { header: React.ReactNode }) {
                 </TabsContent>
                 <TabsContent value="focus" className="space-y-4">
                     <Routines routines={focusRoutines} pillar="Focus" />
+                     <Link href="/monthly-goal">
+                        <Card className="flex items-center p-4 gap-4 hover:bg-primary/5 transition-colors">
+                            <div className="p-3 bg-primary/10 rounded-lg">
+                                <Target className="h-6 w-6 text-primary" />
+                            </div>
+                            <div>
+                                <h3 className="font-headline text-lg text-primary">Monthly Goal</h3>
+                                <p className="text-sm text-muted-foreground">Track your progress towards a big goal.</p>
+                            </div>
+                        </Card>
+                    </Link>
                 </TabsContent>
             </Tabs>
         </div>

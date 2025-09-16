@@ -2,6 +2,7 @@
 "use server";
 
 import { generateSunnahTip } from "@/ai/flows/generate-sunnah-tip";
+import { generateGoalTip } from "@/ai/flows/generate-goal-tip";
 import { generateRoutineFromPrompt } from "@/ai/flows/generate-routine-from-prompt";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
@@ -18,6 +19,16 @@ export async function getSunnahTip() {
   } catch (error) {
     console.error(error);
     return { tip: "Could not fetch a tip at this time. Please try again later." };
+  }
+}
+
+export async function getGoalTip({ goal }: { goal: string }) {
+  try {
+    const { tip } = await generateGoalTip({ goal });
+    return { tip };
+  } catch (error) {
+    console.error(error);
+    return { tip: "Could not fetch a tip for your goal. Please try again later." };
   }
 }
 

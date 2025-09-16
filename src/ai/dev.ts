@@ -1,5 +1,7 @@
+
 import { config } from 'dotenv';
 config();
 
 import '@/ai/flows/generate-sunnah-tip.ts';
 import '@/ai/flows/generate-routine-from-prompt.ts';
+import '@/ai/flows/generate-goal-tip.ts';
