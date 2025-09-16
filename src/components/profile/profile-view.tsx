@@ -1,5 +1,4 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card";
-import { Separator } from "../ui/separator";
 import { NotificationSettings } from "./notification-settings";
 import { ProfileForm } from "./profile-form";
 
@@ -13,25 +12,30 @@ const mockUser = {
 
 export function ProfileView() {
   return (
-    <div className="p-4 md:p-6 space-y-6">
-      <Card>
-        <CardHeader>
-          <CardTitle className="font-headline">Edit Profile</CardTitle>
-          <CardDescription>Update your personal information and preferences.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <ProfileForm user={mockUser} />
-        </CardContent>
-      </Card>
-      <Card>
-        <CardHeader>
-          <CardTitle className="font-headline">Notification Settings</CardTitle>
-          <CardDescription>Manage your reminders and alerts.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <NotificationSettings />
-        </CardContent>
-      </Card>
+    <div className="bg-background">
+       <header className="sticky top-0 bg-background/80 backdrop-blur-sm z-10 p-4 border-b">
+        <h1 className="text-2xl font-headline font-bold text-primary text-center">
+            My Profile
+        </h1>
+      </header>
+        <div className="p-4 md:p-6 space-y-6">
+        <Card>
+            <CardHeader>
+            <CardTitle className="font-headline">Edit Profile</CardTitle>
+            </CardHeader>
+            <CardContent>
+            <ProfileForm user={mockUser} />
+            </CardContent>
+        </Card>
+        <Card>
+            <CardHeader>
+            <CardTitle className="font-headline">Notifications</CardTitle>
+            </CardHeader>
+            <CardContent>
+            <NotificationSettings />
+            </CardContent>
+        </Card>
+        </div>
     </div>
   );
 }

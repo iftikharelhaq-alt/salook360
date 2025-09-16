@@ -1,38 +1,34 @@
 "use client";
 
 import React, { useState } from 'react';
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuItem,
-  SidebarMenuButton,
-  SidebarProvider,
-  SidebarInset,
-  SidebarTrigger,
-  SidebarFooter,
-} from "@/components/ui/sidebar";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
-import Logo from '@/components/logo';
-import { Bell, Compass, Heart, LayoutDashboard, LogOut, User } from 'lucide-react';
+import { LayoutDashboard, Users, User, Bot } from 'lucide-react';
 
 import { DashboardView } from '@/components/dashboard/dashboard-view';
-import { FeedView } from '@/components/feed/feed-view';
+import { CommunityView } from '@/components/community/community-view';
 import { ProfileView } from '@/components/profile/profile-view';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import { RoutineForm } from '@/components/dashboard/routine-form';
 
-type ActiveView = 'dashboard' | 'feed' | 'profile';
+type ActiveView = 'dashboard' | 'community' | 'profile';
 
 export default function Home() {
   const [activeView, setActiveView] = useState<ActiveView>('dashboard');
+  const [isCreateOpen, setCreateOpen] = useState(false);
 
   const renderView = () => {
     switch (activeView) {
       case 'dashboard':
         return <DashboardView />;
-      case 'feed':
-        return <FeedView />;
+      case 'community':
+        return <CommunityView />;
       case 'profile':
         return <ProfileView />;
       default:
@@ -40,86 +36,57 @@ export default function Home() {
     }
   };
 
+  const NavButton = ({ view, icon: Icon, label }: { view: ActiveView; icon: React.ElementType; label: string }) => (
+    <button
+      onClick={() => setActiveView(view)}
+      className={cn(
+        "flex flex-col items-center justify-center gap-1 text-xs font-medium w-full h-full transition-colors",
+        activeView === view ? "text-primary" : "text-muted-foreground hover:text-primary"
+      )}
+    >
+      <Icon className="h-6 w-6" />
+      <span>{label}</span>
+    </button>
+  );
+
   return (
-    <SidebarProvider>
-      <Sidebar>
-        <SidebarHeader className="p-4">
-          <div className="flex items-center gap-3">
-            <Logo />
-            <div className="flex flex-col">
-              <span className="font-headline text-lg font-bold text-sidebar-primary-foreground">
-                SALOOK360
-              </span>
-            </div>
-          </div>
-        </SidebarHeader>
-        <SidebarContent>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                onClick={() => setActiveView('dashboard')}
-                isActive={activeView === 'dashboard'}
-              >
-                <LayoutDashboard />
-                <span>Dashboard</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                onClick={() => setActiveView('feed')}
-                isActive={activeView === 'feed'}
-              >
-                <Compass />
-                <span>Feed</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                onClick={() => setActiveView('profile')}
-                isActive={activeView === 'profile'}
-              >
-                <User />
-                <span>Profile</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarContent>
-        <SidebarFooter className="p-4">
-           <SidebarMenu>
-            <SidebarMenuItem>
-                <SidebarMenuButton>
-                    <LogOut/>
-                    <span>Logout</span>
-                </SidebarMenuButton>
-            </SidebarMenuItem>
-           </SidebarMenu>
-        </SidebarFooter>
-      </Sidebar>
+    <>
+      <main className="flex-1 overflow-y-auto">
+        {renderView()}
+      </main>
 
-      <SidebarInset>
-        <header className="flex h-16 items-center justify-between border-b bg-background/80 backdrop-blur-sm px-4 md:px-6">
-            <div className="flex items-center gap-2">
-                <SidebarTrigger />
-                <h1 className="text-2xl font-headline font-bold text-primary">
-                    {activeView.charAt(0).toUpperCase() + activeView.slice(1)}
-                </h1>
-            </div>
-            <div className="flex items-center gap-4">
-                <Button variant="ghost" size="icon" className="rounded-full">
-                    <Bell className="h-5 w-5" />
-                    <span className="sr-only">Notifications</span>
+      <footer className="h-20 bg-card border-t shadow-inner">
+        <div className="grid grid-cols-5 h-full items-center">
+            <NavButton view="dashboard" icon={LayoutDashboard} label="Dashboard" />
+            <NavButton view="community" icon={Users} label="Community" />
+            
+            <div className="flex justify-center items-center h-full">
+                <Button 
+                    size="icon"
+                    className="w-16 h-16 rounded-full bg-accent hover:bg-accent/90 shadow-lg -translate-y-6"
+                    onClick={() => setCreateOpen(true)}
+                >
+                    <Bot className="h-8 w-8 text-accent-foreground" />
                 </Button>
-                <Avatar className="h-9 w-9">
-                    <AvatarImage src="https://picsum.photos/seed/user-avatar/100/100" alt="User" />
-                    <AvatarFallback>SU</AvatarFallback>
-                </Avatar>
             </div>
-        </header>
+            
+            <NavButton view="profile" icon={User} label="Profile" />
+            {/* Placeholder for a potential 4th main navigation item */}
+            <div /> 
+        </div>
+      </footer>
 
-        <main className="flex-1 overflow-y-auto">
-          {renderView()}
-        </main>
-      </SidebarInset>
-    </SidebarProvider>
+      <Dialog open={isCreateOpen} onOpenChange={setCreateOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Create with AI</DialogTitle>
+            <DialogDescription>
+              Describe your goal and let AI create a personalized routine for you.
+            </DialogDescription>
+          </DialogHeader>
+          <RoutineForm onRoutineCreated={() => setCreateOpen(false)} />
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }

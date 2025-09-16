@@ -19,6 +19,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+import { Camera } from "lucide-react";
 
 const profileFormSchema = z.object({
   displayName: z.string().min(2, {
@@ -52,12 +53,16 @@ export function ProfileForm({ user }: { user: any }) {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-        <div className="flex items-center gap-4">
-            <Avatar className="h-20 w-20">
-                <AvatarImage src={user.avatarUrl} alt={user.displayName} />
-                <AvatarFallback>{user.displayName?.charAt(0) || 'U'}</AvatarFallback>
-            </Avatar>
-            <Button type="button" variant="outline">Change Avatar</Button>
+        <div className="flex flex-col items-center gap-4">
+            <div className="relative">
+                <Avatar className="h-28 w-28 border-4 border-card">
+                    <AvatarImage src={user.avatarUrl} alt={user.displayName} />
+                    <AvatarFallback>{user.displayName?.charAt(0) || 'U'}</AvatarFallback>
+                </Avatar>
+                <Button type="button" size="icon" className="absolute bottom-0 right-0 rounded-full h-8 w-8 bg-primary hover:bg-primary/90">
+                    <Camera className="h-4 w-4" />
+                </Button>
+            </div>
         </div>
 
         <FormField
@@ -69,9 +74,6 @@ export function ProfileForm({ user }: { user: any }) {
               <FormControl>
                 <Input placeholder="Your display name" {...field} />
               </FormControl>
-              <FormDescription>
-                This is your public display name.
-              </FormDescription>
               <FormMessage />
             </FormItem>
           )}
@@ -100,16 +102,16 @@ export function ProfileForm({ user }: { user: any }) {
             <FormItem>
               <FormLabel>Focus Preference</FormLabel>
               <FormControl>
-                <Input placeholder="e.g., Spiritual growth, productivity, family" {...field} />
+                <Input placeholder="e.g., Spiritual growth, productivity" {...field} />
               </FormControl>
                <FormDescription>
-                This helps tailor content for you.
+                This helps us tailor content for you.
               </FormDescription>
               <FormMessage />
             </FormItem>
           )}
         />
-        <Button type="submit">Update Profile</Button>
+        <Button type="submit" className="w-full">Update Profile</Button>
       </form>
     </Form>
   );
