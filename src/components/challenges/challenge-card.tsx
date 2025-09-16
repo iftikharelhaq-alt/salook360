@@ -13,18 +13,6 @@ export async function ChallengeCard({ challenge }: { challenge: Challenge }) {
   const progress = 0;
   const joined = false;
 
-  const handleJoin = async () => {
-    'use server';
-    // In a real app, you would update the user's challenge status in the database here.
-    revalidatePath('/challenges');
-  };
-
-  const handleProgress = async (amount: number) => {
-    'use server';
-     // In a real app, you would update the user's challenge progress in the database here.
-    revalidatePath('/challenges');
-  };
-
   const handleShare = async () => {
     'use server';
     // In a real app, you would create a new post in the social feed here.
@@ -63,7 +51,8 @@ export async function ChallengeCard({ challenge }: { challenge: Challenge }) {
                     <>
                         <form action={async () => {
                           'use server';
-                          await handleProgress(-1);
+                          // In a real app, you would update the user's challenge progress in the database here.
+                          revalidatePath('/challenges');
                         }}>
                           <Button variant="outline" size="icon" disabled={progress === 0}>
                               <Minus className="h-4 w-4" />
@@ -71,7 +60,8 @@ export async function ChallengeCard({ challenge }: { challenge: Challenge }) {
                         </form>
                         <form action={async () => {
                           'use server';
-                          await handleProgress(1);
+                          // In a real app, you would update the user's challenge progress in the database here.
+                          revalidatePath('/challenges');
                         }} className="flex-1">
                           <Button variant="outline" className="w-full">
                               <Plus className="mr-2 h-4 w-4" /> Add Progress
@@ -97,7 +87,11 @@ export async function ChallengeCard({ challenge }: { challenge: Challenge }) {
 
       {!joined && (
         <CardFooter>
-          <form action={handleJoin} className="w-full">
+          <form action={async () => {
+             'use server';
+             // In a real app, you would update the user's challenge status in the database here.
+             revalidatePath('/challenges');
+          }} className="w-full">
             <Button className="w-full">
                 <CheckCircle className="mr-2 h-4 w-4" /> Join Challenge
             </Button>
