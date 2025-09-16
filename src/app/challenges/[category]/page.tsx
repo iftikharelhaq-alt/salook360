@@ -9,7 +9,7 @@ import { notFound } from 'next/navigation';
 import type { ChallengeCategory } from '@/lib/types';
 
 
-export default function ChallengeCategoryPage({ params }: { params: { category: string } }) {
+export default function ChallengeCategoryPage({ params, searchParams }: { params: { category: string }, searchParams: { [key: string]: string | string[] | undefined } }) {
     const { category: categorySlug } = params;
     const categoryInfo = challengeCategories.find(c => c.href === `/challenges/${categorySlug}`);
     
