@@ -1,12 +1,13 @@
 
 
-import { mockFeed } from "@/lib/mock-data";
+import { mockFeed, challengeCategories } from "@/lib/mock-data";
 import { PostCard } from "./post-card";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card";
 import { Textarea } from "../ui/textarea";
 import { Button } from "../ui/button";
-import { Send, Users, Shield, Trophy, HandHeart, Globe, Sparkles } from "lucide-react";
+import { Send, Users, Shield, Trophy } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import Link from "next/link";
 
 export function SocialHubView({ header }: { header: React.ReactNode }) {
   return (
@@ -54,33 +55,22 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
             <TabsContent value="challenges" className="flex-1">
                  <div className="p-4 md:p-6 space-y-4">
                     <h2 className="text-2xl font-headline text-primary text-center mb-4">Join a Challenge</h2>
-                    <Card className="hover:border-primary transition-colors">
-                        <CardHeader className="flex flex-row items-center gap-4">
-                            <HandHeart className="h-8 w-8 text-primary"/>
-                            <div>
-                                <CardTitle className="font-headline text-xl">Good Deed Challenges</CardTitle>
-                                <CardDescription>Small acts, big rewards. Spread kindness every day.</CardDescription>
-                            </div>
-                        </CardHeader>
-                    </Card>
-                     <Card className="hover:border-primary transition-colors">
-                        <CardHeader className="flex flex-row items-center gap-4">
-                            <Globe className="h-8 w-8 text-primary"/>
-                            <div>
-                                <CardTitle className="font-headline text-xl">Social Impact Challenges</CardTitle>
-                                <CardDescription>Contribute to your community and make a difference.</CardDescription>
-                            </div>
-                        </CardHeader>
-                    </Card>
-                     <Card className="hover:border-primary transition-colors">
-                        <CardHeader className="flex flex-row items-center gap-4">
-                            <Sparkles className="h-8 w-8 text-primary"/>
-                            <div>
-                                <CardTitle className="font-headline text-xl">Community Wellness</CardTitle>
-                                <CardDescription>Join group activities focused on health and well-being.</CardDescription>
-                            </div>
-                        </CardHeader>
-                    </Card>
+                    {challengeCategories.map((category) => {
+                       const Icon = category.icon;
+                       return (
+                        <Link href={category.href} key={category.title}>
+                            <Card className="hover:border-primary transition-colors">
+                                <CardHeader className="flex flex-row items-center gap-4">
+                                    <Icon className="h-8 w-8 text-primary"/>
+                                    <div>
+                                        <CardTitle className="font-headline text-xl">{category.title}</CardTitle>
+                                        <CardDescription>{category.description}</CardDescription>
+                                    </div>
+                                </CardHeader>
+                            </Card>
+                        </Link>
+                       )
+                    })}
                 </div>
             </TabsContent>
         </Tabs>

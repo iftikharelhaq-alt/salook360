@@ -1,5 +1,7 @@
 
-import type { Routine, Post, User, Pillar } from './types';
+import type { Routine, Post, User, Pillar, Challenge, ChallengeCategory } from './types';
+import { HandHeart, Smile, BookOpen, Users } from 'lucide-react';
+
 
 export const mockUsers: User[] = [
     { id: 'u1', name: 'Aisha Ahmed', avatarUrl: 'https://picsum.photos/seed/avatar1/100/100' },
@@ -164,4 +166,64 @@ export const mockFeed: Post[] = [
         timestamp: '2 days ago',
         likes: 12,
     },
+];
+
+export const mockChallenges: Challenge[] = [
+    {
+        id: 'c1',
+        title: '7-Day Smile Challenge',
+        description: 'Make a conscious effort to smile at 3 people every day for a week.',
+        category: 'Good Deeds',
+        goal: 7,
+        unit: 'days',
+        icon: Smile,
+    },
+    {
+        id: 'c2',
+        title: 'Give Charity',
+        description: 'Donate to a cause you care about once this week.',
+        category: 'Good Deeds',
+        goal: 1,
+        unit: 'time',
+        icon: HandHeart,
+    },
+    {
+        id: 'c3',
+        title: 'Read a Book Together',
+        description: 'Start a book club with a friend or family member.',
+        category: 'Community Wellness',
+        goal: 1,
+        unit: 'book',
+        icon: BookOpen
+    },
+    {
+        id: 'c4',
+        title: 'Community Cleanup',
+        description: 'Organize or join a local cleanup event.',
+        category: 'Social Impact',
+        goal: 1,
+        unit: 'event',
+        icon: Users,
+    }
+];
+
+export const challengeCategories: {title: ChallengeCategory, description: string, icon: React.ElementType, href: string}[] = [
+    {
+        title: 'Good Deeds',
+        description: 'Small acts, big rewards. Spread kindness every day.',
+        icon: HandHeart,
+        href: '/challenges/good-deeds'
+    },
+    {
+        title: 'Social Impact',
+        description: 'Contribute to your community and make a difference.',
+        icon: Users,
+        href: '/challenges/social-impact'
+    },
+    {
+        title: 'Community Wellness',
+        description: 'Join group activities focused on health and well-being.',
+        icon: BookOpen,
+        href: '/challenges/community-wellness'
+    }
 ];

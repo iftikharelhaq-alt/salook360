@@ -44,3 +44,15 @@ export type Goal = {
   progress: number;
   milestones: Milestone[];
 };
+
+export type ChallengeCategory = 'Good Deeds' | 'Social Impact' | 'Community Wellness';
+
+export type Challenge = {
+  id: string;
+  title: string;
+  description: string;
+  category: ChallengeCategory;
+  goal: number;
+  unit: string;
+  icon: React.ElementType;
+};
