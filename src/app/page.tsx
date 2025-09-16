@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 import { LayoutDashboard, Users, User, Bot } from 'lucide-react';
 
 import { DashboardView } from '@/components/dashboard/dashboard-view';
-import { CommunityView } from '@/components/community/community-view';
+import { SocialHubView } from '@/components/social/social-hub-view';
 import { ProfileView } from '@/components/profile/profile-view';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/dialog";
 import { RoutineForm } from '@/components/dashboard/routine-form';
 
-type ActiveView = 'dashboard' | 'community' | 'profile';
+type ActiveView = 'dashboard' | 'social' | 'profile';
 
 export default function Home() {
   const [activeView, setActiveView] = useState<ActiveView>('dashboard');
@@ -28,8 +28,8 @@ export default function Home() {
     switch (activeView) {
       case 'dashboard':
         return <DashboardView />;
-      case 'community':
-        return <CommunityView />;
+      case 'social':
+        return <SocialHubView />;
       case 'profile':
         return <ProfileView />;
       default:
@@ -59,7 +59,7 @@ export default function Home() {
       <footer className="h-20 bg-card border-t shadow-inner">
         <div className="grid grid-cols-5 h-full items-center">
             <NavButton view="dashboard" icon={LayoutDashboard} label="Dashboard" />
-            <NavButton view="community" icon={Users} label="Community" />
+            <NavButton view="social" icon={Users} label="Social Hub" />
             
             <div className="flex justify-center items-center h-full">
                 <Button 
