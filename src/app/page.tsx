@@ -1,8 +1,8 @@
 
 "use client";
 
-import React, { useState } from 'react';
-import { LayoutDashboard, Users, User, ShoppingBag, Menu, X } from 'lucide-react';
+import React, { useState, useRef } from 'react';
+import { LayoutDashboard, Users, User, ShoppingBag, Menu } from 'lucide-react';
 
 import { DashboardView } from '@/components/dashboard/dashboard-view';
 import { SocialHubView } from '@/components/social/social-hub-view';
@@ -23,6 +23,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
+  SheetPortal,
 } from "@/components/ui/sheet";
 import { RoutineForm } from '@/components/dashboard/routine-form';
 import Logo from '@/components/logo';
@@ -33,6 +34,7 @@ export default function Home() {
   const [activeView, setActiveView] = useState<ActiveView>('dashboard');
   const [isCreateOpen, setCreateOpen] = useState(false);
   const [isMenuOpen, setMenuOpen] = useState(false);
+  const mainContainerRef = useRef<HTMLDivElement>(null);
 
 
   const renderHeader = () => {
@@ -50,19 +52,21 @@ export default function Home() {
                                 <Menu className="h-6 w-6" />
                             </Button>
                         </SheetTrigger>
-                        <SheetContent side="left">
-                            <SheetHeader>
-                                <SheetTitle className="font-headline">Menu</SheetTitle>
-                            </SheetHeader>
-                            <div className="grid gap-4 py-4">
-                                <Button variant="ghost" className="justify-start gap-3" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
-                                    <User /> Profile
-                                </Button>
-                                 <Button variant="ghost" className="justify-start gap-3" onClick={() => {setActiveView('store'); setMenuOpen(false);}}>
-                                    <ShoppingBag /> Store
-                                </Button>
-                            </div>
-                        </SheetContent>
+                        <SheetPortal container={mainContainerRef.current}>
+                          <SheetContent side="left">
+                              <SheetHeader>
+                                  <SheetTitle className="font-headline">Menu</SheetTitle>
+                              </SheetHeader>
+                              <div className="grid gap-4 py-4">
+                                  <Button variant="ghost" className="justify-start gap-3" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
+                                      <User /> Profile
+                                  </Button>
+                                  <Button variant="ghost" className="justify-start gap-3" onClick={() => {setActiveView('store'); setMenuOpen(false);}}>
+                                      <ShoppingBag /> Store
+                                  </Button>
+                              </div>
+                          </SheetContent>
+                        </SheetPortal>
                     </Sheet>
                 </header>
             );
@@ -78,19 +82,21 @@ export default function Home() {
                                 <Menu className="h-6 w-6" />
                             </Button>
                         </SheetTrigger>
-                        <SheetContent side="left">
-                            <SheetHeader>
-                                <SheetTitle className="font-headline">Menu</SheetTitle>
-                            </SheetHeader>
-                            <div className="grid gap-4 py-4">
-                                <Button variant="ghost" className="justify-start gap-3" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
-                                    <User /> Profile
-                                </Button>
-                                 <Button variant="ghost" className="justify-start gap-3" onClick={() => {setActiveView('store'); setMenuopen(false);}}>
-                                    <ShoppingBag /> Store
-                                </Button>
-                            </div>
-                        </SheetContent>
+                        <SheetPortal container={mainContainerRef.current}>
+                          <SheetContent side="left">
+                              <SheetHeader>
+                                  <SheetTitle className="font-headline">Menu</SheetTitle>
+                              </SheetHeader>
+                              <div className="grid gap-4 py-4">
+                                  <Button variant="ghost" className="justify-start gap-3" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
+                                      <User /> Profile
+                                  </Button>
+                                  <Button variant="ghost" className="justify-start gap-3" onClick={() => {setActiveView('store'); setMenuOpen(false);}}>
+                                      <ShoppingBag /> Store
+                                  </Button>
+                              </div>
+                          </SheetContent>
+                        </SheetPortal>
                     </Sheet>
                 </header>
             );
@@ -144,7 +150,7 @@ export default function Home() {
   );
 
   return (
-    <>
+    <div ref={mainContainerRef} className="h-full flex flex-col relative">
       <main className="flex-1 overflow-y-auto flex flex-col">
         {renderView()}
       </main>
@@ -179,6 +185,6 @@ export default function Home() {
           <RoutineForm onRoutineCreated={() => setCreateOpen(false)} />
         </DialogContent>
       </Dialog>
-    </>
+    </div>
   );
 }
