@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { LayoutDashboard, Users, User, Bot, ShoppingBag } from 'lucide-react';
+import { LayoutDashboard, Users, User, ShoppingBag, Menu, X } from 'lucide-react';
 
 import { DashboardView } from '@/components/dashboard/dashboard-view';
 import { SocialHubView } from '@/components/social/social-hub-view';
@@ -17,6 +17,13 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { RoutineForm } from '@/components/dashboard/routine-form';
 import Logo from '@/components/logo';
 
@@ -25,19 +32,101 @@ type ActiveView = 'dashboard' | 'social' | 'profile' | 'store';
 export default function Home() {
   const [activeView, setActiveView] = useState<ActiveView>('dashboard');
   const [isCreateOpen, setCreateOpen] = useState(false);
+  const [isMenuOpen, setMenuOpen] = useState(false);
+
+
+  const renderHeader = () => {
+    switch (activeView) {
+        case 'dashboard':
+            return (
+                <header className="p-4 md:p-6 flex items-center justify-between sticky top-0 bg-background/80 backdrop-blur-sm z-10 border-b">
+                    <div>
+                        <h1 className="text-2xl font-bold text-foreground">Hello,</h1>
+                        <p className="text-3xl font-headline text-primary">Sincere Seeker</p>
+                    </div>
+                    <Sheet open={isMenuOpen} onOpenChange={setMenuOpen}>
+                        <SheetTrigger asChild>
+                            <Button variant="ghost" size="icon">
+                                <Menu className="h-6 w-6" />
+                            </Button>
+                        </SheetTrigger>
+                        <SheetContent>
+                            <SheetHeader>
+                                <SheetTitle className="font-headline">Menu</SheetTitle>
+                            </SheetHeader>
+                            <div className="grid gap-4 py-4">
+                                <Button variant="ghost" className="justify-start gap-3" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
+                                    <User /> Profile
+                                </Button>
+                                 <Button variant="ghost" className="justify-start gap-3" onClick={() => {setActiveView('store'); setMenuOpen(false);}}>
+                                    <ShoppingBag /> Store
+                                </Button>
+                            </div>
+                        </SheetContent>
+                    </Sheet>
+                </header>
+            );
+        case 'social':
+             return (
+                <header className="sticky top-0 bg-background/80 backdrop-blur-sm z-10 p-4 border-b flex justify-between items-center">
+                    <h1 className="text-2xl font-headline font-bold text-primary text-center flex-1">
+                        Social Hub
+                    </h1>
+                     <Sheet open={isMenuOpen} onOpenChange={setMenuOpen}>
+                        <SheetTrigger asChild>
+                            <Button variant="ghost" size="icon">
+                                <Menu className="h-6 w-6" />
+                            </Button>
+                        </SheetTrigger>
+                        <SheetContent>
+                            <SheetHeader>
+                                <SheetTitle className="font-headline">Menu</SheetTitle>
+                            </SheetHeader>
+                            <div className="grid gap-4 py-4">
+                                <Button variant="ghost" className="justify-start gap-3" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
+                                    <User /> Profile
+                                </Button>
+                                 <Button variant="ghost" className="justify-start gap-3" onClick={() => {setActiveView('store'); setMenuopen(false);}}>
+                                    <ShoppingBag /> Store
+                                </Button>
+                            </div>
+                        </SheetContent>
+                    </Sheet>
+                </header>
+            );
+        case 'profile':
+            return (
+                 <header className="sticky top-0 bg-background/80 backdrop-blur-sm z-10 p-4 border-b">
+                    <h1 className="text-2xl font-headline font-bold text-primary text-center">
+                        My Profile
+                    </h1>
+                </header>
+            );
+        case 'store':
+             return (
+                <header className="sticky top-0 bg-background/80 backdrop-blur-sm z-10 p-4 border-b">
+                    <h1 className="text-2xl font-headline font-bold text-primary text-center">
+                        Store
+                    </h1>
+                </header>
+            );
+        default:
+             return null;
+    }
+  }
 
   const renderView = () => {
     switch (activeView) {
       case 'dashboard':
-        return <DashboardView />;
+        return <DashboardView header={renderHeader()} />;
       case 'social':
-        return <SocialHubView />;
+        return <SocialHubView header={renderHeader()} />;
       case 'profile':
-        return <ProfileView />;
+        return <ProfileView header={renderHeader()} />;
       case 'store':
-        return <StoreView />;
+        return <StoreView header={renderHeader()} />;
       default:
-        return <DashboardView />;
+        return <DashboardView header={renderHeader()} />;
     }
   };
 
@@ -61,9 +150,8 @@ export default function Home() {
       </main>
 
       <footer className="h-20 bg-card border-t shadow-inner">
-        <div className="grid grid-cols-5 h-full items-center">
+        <div className="grid grid-cols-3 h-full items-center">
             <NavButton view="dashboard" icon={LayoutDashboard} label="Dashboard" />
-            <NavButton view="social" icon={Users} label="Social Hub" />
             
             <div className="flex justify-center items-center h-full">
                 <Button 
@@ -72,11 +160,11 @@ export default function Home() {
                     onClick={() => setCreateOpen(true)}
                 >
                     <Logo />
+                    <span className="sr-only">Create Routine</span>
                 </Button>
             </div>
             
-            <NavButton view="profile" icon={User} label="Profile" />
-            <NavButton view="store" icon={ShoppingBag} label="Store" />
+            <NavButton view="social" icon={Users} label="Social Hub" />
         </div>
       </footer>
 

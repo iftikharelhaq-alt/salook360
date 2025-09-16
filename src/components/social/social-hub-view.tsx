@@ -1,4 +1,5 @@
 
+
 import { mockFeed } from "@/lib/mock-data";
 import { PostCard } from "./post-card";
 import { Card, CardContent } from "../ui/card";
@@ -7,14 +8,10 @@ import { Button } from "../ui/button";
 import { Send, Users, Shield, Trophy } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-export function SocialHubView() {
+export function SocialHubView({ header }: { header: React.ReactNode }) {
   return (
     <div className="bg-background flex-1 flex flex-col">
-      <header className="sticky top-0 bg-background/80 backdrop-blur-sm z-10 p-4 border-b">
-        <h1 className="text-2xl font-headline font-bold text-primary text-center">
-            Social Hub
-        </h1>
-      </header>
+      {header}
       <div className="flex-1 overflow-y-auto">
         <Tabs defaultValue="feed" className="w-full flex flex-col h-full">
             <TabsList className="grid w-full grid-cols-3 sticky top-0 bg-background z-10 rounded-none">

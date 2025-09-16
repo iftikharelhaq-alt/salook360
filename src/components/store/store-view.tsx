@@ -8,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Gift } from "lucide-react";
 
-export function StoreView() {
+export function StoreView({ header }: { header: React.ReactNode }) {
     const { toast } = useToast();
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -23,11 +23,7 @@ export function StoreView() {
 
     return (
         <div className="bg-background flex-1 flex flex-col">
-            <header className="sticky top-0 bg-background/80 backdrop-blur-sm z-10 p-4 border-b">
-                <h1 className="text-2xl font-headline font-bold text-primary text-center">
-                    Store
-                </h1>
-            </header>
+            {header}
             <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 flex flex-col items-center justify-center text-center">
 
                 <div className="p-4 bg-accent/10 rounded-full">

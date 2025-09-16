@@ -1,16 +1,23 @@
 
+
 import Link from "next/link";
 import { DailyTip } from "./daily-tip";
 import { Routines } from "./routines";
 import Logo from "../logo";
 import { mockRoutines } from "@/lib/mock-data";
 import { Card } from "../ui/card";
-import { BookCopy, Dumbbell, Hand, Search, BookOpenCheck, ShieldCheck, HeartPulse, Salad, Check } from "lucide-react";
+import { BookCopy, Dumbbell, Hand, Search, BookOpenCheck, ShieldCheck, HeartPulse, Salad, Check, ChevronDown } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 import { WaterIntakeCard } from "./water-intake-card";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
 
 
-export function DashboardView() {
+export function DashboardView({ header }: { header: React.ReactNode }) {
   const faithRoutines = mockRoutines.filter(r => r.pillar === 'Faith');
   const fitnessRoutines = mockRoutines.filter(r => r.pillar === 'Fitness' && r.id !== '4'); // Exclude water intake
   const focusRoutines = mockRoutines.filter(r => r.pillar === 'Focus');
@@ -19,13 +26,7 @@ export function DashboardView() {
 
   return (
     <div className="bg-background flex-1 flex flex-col">
-      <header className="p-4 md:p-6 flex items-center justify-between sticky top-0 bg-background/80 backdrop-blur-sm z-10 border-b">
-        <div>
-          <h1 className="text-2xl font-bold text-foreground">Hello,</h1>
-          <p className="text-3xl font-headline text-primary">Sincere Seeker</p>
-        </div>
-        <Logo />
-      </header>
+      {header}
       
       <div className="p-4 md:p-6 space-y-6 flex-1 overflow-y-auto">
         <DailyTip />
