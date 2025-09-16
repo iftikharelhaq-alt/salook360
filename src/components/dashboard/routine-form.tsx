@@ -1,13 +1,13 @@
 
 "use client";
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useFormStatus } from 'react-dom';
 import { createRoutine } from '@/lib/actions';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Wand2 } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useActionState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { Routine } from '@/lib/types';
 import { RoutineCard } from './routines';
@@ -28,7 +28,7 @@ function SubmitButton() {
 }
 
 export function RoutineForm() {
-  const [state, formAction] = useFormState(createRoutine, initialState as { error: string | null; routine: Routine | null });
+  const [state, formAction] = useActionState(createRoutine, initialState as { error: string | null; routine: Routine | null });
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
 
