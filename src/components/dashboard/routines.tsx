@@ -3,13 +3,25 @@
 
 import { useState } from 'react';
 import { mockRoutines } from '@/lib/mock-data';
-import type { Routine, Step } from '@/lib/types';
+import type { Routine, Step, Pillar } from '@/lib/types';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
 import { Button } from '../ui/button';
-import { Trash2 } from 'lucide-react';
+import { BookCopy, Dumbbell, Hand, MoreVertical, Trash2 } from 'lucide-react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+
+const pillarIcons: Record<Pillar, React.ElementType> = {
+  Faith: Hand,
+  Fitness: Dumbbell,
+  Focus: BookCopy,
+};
 
 export function RoutineCard({ routine: initialRoutine, isNew = false }: { routine: Routine; isNew?: boolean }) {
     const [routine, setRoutine] = useState(initialRoutine);
@@ -26,14 +38,29 @@ export function RoutineCard({ routine: initialRoutine, isNew = false }: { routin
     const completedSteps = routine.steps.filter(step => step.completed).length;
     const totalSteps = routine.steps.length;
     const progress = totalSteps > 0 ? (completedSteps / totalSteps) * 100 : 0;
+    
+    const PillarIcon = pillarIcons[routine.pillar];
 
     return (
         <Card className={cn("transition-all", isNew && "border-accent ring-2 ring-accent/50")}>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-                <CardTitle className="text-lg font-headline">{routine.title}</CardTitle>
-                <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-destructive">
-                    <Trash2 className="h-4 w-4" />
-                </Button>
+                <CardTitle className="text-lg font-headline flex items-center gap-2">
+                    <PillarIcon className="h-5 w-5 text-primary" />
+                    {routine.title}
+                </CardTitle>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground">
+                        <MoreVertical className="h-4 w-4" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuItem className="text-destructive">
+                      <Trash2 className="mr-2 h-4 w-4" />
+                      Delete
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
             </CardHeader>
             <CardContent>
                 <ul className="space-y-3">
@@ -43,7 +70,7 @@ export function RoutineCard({ routine: initialRoutine, isNew = false }: { routin
                                 id={step.id}
                                 checked={step.completed}
                                 onCheckedChange={() => handleStepToggle(step.id)}
-                                className="h-5 w-5 rounded-full"
+                                className="h-5 w-5 rounded-full data-[state=checked]:bg-primary"
                             />
                             <label
                                 htmlFor={step.id}
@@ -65,8 +92,17 @@ export function RoutineCard({ routine: initialRoutine, isNew = false }: { routin
 }
 
 
-export function Routines() {
-  const [routines, setRoutines] = useState<Routine[]>(mockRoutines);
+export function Routines({routines, pillar}: {routines: Routine[], pillar: Pillar}) {
+  if(routines.length === 0){
+    return (
+        <div className="text-center py-10 px-4 border-2 border-dashed rounded-lg">
+            <h3 className="text-lg font-semibold text-foreground">No {pillar} Routines Yet</h3>
+            <p className="text-sm text-muted-foreground mt-2">
+                Create a new routine or add one from the templates below.
+            </p>
+        </div>
+    )
+  }
 
   return (
     <div className="space-y-4">

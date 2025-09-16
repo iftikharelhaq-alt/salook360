@@ -1,4 +1,6 @@
 
+export type Pillar = 'Faith' | 'Fitness' | 'Focus';
+
 export type Step = {
   id: string;
   text: string;
@@ -8,7 +10,11 @@ export type Step = {
 export type Routine = {
   id: string;
   title: string;
+  pillar: Pillar;
   steps: Step[];
+  isTemplate?: boolean;
+  description?: string;
+  creatorId?: string;
 };
 
 export type User = {

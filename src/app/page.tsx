@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from 'react';
@@ -51,7 +52,7 @@ export default function Home() {
 
   return (
     <>
-      <main className="flex-1 overflow-y-auto">
+      <main className="flex-1 overflow-y-auto flex flex-col">
         {renderView()}
       </main>
 
@@ -77,7 +78,7 @@ export default function Home() {
       </footer>
 
       <Dialog open={isCreateOpen} onOpenChange={setCreateOpen}>
-        <DialogContent>
+        <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
             <DialogTitle>Create with AI</DialogTitle>
             <DialogDescription>

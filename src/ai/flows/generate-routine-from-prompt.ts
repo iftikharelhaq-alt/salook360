@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -13,15 +14,17 @@ import {z} from 'genkit';
 
 const GenerateRoutineFromPromptInputSchema = z.object({
   prompt: z.string().describe('A prompt describing the desired routine.'),
+  pillar: z.enum(['Faith', 'Fitness', 'Focus']).describe('The pillar the routine belongs to.'),
 });
 export type GenerateRoutineFromPromptInput = z.infer<
   typeof GenerateRoutineFromPromptInputSchema
 >;
 
 const GenerateRoutineFromPromptOutputSchema = z.object({
-  routine: z
+  title: z.string().describe('A short, descriptive title for the routine.'),
+  steps: z
     .array(z.string())
-    .describe('A list of steps for the generated routine.'),
+    .describe('A list of actionable steps for the generated routine.'),
 });
 export type GenerateRoutineFromPromptOutput = z.infer<
   typeof GenerateRoutineFromPromptOutputSchema
@@ -37,12 +40,16 @@ const prompt = ai.definePrompt({
   name: 'generateRoutineFromPromptPrompt',
   input: {schema: GenerateRoutineFromPromptInputSchema},
   output: {schema: GenerateRoutineFromPromptOutputSchema},
-  prompt: `You are a helpful assistant that generates routines based on user prompts.
+  prompt: `You are a helpful assistant that generates routines for a mobile app called SALOOK360.
+  The app helps users build habits across three pillars: Faith, Fitness, and Focus.
 
-  Generate a routine with a list of steps based on the following prompt: {{{prompt}}}
+  Generate a routine based on the user's prompt, keeping in mind the specified pillar.
+  
+  Pillar: {{{pillar}}}
+  User's Prompt: {{{prompt}}}
 
-  The routine should be easy to follow and implement in daily life.
-  Return the routine as a JSON array of strings.
+  The routine should have a clear title and a list of actionable, concise steps.
+  Return the output as a JSON object with a 'title' string and a 'steps' array of strings.
   `,
 });
 

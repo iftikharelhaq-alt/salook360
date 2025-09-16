@@ -1,43 +1,109 @@
 
-import { Routine, Post, User } from './types';
+import type { Routine, Post, User, Pillar } from './types';
 
-export const mockRoutines: Routine[] = [
-  {
-    id: '1',
-    title: 'Morning Spiritual Boost',
-    steps: [
-      { id: '1-1', text: 'Perform Fajr prayer', completed: true },
-      { id: '1-2', text: 'Read a page of the Quran', completed: true },
-      { id: '1-3', text: 'Morning Dhikr (remembrance)', completed: false },
-      { id: '1-4', text: 'Set intentions for the day', completed: false },
-    ],
-  },
-  {
-    id: '2',
-    title: 'Productive Afternoon',
-    steps: [
-      { id: '2-1', text: 'Perform Dhuhr prayer', completed: false },
-      { id: '2-2', text: 'Work on a personal project for 30 minutes', completed: false },
-      { id: '2-3', text: 'Take a 10-minute walk', completed: false },
-    ],
-  },
-  {
-    id: '3',
-    title: 'Evening Wind-down',
-    steps: [
-      { id: '3-1', text: 'Perform Maghrib prayer', completed: true },
-      { id: '3-2', text: 'Family time / connect with loved ones', completed: false },
-      { id: '3-3', text: 'Journaling and reflection', completed: false },
-      { id: '3-4', text: 'Perform Isha prayer', completed: false },
-    ],
-  },
-];
-
-const mockUsers: User[] = [
+export const mockUsers: User[] = [
     { id: 'u1', name: 'Aisha Ahmed', avatarUrl: 'https://picsum.photos/seed/avatar1/100/100' },
     { id: 'u2', name: 'Bilal Khan', avatarUrl: 'https://picsum.photos/seed/avatar2/100/100' },
     { id: 'u3', name: 'Fatima Zahra', avatarUrl: 'https://picsum.photos/seed/avatar3/100/100' },
     { id: 'u4', name: 'Yusuf Ali', avatarUrl: 'https://picsum.photos/seed/avatar4/100/100' },
+    { id: 'u5', name: 'Sincere Seeker', avatarUrl: 'https://picsum.photos/seed/user-avatar/100/100' },
+];
+
+
+export const mockTemplates: Routine[] = [
+  {
+    id: 't1',
+    title: 'Morning Athkar',
+    description: 'Start your day with remembrance of Allah.',
+    pillar: 'Faith',
+    isTemplate: true,
+    steps: [
+      { id: 't1-1', text: 'Recite Ayat al-Kursi', completed: false },
+      { id: 't1-2', text: 'Say "SubhanAllah", "Alhamdulillah", "Allahu Akbar" (33 times each)', completed: false },
+      { id: 't1-3', text: 'Recite morning supplications (e.g., from Hisnul Muslim)', completed: false },
+      { id: 't1-4', text: 'Set a positive intention for the day', completed: false },
+    ],
+  },
+  {
+    id: 't2',
+    title: 'Prophetic Diet Basics',
+    description: 'Embrace a healthier lifestyle with Sunnah-inspired eating habits.',
+    pillar: 'Fitness',
+    isTemplate: true,
+    steps: [
+      { id: 't2-1', text: 'Start meals with "Bismillah"', completed: false },
+      { id: 't2-2', text: 'Eat with your right hand', completed: false },
+      { id: 't2-3', text: 'Incorporate dates, honey, and olives into your diet', completed: false },
+      { id: 't2-4', text: 'Practice mindful eating, filling 1/3 stomach for food, 1/3 for water, 1/3 for air', completed: false },
+      { id: 't2-5', text: 'Avoid overeating', completed: false },
+    ],
+  },
+  {
+    id: 't3',
+    title: '7-Day Quran Habit',
+    description: 'Build a consistent relationship with the Quran.',
+    pillar: 'Faith',
+    isTemplate: true,
+    steps: [
+      { id: 't3-1', text: 'Day 1: Read Surah Al-Fatihah with translation', completed: false },
+      { id: 't3-2', text: 'Day 2: Read first 5 verses of Surah Al-Baqarah', completed: false },
+      { id: 't3-3', text: 'Day 3: Read a page from a Juz you enjoy', completed: false },
+      { id: 't3-4', text: 'Day 4: Listen to a short Quran recitation', completed: false },
+      { id: 't3-5', text: 'Day 5: Reflect on one verse that stood out to you', completed: false },
+      { id: 't3-6', text: 'Day 6: Learn the meaning of a new Arabic word from the Quran', completed: false },
+      { id: 't3-7', text: 'Day 7: Share what you learned with a friend or family member', completed: false },
+    ],
+  },
+   {
+    id: 't4',
+    title: 'Digital Detox',
+    description: 'Reduce screen time and increase mindfulness.',
+    pillar: 'Focus',
+    isTemplate: true,
+    steps: [
+      { id: 't4-1', text: 'No phone for the first hour of the day', completed: false },
+      { id: 't4-2', text: 'Set a 30-minute time limit for social media', completed: false },
+      { id: 't4-3', text: 'Turn off non-essential notifications', completed: false },
+      { id: 't4-4', text: 'Read a physical book for 15 minutes', completed: false },
+    ],
+  },
+];
+
+
+export const mockRoutines: Routine[] = [
+  {
+    id: '1',
+    title: 'Daily Salah',
+    pillar: 'Faith',
+    steps: [
+      { id: '1-1', text: 'Fajr', completed: true },
+      { id: '1-2', text: 'Dhuhr', completed: true },
+      { id: '1-3', text: 'Asr', completed: false },
+      { id: '1-4', text: 'Maghrib', completed: false },
+      { id: '1-5', text: 'Isha', completed: false },
+    ],
+  },
+  {
+    id: '2',
+    title: 'Daily Steps Goal',
+    pillar: 'Fitness',
+    steps: [
+      { id: '2-1', text: 'Morning walk (15 mins)', completed: true },
+      { id: '2-2', text: 'Walk during lunch break (10 mins)', completed: false },
+      { id: '2-3', text: 'Evening stroll (20 mins)', completed: false },
+    ],
+  },
+  {
+    id: '3',
+    title: 'Deep Work Session',
+    pillar: 'Focus',
+    steps: [
+      { id: '3-1', text: 'Define top priority task', completed: true },
+      { id: '3-2', text: 'Work for 45 minutes, no distractions', completed: false },
+      { id: '3-3', text: 'Take a 10-minute break away from screen', completed: false },
+      { id: '3-4', text: 'Review progress and plan next step', completed: false },
+    ],
+  },
 ];
 
 export const mockFeed: Post[] = [
@@ -51,7 +117,7 @@ export const mockFeed: Post[] = [
     {
         id: 'p2',
         user: mockUsers[1],
-        content: 'Struggled with focus today but managed to get my afternoon tasks done. The "Productive Afternoon" routine on SALOOK360 really helps structure my time.',
+        content: 'Struggled with focus today but managed to get my afternoon tasks done. The "Deep Work Session" routine on SALOOK360 really helps.',
         timestamp: '5 hours ago',
         likes: 8,
     },
@@ -65,7 +131,7 @@ export const mockFeed: Post[] = [
     {
         id: 'p4',
         user: mockUsers[3],
-        content: "Just created a new routine for learning Arabic using the AI generator. The steps look great! Let's see how it goes. #Sālook360",
+        content: "Just copied the 'Prophetic Diet Basics' template. Excited to start this journey! #Sālook360 #SunnahHealth",
         timestamp: '2 days ago',
         likes: 12,
     },
