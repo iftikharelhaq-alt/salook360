@@ -78,8 +78,8 @@ export function DashboardView() {
                                 <HeartPulse className="h-6 w-6 text-secondary" />
                             </div>
                             <div>
-                                <h3 className="font-headline text-lg text-primary">Light Workout</h3>
-                                <p className="text-sm text-muted-foreground">Quick exercises to stay active.</p>
+                                <h3 className="font-headline text-lg text-primary">Workouts</h3>
+                                <p className="text-sm text-muted-foreground">Explore different exercise routines.</p>
                             </div>
                         </Card>
                     </Link>
