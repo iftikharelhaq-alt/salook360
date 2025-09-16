@@ -77,6 +77,7 @@ export const mockRoutines: Routine[] = [
     pillar: 'Faith',
     steps: [
       { id: '1-1', text: 'Fajr', completed: true },
+      { id: '1-9', text: 'Ishraaq (Optional)', completed: false },
       { id: '1-6', text: 'Chasht (Optional)', completed: false },
       { id: '1-2', text: 'Dhuhr', completed: true },
       { id: '1-3', text: 'Asr', completed: false },
