@@ -2,8 +2,8 @@
 "use client";
 
 import React, { useState, useRef } from 'react';
-import { Home as HomeIcon, Users, User, ShoppingBag, Menu, ClipboardList } from 'lucide-react';
-
+import { Home as HomeIcon, Users, User, ShoppingBag, Menu, ClipboardList, LayoutGrid } from 'lucide-react';
+import Link from 'next/link';
 import { DashboardView } from '@/components/dashboard/dashboard-view';
 import { SocialHubView } from '@/components/social/social-hub-view';
 import { ProfileView } from '@/components/profile/profile-view';
@@ -72,6 +72,7 @@ export default function Home() {
 
     const centeredHeader = (title: string) => (
         <header className="sticky top-0 bg-background/80 backdrop-blur-sm z-10 p-4 border-b flex justify-between items-center">
+             <div className="w-10"></div>
             <h1 className="text-2xl font-headline font-bold text-primary text-center flex-1">
                 {title}
             </h1>
@@ -133,18 +134,36 @@ export default function Home() {
     }
   };
 
-  const NavButton = ({ view, icon: Icon, label }: { view: ActiveView; icon: React.ElementType; label: string }) => (
-    <button
-      onClick={() => setActiveView(view)}
-      className={cn(
+  const NavButton = ({ view, icon: Icon, label, href }: { view?: ActiveView; icon: React.ElementType; label: string, href?: string }) => {
+    const content = (
+        <>
+            <Icon className="h-6 w-6" />
+            <span>{label}</span>
+        </>
+    );
+
+    const className = cn(
         "flex flex-col items-center justify-center gap-1 text-xs font-medium w-full h-full transition-colors",
         activeView === view ? "text-primary" : "text-muted-foreground hover:text-primary"
-      )}
-    >
-      <Icon className="h-6 w-6" />
-      <span>{label}</span>
-    </button>
-  );
+    );
+
+    if (href) {
+        return (
+            <Link href={href} className={className}>
+                {content}
+            </Link>
+        )
+    }
+
+    return (
+        <button
+            onClick={() => setActiveView(view!)}
+            className={className}
+            >
+            {content}
+        </button>
+    );
+  }
 
   return (
     <div ref={mainContainerRef} className="h-full flex flex-col relative">
@@ -169,7 +188,7 @@ export default function Home() {
             </div>
             
             <NavButton view="social" icon={Users} label="Social Hub" />
-            <NavButton view="profile" icon={User} label="Profile" />
+            <NavButton href="/analytics" icon={LayoutGrid} label="Dashboard" />
         </div>
       </footer>
 
