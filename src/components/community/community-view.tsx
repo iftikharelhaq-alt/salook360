@@ -1,3 +1,4 @@
+
 import { mockFeed } from "@/lib/mock-data";
 import { PostCard } from "./post-card";
 import { Card, CardContent } from "../ui/card";
