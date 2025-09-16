@@ -9,12 +9,13 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
 import { Button } from '../ui/button';
-import { BookCopy, Dumbbell, Hand, MoreVertical, Trash2 } from 'lucide-react';
+import { BookCopy, Dumbbell, Hand, MoreVertical, Trash2, Bell } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuSeparator
 } from "@/components/ui/dropdown-menu"
 
 const pillarIcons: Record<Pillar, React.ElementType> = {
@@ -55,6 +56,11 @@ export function RoutineCard({ routine: initialRoutine, isNew = false }: { routin
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
+                    <DropdownMenuItem>
+                      <Bell className="mr-2 h-4 w-4" />
+                      Set Reminders
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
                     <DropdownMenuItem className="text-destructive">
                       <Trash2 className="mr-2 h-4 w-4" />
                       Delete
