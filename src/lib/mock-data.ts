@@ -123,6 +123,16 @@ export const mockRoutines: Routine[] = [
       { id: '3-4', text: 'Schedule your deep work sessions in your calendar.', completed: false },
     ],
   },
+  {
+    id: '5',
+    title: "Today's To-Do List",
+    pillar: 'Focus',
+    steps: [
+      { id: '5-1', text: 'Plan your top 3 priorities', completed: false },
+      { id: '5-2', text: 'Review yesterday\'s accomplishments', completed: false },
+      { id: '5-3', text: 'Tidy up your workspace for 5 minutes', completed: false },
+    ],
+  },
 ];
 
 export const mockFeed: Post[] = [
