@@ -47,7 +47,7 @@ export const mockTemplates: Routine[] = [
     steps: [
       { id: 't3-1', text: 'Day 1: Read Surah Al-Fatihah with translation', completed: false },
       { id: 't3-2', text: 'Day 2: Read first 5 verses of Surah Al-Baqarah', completed: false },
-      { id: 't3-3', text: 'Day 3: Read a page from a Juz you enjoy', completed: false },
+      { id: 't3-3', text: 'Read a page from a Juz you enjoy', completed: false },
       { id: 't3-4', text: 'Listen to a short Quran recitation', completed: false },
       { id: 't3-5', text: 'Reflect on one verse that stood out to you', completed: false },
       { id: 't3-6', text: 'Learn the meaning of a new Arabic word from the Quran', completed: false },
@@ -114,13 +114,13 @@ export const mockRoutines: Routine[] = [
   },
   {
     id: '3',
-    title: 'Deep Work Session',
+    title: 'Deep Work Tips',
     pillar: 'Focus',
     steps: [
-      { id: '3-1', text: 'Define top priority task', completed: true },
-      { id: '3-2', text: 'Work for 45 minutes, no distractions', completed: false },
-      { id: '3-3', text: 'Take a 10-minute break away from screen', completed: false },
-      { id: '3-4', text: 'Review progress and plan next step', completed: false },
+      { id: '3-1', text: 'Eliminate distractions: silence your phone & notifications.', completed: false },
+      { id: '3-2', text: 'Use the Pomodoro Technique (25 min work, 5 min break).', completed: false },
+      { id: '3-3', text: 'Clearly define your single most important task.', completed: false },
+      { id: '3-4', text: 'Schedule your deep work sessions in your calendar.', completed: false },
     ],
   },
 ];
