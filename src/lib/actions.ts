@@ -4,6 +4,7 @@
 import { generateSunnahTip } from "@/ai/flows/generate-sunnah-tip";
 import { generateGoalTip } from "@/ai/flows/generate-goal-tip";
 import { generateRoutineFromPrompt } from "@/ai/flows/generate-routine-from-prompt";
+import { generateMilestones } from "@/ai/flows/generate-milestones";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 
@@ -68,4 +69,17 @@ export async function createRoutine(prevState: any, formData: FormData) {
       routine: null,
     };
   }
+}
+
+export async function getMilestonesForGoal({ goal }: { goal: string }) {
+    if (!goal) {
+        return { milestones: [], error: "Goal cannot be empty." };
+    }
+    try {
+        const { milestones } = await generateMilestones({ goal });
+        return { milestones, error: null };
+    } catch (error) {
+        console.error(error);
+        return { milestones: [], error: "Failed to generate milestones from AI. Please try again." };
+    }
 }

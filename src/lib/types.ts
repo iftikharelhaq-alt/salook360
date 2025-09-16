@@ -32,3 +32,15 @@ export type Post = {
   timestamp: string;
   likes: number;
 };
+
+export type Milestone = {
+  id: string;
+  text: string;
+  completed: boolean;
+};
+
+export type Goal = {
+  title: string;
+  progress: number;
+  milestones: Milestone[];
+};
