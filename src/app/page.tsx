@@ -18,6 +18,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { RoutineForm } from '@/components/dashboard/routine-form';
+import Logo from '@/components/logo';
 
 type ActiveView = 'dashboard' | 'social' | 'profile' | 'store';
 
@@ -70,7 +71,7 @@ export default function Home() {
                     className="w-16 h-16 rounded-full bg-accent hover:bg-accent/90 shadow-lg -translate-y-6"
                     onClick={() => setCreateOpen(true)}
                 >
-                    <Bot className="h-8 w-8 text-accent-foreground" />
+                    <Logo />
                 </Button>
             </div>
             
@@ -82,9 +83,9 @@ export default function Home() {
       <Dialog open={isCreateOpen} onOpenChange={setCreateOpen}>
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
-            <DialogTitle>Create with AI</DialogTitle>
+            <DialogTitle>SALOOK AI</DialogTitle>
             <DialogDescription>
-              Describe your goal and let AI create a personalized routine for you.
+              Describe your goal and let our AI create a personalized routine for you. This is the first of many AI features to come.
             </DialogDescription>
           </DialogHeader>
           <RoutineForm onRoutineCreated={() => setCreateOpen(false)} />
