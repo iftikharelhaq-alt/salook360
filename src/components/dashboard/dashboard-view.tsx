@@ -104,7 +104,7 @@ export function DashboardView({ header }: { header: React.ReactNode }) {
                                 <Target className="h-6 w-6 text-primary" />
                             </div>
                             <div>
-                                <h3 className="font-headline text-lg text-primary">Monthly Goal</h3>
+                                <h3 className="font-headline text-lg text-primary">GOAL</h3>
                                 <p className="text-sm text-muted-foreground">Track your progress towards a big goal.</p>
                             </div>
                         </Card>
