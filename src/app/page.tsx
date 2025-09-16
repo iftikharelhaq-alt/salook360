@@ -153,14 +153,14 @@ export default function Home() {
       </main>
 
       <footer className="h-20 bg-card border-t shadow-inner">
-        <div className="grid grid-cols-4 h-full items-center">
+        <div className="grid grid-cols-5 h-full items-center">
             <NavButton view="dashboard" icon={LayoutDashboard} label="Dashboard" />
             <NavButton view="routines" icon={ClipboardList} label="My Routines" />
             
-            <div className="flex justify-center items-center h-full">
+            <div className="flex justify-center items-center">
                 <Button 
                     size="icon"
-                    className="w-16 h-16 rounded-full bg-accent hover:bg-accent/90 shadow-lg -translate-y-6"
+                    className="w-14 h-14 rounded-full bg-accent hover:bg-accent/90 shadow-lg -translate-y-4"
                     onClick={() => setCreateOpen(true)}
                 >
                     <Logo />
@@ -169,6 +169,7 @@ export default function Home() {
             </div>
             
             <NavButton view="social" icon={Users} label="Social Hub" />
+            <NavButton view="profile" icon={User} label="Profile" />
         </div>
       </footer>
 
