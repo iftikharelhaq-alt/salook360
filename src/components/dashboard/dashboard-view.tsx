@@ -32,7 +32,7 @@ export function DashboardView({ header }: { header: React.ReactNode }) {
         <DailyTip />
 
         <div>
-            <h2 className="text-2xl font-headline text-primary mb-4">My Routines</h2>
+            <h2 className="text-2xl font-headline text-primary mb-4">SALOOK360 Routine</h2>
             <Tabs defaultValue="faith" className="w-full">
                 <TabsList className="grid w-full grid-cols-3">
                     <TabsTrigger value="faith">
