@@ -1,51 +1,36 @@
 
-'use client';
+'use server';
 
-import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
-import { useToast } from '@/hooks/use-toast';
 import { Share2, Plus, Minus, CheckCircle, Award } from 'lucide-react';
 import type { Challenge } from '@/lib/types';
+import { revalidatePath } from 'next/cache';
 
-export function ChallengeCard({ challenge }: { challenge: Challenge }) {
-  const [joined, setJoined] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const { toast } = useToast();
+export async function ChallengeCard({ challenge }: { challenge: Challenge }) {
 
-  const isCompleted = progress >= challenge.goal;
+  const progress = 0;
+  const joined = false;
 
-  const handleJoin = () => {
-    setJoined(true);
-    toast({
-      title: 'Challenge Joined!',
-      description: `You've started the "${challenge.title}" challenge.`,
-    });
+  const handleJoin = async () => {
+    'use server';
+    revalidatePath('/challenges');
   };
 
-  const handleProgress = (amount: number) => {
-    setProgress(prev => {
-      const newProgress = Math.max(0, Math.min(challenge.goal, prev + amount));
-      if(newProgress >= challenge.goal && prev < challenge.goal) {
-        toast({
-            title: 'Challenge Completed!',
-            description: `Congratulations! You've completed "${challenge.title}".`,
-        });
-      }
-      return newProgress;
-    });
+  const handleProgress = async (amount: number) => {
+    'use server';
+    revalidatePath('/challenges');
   };
-  
-  const handleShare = () => {
-      toast({
-          title: 'Shared to Feed!',
-          description: `You've shared your completion of "${challenge.title}".`
-      });
+
+  const handleShare = async () => {
+    'use server';
+    revalidatePath('/challenges');
   }
 
   const progressPercentage = (progress / challenge.goal) * 100;
   const Icon = challenge.icon;
+  const isCompleted = progress >= challenge.goal;
 
   return (
     <Card className={isCompleted ? 'border-accent' : ''}>
@@ -58,7 +43,7 @@ export function ChallengeCard({ challenge }: { challenge: Challenge }) {
           <CardDescription>{challenge.description}</CardDescription>
         </div>
       </CardHeader>
-      
+
       {joined && (
         <>
             <CardContent>
@@ -73,23 +58,29 @@ export function ChallengeCard({ challenge }: { challenge: Challenge }) {
             <CardFooter className="flex gap-2">
                 {!isCompleted ? (
                     <>
-                        <Button variant="outline" size="icon" onClick={() => handleProgress(-1)} disabled={progress === 0}>
-                            <Minus className="h-4 w-4" />
-                        </Button>
-                        <Button variant="outline" className="flex-1" onClick={() => handleProgress(1)}>
-                            <Plus className="mr-2 h-4 w-4" /> Add Progress
-                        </Button>
+                        <form action={() => handleProgress(-1)}>
+                          <Button variant="outline" size="icon" disabled={progress === 0}>
+                              <Minus className="h-4 w-4" />
+                          </Button>
+                        </form>
+                        <form action={() => handleProgress(1)} className="flex-1">
+                          <Button variant="outline" className="w-full">
+                              <Plus className="mr-2 h-4 w-4" /> Add Progress
+                          </Button>
+                        </form>
                     </>
                 ) : (
-                    <>
+                    <div className="w-full flex items-center gap-2">
                         <div className="flex items-center gap-2 text-accent font-semibold p-2 bg-accent/10 rounded-md w-full">
                             <Award className="h-5 w-5" />
                             <span>Challenge Complete!</span>
                         </div>
-                         <Button onClick={handleShare} size="icon" variant="ghost">
-                            <Share2 className="h-5 w-5"/>
-                        </Button>
-                    </>
+                        <form action={handleShare}>
+                          <Button size="icon" variant="ghost">
+                              <Share2 className="h-5 w-5"/>
+                          </Button>
+                        </form>
+                    </div>
                 )}
             </CardFooter>
         </>
@@ -97,9 +88,11 @@ export function ChallengeCard({ challenge }: { challenge: Challenge }) {
 
       {!joined && (
         <CardFooter>
-          <Button onClick={handleJoin} className="w-full">
-            <CheckCircle className="mr-2 h-4 w-4" /> Join Challenge
-          </Button>
+          <form action={handleJoin} className="w-full">
+            <Button className="w-full">
+                <CheckCircle className="mr-2 h-4 w-4" /> Join Challenge
+            </Button>
+          </form>
         </CardFooter>
       )}
     </Card>
