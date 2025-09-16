@@ -8,7 +8,7 @@ import { BookCopy, Dumbbell, Hand, PlusCircle } from "lucide-react";
 import { Button } from "../ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 import { Pillar } from "@/lib/types";
-import { Carousel, CarouselContent, CarouselItem } from "../ui/carousel";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "../ui/carousel";
 
 export function DashboardView() {
   const faithRoutines = mockRoutines.filter(r => r.pillar === 'Faith');
@@ -61,19 +61,18 @@ export function DashboardView() {
         </div>
 
 
-        <div>
+        <div className="relative">
           <h2 className="text-2xl font-headline text-primary mb-4">Discover Templates</h2>
           <Carousel opts={{
             align: "start",
-            loop: true,
           }} className="w-full">
             <CarouselContent>
               {mockTemplates.map((template, index) => {
                 const Icon = pillarIcons[template.pillar];
                 return (
-                  <CarouselItem key={index} className="basis-11/12">
+                  <CarouselItem key={index} className="basis-11/12 md:basis-1/2 lg:basis-1/3">
                      <div className="p-1">
-                        <Card className="flex flex-col bg-gradient-to-tr from-card to-primary/5 border-primary/10 shadow-md">
+                        <Card className="flex flex-col bg-gradient-to-tr from-card to-primary/5 border-primary/10 shadow-md h-full">
                         <CardHeader className="pb-4">
                             <div className="flex items-center gap-3">
                                 <div className="p-3 bg-primary/10 rounded-lg">
@@ -93,7 +92,7 @@ export function DashboardView() {
                             {template.steps.length > 2 && <li>...and {template.steps.length - 2} more</li>}
                             </ul>
                         </CardContent>
-                        <div className="p-4 pt-0">
+                        <div className="p-4 pt-0 mt-auto">
                             <Button className="w-full bg-primary/90 hover:bg-primary text-primary-foreground">
                             <PlusCircle className="mr-2" /> Add to My Routines
                             </Button>
@@ -104,6 +103,8 @@ export function DashboardView() {
                 )
               })}
             </CarouselContent>
+            <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-background/50 backdrop-blur-sm" />
+            <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-background/50 backdrop-blur-sm" />
           </Carousel>
         </div>
       </div>
