@@ -1,4 +1,5 @@
 
+import Link from "next/link";
 import { DailyTip } from "./daily-tip";
 import { Routines } from "./routines";
 import Logo from "../logo";
@@ -9,7 +10,6 @@ import { Button } from "../ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 import { Pillar } from "@/lib/types";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "../ui/carousel";
-import { Separator } from "../ui/separator";
 
 export function DashboardView() {
   const faithRoutines = mockRoutines.filter(r => r.pillar === 'Faith');
@@ -68,48 +68,42 @@ export function DashboardView() {
             align: "start",
           }} className="w-full">
             <CarouselContent>
-              {mockTemplates.map((template, index) => {
+              {mockTemplates.map((template) => {
                 const Icon = pillarIcons[template.pillar];
                 return (
-                  <CarouselItem key={index} className="basis-11/12 md:basis-1/2 lg:basis-1/3">
-                     <div className="p-1">
-                        <Card className="flex flex-col justify-between bg-card border shadow-sm h-full rounded-xl">
-                          <div>
-                            <CardHeader>
-                                <div className="flex justify-between items-start">
-                                    <div>
-                                        <CardTitle className="font-headline text-lg mb-1">{template.title}</CardTitle>
-                                        <CardDescription>{template.description}</CardDescription>
+                  <CarouselItem key={template.id} className="basis-11/12 md:basis-1/2 lg:basis-1/3">
+                     <div className="p-1 h-full">
+                        <Link href={`/templates/${template.id}`} className="block h-full">
+                            <Card className="flex flex-col justify-between bg-card border shadow-sm h-full rounded-xl hover:border-primary transition-colors">
+                                <CardHeader>
+                                    <div className="flex justify-between items-start">
+                                        <div>
+                                            <CardTitle className="font-headline text-lg mb-1">{template.title}</CardTitle>
+                                            <CardDescription>{template.description}</CardDescription>
+                                        </div>
+                                        <div className="p-3 bg-primary/10 rounded-lg shrink-0">
+                                            <Icon className="text-primary h-6 w-6" />
+                                        </div>
                                     </div>
-                                    <div className="p-3 bg-primary/10 rounded-lg shrink-0">
-                                        <Icon className="text-primary h-6 w-6" />
-                                    </div>
-                                </div>
-                            </CardHeader>
-                            <CardContent>
-                                <Separator className="my-4" />
-                                <ul className="space-y-3">
-                                    {template.steps.slice(0, 3).map(step => (
-                                        <li key={step.id} className="flex items-center gap-3 text-sm text-muted-foreground">
+                                </CardHeader>
+                                <CardContent>
+                                    <ul className="space-y-3">
+                                        {template.steps.slice(0, 2).map(step => (
+                                            <li key={step.id} className="flex items-center gap-3 text-sm text-muted-foreground">
+                                                <CheckCircle2 className="h-4 w-4 text-primary/50" />
+                                                <span>{step.text}</span>
+                                            </li>
+                                        ))}
+                                        {template.steps.length > 2 && (
+                                        <li className="flex items-center gap-3 text-sm text-muted-foreground font-medium">
                                             <CheckCircle2 className="h-4 w-4 text-primary/50" />
-                                            <span>{step.text}</span>
+                                            <span>...and {template.steps.length - 2} more steps.</span>
                                         </li>
-                                    ))}
-                                    {template.steps.length > 3 && (
-                                       <li className="flex items-center gap-3 text-sm text-muted-foreground font-medium">
-                                          <CheckCircle2 className="h-4 w-4 text-primary/50" />
-                                           <span>...and {template.steps.length - 3} more steps.</span>
-                                       </li>
-                                    )}
-                                </ul>
-                            </CardContent>
-                          </div>
-                          <div className="p-4 pt-0">
-                              <Button className="w-full bg-primary/90 hover:bg-primary text-primary-foreground">
-                                  <PlusCircle className="mr-2 h-4 w-4" /> Add to My Routines
-                              </Button>
-                          </div>
-                        </Card>
+                                        )}
+                                    </ul>
+                                </CardContent>
+                            </Card>
+                        </Link>
                      </div>
                   </CarouselItem>
                 )
