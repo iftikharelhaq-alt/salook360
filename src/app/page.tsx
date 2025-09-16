@@ -50,7 +50,7 @@ export default function Home() {
                                 <Menu className="h-6 w-6" />
                             </Button>
                         </SheetTrigger>
-                        <SheetContent>
+                        <SheetContent side="left">
                             <SheetHeader>
                                 <SheetTitle className="font-headline">Menu</SheetTitle>
                             </SheetHeader>
@@ -78,7 +78,7 @@ export default function Home() {
                                 <Menu className="h-6 w-6" />
                             </Button>
                         </SheetTrigger>
-                        <SheetContent>
+                        <SheetContent side="left">
                             <SheetHeader>
                                 <SheetTitle className="font-headline">Menu</SheetTitle>
                             </SheetHeader>
