@@ -73,8 +73,8 @@ export function DashboardView() {
                     <Routines routines={fitnessRoutines} pillar="Fitness" />
                     <Link href="#">
                         <Card className="flex items-center p-4 gap-4 hover:bg-primary/5 transition-colors">
-                            <div className="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
-                                <HeartPulse className="h-6 w-6 text-blue-600" />
+                            <div className="p-3 bg-secondary/10 rounded-lg">
+                                <HeartPulse className="h-6 w-6 text-secondary" />
                             </div>
                             <div>
                                 <h3 className="font-headline text-lg text-primary">Light Workout</h3>
@@ -84,8 +84,8 @@ export function DashboardView() {
                     </Link>
                      <Link href="#">
                         <Card className="flex items-center p-4 gap-4 hover:bg-primary/5 transition-colors">
-                            <div className="p-3 bg-green-100 dark:bg-green-900/30 rounded-lg">
-                                <Salad className="h-6 w-6 text-green-600" />
+                            <div className="p-3 bg-primary/10 rounded-lg">
+                                <Salad className="h-6 w-6 text-primary" />
                             </div>
                             <div>
                                 <h3 className="font-headline text-lg text-primary">Healthy Diet</h3>
