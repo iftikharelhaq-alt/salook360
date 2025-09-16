@@ -1,3 +1,35 @@
+
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "user-avatar-1",
+      "description": "A placeholder for a user's avatar.",
+      "imageUrl": "https://picsum.photos/seed/avatar1/100/100",
+      "imageHint": "portrait person"
+    },
+    {
+      "id": "user-avatar-2",
+      "description": "A placeholder for another user's avatar.",
+      "imageUrl": "https://picsum.photos/seed/avatar2/100/100",
+      "imageHint": "portrait person"
+    },
+    {
+      "id": "user-avatar-3",
+      "description": "A placeholder for a third user's avatar.",
+      "imageUrl": "https://picsum.photos/seed/avatar3/100/100",
+      "imageHint": "portrait person"
+    },
+    {
+      "id": "user-avatar-4",
+      "description": "A placeholder for a fourth user's avatar.",
+      "imageUrl": "https://picsum.photos/seed/avatar4/100/100",
+      "imageHint": "portrait person"
+    },
+    {
+      "id": "user-avatar-5",
+      "description": "A placeholder for a fifth user's avatar.",
+      "imageUrl": "https://picsum.photos/seed/avatar5/100/100",
+      "imageHint": "portrait person"
+    }
+  ]
 }
