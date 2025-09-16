@@ -6,27 +6,8 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Progress } from '@/components/ui/progress';
 import { Share2, Plus, Minus, CheckCircle, Award } from 'lucide-react';
 import type { Challenge } from '@/lib/types';
-import { revalidatePath } from 'next/cache';
+import { handleAddProgress, handleJoin, handleShare, handleSubtractProgress } from '@/lib/challenge-actions';
 
-async function handleJoin() {
-    // In a real app, you would update the user's challenge status in the database here.
-    revalidatePath('/challenges');
-}
-
-async function handleAddProgress() {
-    // In a real app, you would update the user's challenge progress in the database here.
-    revalidatePath('/challenges');
-}
-
-async function handleSubtractProgress() {
-    // In a real app, you would update the user's challenge progress in the database here.
-    revalidatePath('/challenges');
-}
-
-async function handleShare() {
-    // In a real app, you would create a new post in the social feed here.
-    revalidatePath('/challenges');
-}
 
 export function ChallengeCard({ challenge }: { challenge: Challenge }) {
 
