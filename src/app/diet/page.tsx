@@ -7,7 +7,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 
 export default function DietPage() {
   return (
-    <div className="bg-background flex-1 flex flex-col">
+    <div className="bg-background flex flex-col h-full">
        <header className="sticky top-0 bg-background/80 backdrop-blur-sm z-10 p-4 border-b flex items-center gap-4">
         <Button asChild variant="ghost" size="icon">
             <Link href="/">
