@@ -10,7 +10,7 @@ import type { ChallengeCategory } from '@/lib/types';
 
 
 export default function ChallengeCategoryPage({ params }: { params: { category: string } }) {
-    const categorySlug = params.category;
+    const { category: categorySlug } = params;
     const categoryInfo = challengeCategories.find(c => c.href === `/challenges/${categorySlug}`);
     
     if (!categoryInfo) {
