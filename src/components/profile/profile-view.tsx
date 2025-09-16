@@ -5,7 +5,7 @@ import { NotificationSettings } from "./notification-settings";
 import { ProfileForm } from "./profile-form";
 
 const mockUser = {
-  displayName: 'Sincere Seeker',
+  displayName: 'Salookians',
   email: 'seeker@example.com',
   bio: 'On a journey of self-improvement and spiritual growth, one step at a time.',
   focusPreference: 'Balancing deen and dunya',

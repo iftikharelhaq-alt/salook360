@@ -8,7 +8,7 @@ export const mockUsers: User[] = [
     { id: 'u2', name: 'Bilal Khan', avatarUrl: 'https://picsum.photos/seed/avatar2/100/100' },
     { id: 'u3', name: 'Fatima Zahra', avatarUrl: 'https://picsum.photos/seed/avatar3/100/100' },
     { id: 'u4', name: 'Yusuf Ali', avatarUrl: 'https://picsum.photos/seed/avatar4/100/100' },
-    { id: 'u5', name: 'Sincere Seeker', avatarUrl: 'https://picsum.photos/seed/user-avatar/100/100' },
+    { id: 'u5', name: 'Salookians', avatarUrl: 'https://picsum.photos/seed/user-avatar/100/100' },
 ];
 
 

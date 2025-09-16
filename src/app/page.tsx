@@ -43,7 +43,7 @@ export default function Home() {
         <header className="p-4 md:p-6 flex items-center justify-between sticky top-0 bg-background/80 backdrop-blur-sm z-10 border-b">
             <div>
                 <h1 className="text-2xl font-bold text-foreground">Hello,</h1>
-                <p className="text-3xl font-headline text-primary">Sincere Seeker</p>
+                <p className="text-3xl font-headline text-primary">Salookians</p>
             </div>
             <Sheet open={isMenuOpen} onOpenChange={setMenuOpen}>
                 <SheetTrigger asChild>
