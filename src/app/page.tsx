@@ -2,11 +2,12 @@
 "use client";
 
 import React, { useState } from 'react';
-import { LayoutDashboard, Users, User, Bot } from 'lucide-react';
+import { LayoutDashboard, Users, User, Bot, ShoppingBag } from 'lucide-react';
 
 import { DashboardView } from '@/components/dashboard/dashboard-view';
 import { SocialHubView } from '@/components/social/social-hub-view';
 import { ProfileView } from '@/components/profile/profile-view';
+import { StoreView } from '@/components/store/store-view';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import {
@@ -18,7 +19,7 @@ import {
 } from "@/components/ui/dialog";
 import { RoutineForm } from '@/components/dashboard/routine-form';
 
-type ActiveView = 'dashboard' | 'social' | 'profile';
+type ActiveView = 'dashboard' | 'social' | 'profile' | 'store';
 
 export default function Home() {
   const [activeView, setActiveView] = useState<ActiveView>('dashboard');
@@ -32,6 +33,8 @@ export default function Home() {
         return <SocialHubView />;
       case 'profile':
         return <ProfileView />;
+      case 'store':
+        return <StoreView />;
       default:
         return <DashboardView />;
     }
@@ -72,8 +75,7 @@ export default function Home() {
             </div>
             
             <NavButton view="profile" icon={User} label="Profile" />
-            {/* Placeholder for a potential 4th main navigation item */}
-            <div /> 
+            <NavButton view="store" icon={ShoppingBag} label="Store" />
         </div>
       </footer>
 
