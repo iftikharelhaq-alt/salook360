@@ -5,6 +5,7 @@ import { generateSunnahTip } from "@/ai/flows/generate-sunnah-tip";
 import { generateGoalTip } from "@/ai/flows/generate-goal-tip";
 import { generateRoutineFromPrompt } from "@/ai/flows/generate-routine-from-prompt";
 import { generateMilestones } from "@/ai/flows/generate-milestones";
+import { generateDiaryTip } from "@/ai/flows/generate-diary-tip";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 
@@ -32,6 +33,17 @@ export async function getGoalTip({ goal }: { goal: string }) {
     return { tip: "Could not fetch a tip for your goal. Please try again later." };
   }
 }
+
+export async function getDiaryTip() {
+  try {
+    const { tip } = await generateDiaryTip({});
+    return { tip };
+  } catch (error) {
+    console.error(error);
+    return { tip: "Could not fetch a diary tip at this time. Please try again." };
+  }
+}
+
 
 export async function createRoutine(prevState: any, formData: FormData) {
   const validatedFields = routineSchema.safeParse({
