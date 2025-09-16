@@ -47,7 +47,7 @@ export default function Home() {
           <div className="flex items-center gap-3">
             <Logo />
             <div className="flex flex-col">
-              <span className="font-headline text-lg font-bold text-sidebar-primary-foreground group-data-[collapsible=icon]:hidden">
+              <span className="font-headline text-lg font-bold text-sidebar-primary-foreground">
                 SALOOK360
               </span>
             </div>
@@ -59,7 +59,6 @@ export default function Home() {
               <SidebarMenuButton
                 onClick={() => setActiveView('dashboard')}
                 isActive={activeView === 'dashboard'}
-                tooltip="Dashboard"
               >
                 <LayoutDashboard />
                 <span>Dashboard</span>
@@ -69,7 +68,6 @@ export default function Home() {
               <SidebarMenuButton
                 onClick={() => setActiveView('feed')}
                 isActive={activeView === 'feed'}
-                tooltip="Feed"
               >
                 <Compass />
                 <span>Feed</span>
@@ -79,7 +77,6 @@ export default function Home() {
               <SidebarMenuButton
                 onClick={() => setActiveView('profile')}
                 isActive={activeView === 'profile'}
-                tooltip="Profile"
               >
                 <User />
                 <span>Profile</span>
@@ -90,7 +87,7 @@ export default function Home() {
         <SidebarFooter className="p-4">
            <SidebarMenu>
             <SidebarMenuItem>
-                <SidebarMenuButton tooltip="Logout">
+                <SidebarMenuButton>
                     <LogOut/>
                     <span>Logout</span>
                 </SidebarMenuButton>
@@ -102,7 +99,7 @@ export default function Home() {
       <SidebarInset>
         <header className="flex h-16 items-center justify-between border-b bg-background/80 backdrop-blur-sm px-4 md:px-6">
             <div className="flex items-center gap-2">
-                <SidebarTrigger className="md:hidden" />
+                <SidebarTrigger />
                 <h1 className="text-2xl font-headline font-bold text-primary">
                     {activeView.charAt(0).toUpperCase() + activeView.slice(1)}
                 </h1>

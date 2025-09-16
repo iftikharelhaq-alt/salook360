@@ -86,3 +86,18 @@ body {
     @apply bg-background text-foreground;
   }
 }
+
+@layer utilities {
+  .phone-frame {
+    @apply mx-auto bg-slate-800 border-slate-900 border-8 rounded-3xl p-2 shadow-2xl;
+    width: 375px;
+    height: 812px;
+  }
+  .phone-screen {
+    @apply rounded-xl w-full h-full overflow-hidden bg-background;
+    --sidebar-width: 100% !important;
+  }
+  .phone-wrapper {
+    @apply bg-gray-300 dark:bg-gray-800 p-8 scale-[0.9] lg:scale-[1] origin-top;
+  }
+}
