@@ -7,11 +7,14 @@ import { mockRoutines } from "@/lib/mock-data";
 import { Card } from "../ui/card";
 import { BookCopy, Dumbbell, Hand, Search, BookOpenCheck, ShieldCheck } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
+import { WaterIntakeCard } from "./water-intake-card";
 
 export function DashboardView() {
   const faithRoutines = mockRoutines.filter(r => r.pillar === 'Faith');
-  const fitnessRoutines = mockRoutines.filter(r => r.pillar === 'Fitness');
+  const fitnessRoutines = mockRoutines.filter(r => r.pillar === 'Fitness' && r.id !== '4'); // Exclude water intake
   const focusRoutines = mockRoutines.filter(r => r.pillar === 'Focus');
+  const waterRoutine = mockRoutines.find(r => r.id === '4');
+
 
   return (
     <div className="bg-background flex-1 flex flex-col">
@@ -66,6 +69,7 @@ export function DashboardView() {
                     </Link>
                 </TabsContent>
                 <TabsContent value="fitness" className="space-y-4">
+                    {waterRoutine && <WaterIntakeCard routine={waterRoutine} />}
                     <Routines routines={fitnessRoutines} pillar="Fitness" />
                 </TabsContent>
                 <TabsContent value="focus" className="space-y-4">
