@@ -1,0 +1,66 @@
+
+'use client';
+
+import { useState } from 'react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card";
+import type { BuddyRequest } from "@/lib/types";
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+import { Button } from "../ui/button";
+import { Check, X } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+
+export function BuddyRequests({ requests: initialRequests }: { requests: BuddyRequest[] }) {
+    const { toast } = useToast();
+    const [requests, setRequests] = useState(initialRequests);
+
+    const handleRequest = (requestId: string, accepted: boolean) => {
+        const request = requests.find(r => r.id === requestId);
+        if (!request) return;
+
+        setRequests(prev => prev.filter(r => r.id !== requestId));
+        
+        toast({
+            title: accepted ? "Buddy Request Accepted!" : "Buddy Request Declined",
+            description: accepted ? `You are now buddies with ${request.from.name}.` : `You have declined the buddy request from ${request.from.name}.`,
+        });
+    }
+
+    if (requests.length === 0) {
+        return null;
+    }
+
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle className="font-headline text-xl">Buddy Requests</CardTitle>
+                <CardDescription>Accept or decline requests to connect with others.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <div className="space-y-4">
+                    {requests.map(request => (
+                        <div key={request.id} className="flex items-center justify-between">
+                            <div className="flex items-center gap-3">
+                                <Avatar>
+                                    <AvatarImage src={request.from.avatarUrl} alt={request.from.name} />
+                                    <AvatarFallback>{request.from.name.charAt(0)}</AvatarFallback>
+                                </Avatar>
+                                <div>
+                                    <p className="font-semibold">{request.from.name}</p>
+                                    <p className="text-sm text-muted-foreground">Wants to be your buddy</p>
+                                </div>
+                            </div>
+                            <div className="flex gap-2">
+                                <Button size="icon" variant="outline" className="text-green-600 hover:text-green-600 hover:bg-green-50" onClick={() => handleRequest(request.id, true)}>
+                                    <Check className="h-4 w-4" />
+                                </Button>
+                                <Button size="icon" variant="outline" className="text-destructive hover:text-destructive hover:bg-red-50" onClick={() => handleRequest(request.id, false)}>
+                                    <X className="h-4 w-4" />
+                                </Button>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </CardContent>
+        </Card>
+    )
+}

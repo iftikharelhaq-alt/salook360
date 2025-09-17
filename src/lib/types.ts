@@ -24,6 +24,7 @@ export type User = {
   avatarUrl: string;
   bio?: string;
   focusPreference?: string;
+  buddy?: User;
 };
 
 export type Post = {
@@ -62,3 +63,9 @@ export type Message = {
   role: 'user' | 'model';
   content: string;
 };
+
+export type BuddyRequest = {
+    id: string;
+    from: User;
+    status: 'pending' | 'accepted' | 'declined';
+}

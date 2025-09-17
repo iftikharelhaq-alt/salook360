@@ -1,6 +1,6 @@
 
 
-import { mockFeed, challengeCategories } from "@/lib/mock-data";
+import { mockFeed, challengeCategories, mockBuddyRequests, mockUsers } from "@/lib/mock-data";
 import { PostCard } from "./post-card";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card";
 import { Textarea } from "../ui/textarea";
@@ -9,8 +9,14 @@ import { Send, Users, Shield, Trophy, PlusCircle } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Link from "next/link";
 import { CreateChallengeDialog } from "../challenges/create-challenge-dialog";
+import { BuddyRequests } from "./buddy-requests";
+import { MyBuddy } from "./my-buddy";
+
+const currentUserId = 'u5';
 
 export function SocialHubView({ header }: { header: React.ReactNode }) {
+  const currentUser = mockUsers.find(u => u.id === currentUserId);
+
   return (
     <div className="bg-background flex-1 flex flex-col">
       {header}
@@ -48,15 +54,9 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
                 </div>
             </TabsContent>
             <TabsContent value="buddy" className="flex-1">
-                 <div className="p-4 md:p-6 text-center">
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline">Accountability Buddy</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <p className="text-muted-foreground">Coming soon! Pair up with a buddy to stay motivated on your journey.</p>
-                        </CardContent>
-                    </Card>
+                 <div className="p-4 md:p-6 space-y-6">
+                    <BuddyRequests requests={mockBuddyRequests} />
+                    <MyBuddy buddy={currentUser?.buddy} />
                 </div>
             </TabsContent>
             <TabsContent value="challenges" className="flex-1">
