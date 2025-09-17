@@ -123,19 +123,6 @@ export function DashboardView({ header }: { header: React.ReactNode }) {
                 </TabsContent>
             </Tabs>
         </div>
-
-
-        <div className="relative">
-          <Link href="/discover">
-            <Card className="flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-accent/20 to-accent/5 border-accent/30 hover:border-accent transition-colors shadow-sm">
-                <div className="p-3 bg-accent rounded-full mb-3">
-                    <Search className="h-8 w-8 text-accent-foreground" />
-                </div>
-                <h2 className="text-xl font-headline text-accent-foreground">Discover Templates</h2>
-                <p className="text-sm text-muted-foreground">Browse our library of expert-curated routines.</p>
-            </Card>
-          </Link>
-        </div>
       </div>
     </div>
   );

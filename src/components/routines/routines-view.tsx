@@ -7,7 +7,9 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Button } from '@/components/ui/button';
 import { RoutineForm } from '@/components/dashboard/routine-form';
 import type { Routine } from '@/lib/types';
-import { Wand2 } from 'lucide-react';
+import { Search, Wand2 } from 'lucide-react';
+import Link from 'next/link';
+import { Card } from '../ui/card';
 
 export function RoutinesView({ header }: { header: React.ReactNode }) {
     const [customRoutines, setCustomRoutines] = useState<Routine[]>([]);
@@ -33,7 +35,7 @@ export function RoutinesView({ header }: { header: React.ReactNode }) {
                         <DialogHeader>
                             <DialogTitle>SALOOK AI</DialogTitle>
                             <DialogDescription>
-                            Describe your goal and let our AI create a personalized routine for you.
+                                Describe your goal and let our AI create a personalized routine for you.
                             </DialogDescription>
                         </DialogHeader>
                         <RoutineForm onRoutineCreated={handleRoutineCreated} />
@@ -55,6 +57,18 @@ export function RoutinesView({ header }: { header: React.ReactNode }) {
                         </p>
                     </div>
                 )}
+                
+                <div className="relative pt-6">
+                  <Link href="/discover">
+                    <Card className="flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-accent/20 to-accent/5 border-accent/30 hover:border-accent transition-colors shadow-sm">
+                        <div className="p-3 bg-accent rounded-full mb-3">
+                            <Search className="h-8 w-8 text-accent-foreground" />
+                        </div>
+                        <h2 className="text-xl font-headline text-accent-foreground">Discover Templates</h2>
+                        <p className="text-sm text-muted-foreground">Browse our library of expert-curated routines.</p>
+                    </Card>
+                  </Link>
+                </div>
             </div>
         </div>
     )
