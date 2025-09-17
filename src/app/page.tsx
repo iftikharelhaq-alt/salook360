@@ -80,7 +80,7 @@ export default function Home() {
                                 <ShoppingBag /> Store
                             </Button>
                              <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
-                                <Settings /> Settings
+                                <Settings /> Account Settings
                             </Button>
                         </nav>
                         <div className="mt-auto p-4 border-t">
@@ -137,7 +137,7 @@ export default function Home() {
                                 <ShoppingBag /> Store
                             </Button>
                              <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
-                                <Settings /> Settings
+                                <Settings /> Account Settings
                             </Button>
                         </nav>
                         <div className="mt-auto p-4 border-t">
