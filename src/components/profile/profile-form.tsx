@@ -42,7 +42,7 @@ const defaultUser = {
   avatarUrl: ''
 };
 
-export function ProfileForm({ user = defaultUser }: { user?: Partial<ProfileFormValues & { avatarUrl: string }> }) {
+export function ProfileForm({ user = defaultUser, onSave }: { user?: Partial<ProfileFormValues & { avatarUrl: string }>, onSave?: () => void }) {
   const { toast } = useToast();
   const form = useForm<ProfileFormValues>({
     resolver: zodResolver(profileFormSchema),
@@ -60,6 +60,9 @@ export function ProfileForm({ user = defaultUser }: { user?: Partial<ProfileForm
       description: "Your changes have been saved successfully.",
     });
     console.log(data);
+    if (onSave) {
+      onSave();
+    }
   }
 
   return (
