@@ -4,7 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui
 import { ProfileForm } from "./profile-form";
 
 const mockUser = {
-  displayName: 'Salookians',
+  userName: 'Salookians',
   email: 'seeker@example.com',
   bio: 'On a journey of self-improvement and spiritual growth, one step at a time.',
   focusPreference: 'Balancing deen and dunya',
@@ -18,7 +18,8 @@ export function ProfileView({ header }: { header: React.ReactNode }) {
         <div className="p-4 md:p-6 space-y-6">
         <Card>
             <CardHeader>
-            <CardTitle className="font-headline">Edit Profile</CardTitle>
+              <CardTitle className="font-headline">My Profile</CardTitle>
+              <CardDescription>This information will be visible on your public profile in the Social Hub.</CardDescription>
             </CardHeader>
             <CardContent>
             <ProfileForm user={mockUser} />

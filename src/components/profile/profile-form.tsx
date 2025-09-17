@@ -20,23 +20,34 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Camera } from "lucide-react";
+import { Card, CardContent } from "../ui/card";
 
 const profileFormSchema = z.object({
-  displayName: z.string().min(2, {
-    message: "Display name must be at least 2 characters.",
+  userName: z.string().min(2, {
+    message: "User name must be at least 2 characters.",
+  }).max(30, {
+    message: "User name must not be longer than 30 characters.",
   }),
-  bio: z.string().max(160).optional(),
+  bio: z.string().max(160, "Bio must not be longer than 160 characters.").optional(),
   focusPreference: z.string().optional(),
 });
 
 type ProfileFormValues = z.infer<typeof profileFormSchema>;
 
-export function ProfileForm({ user }: { user: any }) {
+// Default user if not logged in or new
+const defaultUser = {
+  userName: 'Salookians',
+  bio: '',
+  focusPreference: '',
+  avatarUrl: ''
+};
+
+export function ProfileForm({ user = defaultUser }: { user?: Partial<ProfileFormValues & { avatarUrl: string }> }) {
   const { toast } = useToast();
   const form = useForm<ProfileFormValues>({
     resolver: zodResolver(profileFormSchema),
     defaultValues: {
-      displayName: user.displayName || '',
+      userName: user.userName || '',
       bio: user.bio || '',
       focusPreference: user.focusPreference || '',
     },
@@ -48,32 +59,39 @@ export function ProfileForm({ user }: { user: any }) {
       title: "Profile Updated",
       description: "Your changes have been saved successfully.",
     });
+    console.log(data);
   }
 
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-        <div className="flex flex-col items-center gap-4">
-            <div className="relative">
-                <Avatar className="h-28 w-28 border-4 border-card">
-                    <AvatarImage src={user.avatarUrl} alt={user.displayName} />
-                    <AvatarFallback>{user.displayName?.charAt(0) || 'U'}</AvatarFallback>
+        <Card className="overflow-visible text-center border-none shadow-none">
+          <CardContent className="p-0">
+             <div className="relative inline-block">
+                <Avatar className="h-32 w-32 border-4 border-card-foreground/10 shadow-md">
+                    <AvatarImage src={user.avatarUrl} alt={user.userName} />
+                    <AvatarFallback>{user.userName?.charAt(0).toUpperCase() || 'S'}</AvatarFallback>
                 </Avatar>
-                <Button type="button" size="icon" className="absolute bottom-0 right-0 rounded-full h-8 w-8 bg-primary hover:bg-primary/90">
-                    <Camera className="h-4 w-4" />
+                <Button type="button" size="icon" className="absolute bottom-1 right-1 rounded-full h-10 w-10 bg-primary hover:bg-primary/90 border-2 border-background">
+                    <Camera className="h-5 w-5" />
+                    <span className="sr-only">Change profile picture</span>
                 </Button>
             </div>
-        </div>
+          </CardContent>
+        </Card>
 
         <FormField
           control={form.control}
-          name="displayName"
+          name="userName"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Display Name</FormLabel>
+              <FormLabel>User Name</FormLabel>
               <FormControl>
-                <Input placeholder="Your display name" {...field} />
+                <Input placeholder="Your public user name" {...field} />
               </FormControl>
+              <FormDescription>
+                This name will be displayed on your Social Hub profile.
+              </FormDescription>
               <FormMessage />
             </FormItem>
           )}
@@ -86,7 +104,7 @@ export function ProfileForm({ user }: { user: any }) {
               <FormLabel>Bio</FormLabel>
               <FormControl>
                 <Textarea
-                  placeholder="Tell us a little bit about yourself"
+                  placeholder="Tell the community a little bit about yourself"
                   className="resize-none"
                   {...field}
                 />
@@ -100,12 +118,12 @@ export function ProfileForm({ user }: { user: any }) {
           name="focusPreference"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Focus Preference</FormLabel>
+              <FormLabel>My Focus</FormLabel>
               <FormControl>
-                <Input placeholder="e.g., Spiritual growth, productivity" {...field} />
+                <Input placeholder="e.g., Spiritual growth, productivity, wellness" {...field} />
               </FormControl>
                <FormDescription>
-                This helps us tailor content for you.
+                This helps us tailor AI-generated tips for you.
               </FormDescription>
               <FormMessage />
             </FormItem>
