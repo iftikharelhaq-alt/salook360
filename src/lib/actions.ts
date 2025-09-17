@@ -10,7 +10,7 @@ import { generateRoutineSteps } from "@/ai/flows/generate-routine-steps";
 import { chat } from "@/ai/flows/chat";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
-import type { Routine } from '@/lib/types';
+import type { Routine, Message } from '@/lib/types';
 import { mockTemplates } from "./mock-data";
 
 const routineSchema = z.object({
@@ -69,12 +69,12 @@ export async function getChatResponse(prevState: any, formData: FormData) {
   
   const { message, history: historyJson } = validatedFields.data;
   
-  let history: {role: string, content: string}[] = [];
+  let history: Message[] = [];
   if (historyJson) {
       try {
           // Add a server-side failsafe to filter the initial message
           history = JSON.parse(historyJson).filter(
-            (m: {content: string}) => m.content !== initialAiGreeting
+            (m: Message) => m.content[0].text !== initialAiGreeting
           );
       } catch (error) {
           console.error("Failed to parse chat history:", error);
@@ -172,3 +172,4 @@ export async function getRoutineStepsForGoal(args: { title: string, description:
         return { steps: [], error: "Failed to generate steps from AI. Please try again." };
     }
 }
+

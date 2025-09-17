@@ -32,6 +32,7 @@ export default function AiChatPage() {
     const [input, setInput] = useState('');
     const [state, formAction, isPending] = useActionState(getChatResponse, initialState);
     const scrollAreaRef = useRef<HTMLDivElement>(null);
+    const formRef = useRef<HTMLFormElement>(null);
 
     useEffect(() => {
         if (state.response) {
@@ -51,31 +52,16 @@ export default function AiChatPage() {
         }
     }, [messages, isPending]);
 
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        const currentMessage = input;
+    const handleFormAction = (formData: FormData) => {
+        const currentMessage = formData.get('message') as string;
         if (!currentMessage.trim() || isPending) return;
 
         const userMessage: Message = { role: 'user', content: [{ text: currentMessage }] };
-        const newMessages = [...messages, userMessage];
-        setMessages(newMessages);
+        setMessages(prev => [...prev, userMessage]);
         
-        // Filter out the initial greeting and map to the format expected by the action
-        const history = newMessages
-            .filter(m => m.content[0].text !== initialMessages[0].content[0].text)
-            .map(m => ({
-                role: m.role,
-                content: m.content[0].text,
-            }));
-
-        const formData = new FormData();
-        formData.append('message', currentMessage);
-        formData.append('history', JSON.stringify(history));
-
         formAction(formData);
-        
         setInput('');
-    };
+    }
 
     return (
         <div className="bg-background flex flex-col h-full">
@@ -137,7 +123,8 @@ export default function AiChatPage() {
 
             <div className="p-4 border-t bg-background">
                 <form
-                    onSubmit={handleSubmit}
+                    ref={formRef}
+                    action={handleFormAction}
                     className="flex items-center gap-2"
                 >
                     <Input
@@ -149,6 +136,7 @@ export default function AiChatPage() {
                         disabled={isPending}
                         autoComplete="off"
                     />
+                    <input type="hidden" name="history" value={JSON.stringify(messages)} />
                     <Button type="submit" size="icon" disabled={isPending || !input.trim()}>
                         <Send className="h-5 w-5" />
                     </Button>
