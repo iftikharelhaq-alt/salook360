@@ -6,15 +6,32 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui
 import { ProfileForm } from "./profile-form";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Button } from "../ui/button";
-import { Edit, MessageSquare, ThumbsUp, X, Camera } from "lucide-react";
+import { Edit, MessageSquare, ThumbsUp, X, Camera, UserPlus } from "lucide-react";
 import { mockFeed, mockUsers } from "@/lib/mock-data";
 import { PostCard } from "../social/post-card";
+import { notFound } from 'next/navigation';
+import { useToast } from '@/hooks/use-toast';
 
-const mockUser = mockUsers.find(u => u.id === 'u5')!;
-const userPosts = mockFeed.filter(p => p.user.id === 'u1').slice(0, 2); // Using another user for demo posts
+const currentUserId = 'u5';
 
-export function ProfileView({ header }: { header: React.ReactNode }) {
+export function ProfileView({ userId = currentUserId, header }: { userId?: string, header: React.ReactNode }) {
+  const { toast } = useToast();
   const [isEditing, setIsEditing] = useState(false);
+  
+  const user = mockUsers.find(u => u.id === userId);
+  const isCurrentUser = userId === currentUserId;
+  const userPosts = mockFeed.filter(p => p.user.id === userId).slice(0, 2);
+
+  if (!user) {
+    notFound();
+  }
+
+  const handleBuddyRequest = () => {
+    toast({
+        title: "Buddy Request Sent!",
+        description: `Your request has been sent to ${user.name}.`,
+    });
+  }
 
   return (
     <div className="bg-background">
@@ -37,8 +54,8 @@ export function ProfileView({ header }: { header: React.ReactNode }) {
                 <div className="flex items-end -mt-12">
                     <div className="relative group">
                         <Avatar className="h-24 w-24 border-4 border-background">
-                            <AvatarImage src={mockUser.avatarUrl} />
-                            <AvatarFallback>{mockUser.name.charAt(0)}</AvatarFallback>
+                            <AvatarImage src={user.avatarUrl} />
+                            <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
                         </Avatar>
                         {isEditing && (
                             <div className="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center opacity-100 transition-opacity cursor-pointer">
@@ -46,21 +63,27 @@ export function ProfileView({ header }: { header: React.ReactNode }) {
                             </div>
                         )}
                     </div>
-                    <Button variant="outline" size="sm" className="ml-auto" onClick={() => setIsEditing(!isEditing)}>
-                        {isEditing ? <><X className="mr-2 h-4 w-4" />Cancel</> : <><Edit className="mr-2 h-4 w-4" /> Edit Profile</>}
-                    </Button>
+                    {isCurrentUser ? (
+                      <Button variant="outline" size="sm" className="ml-auto" onClick={() => setIsEditing(!isEditing)}>
+                          {isEditing ? <><X className="mr-2 h-4 w-4" />Cancel</> : <><Edit className="mr-2 h-4 w-4" /> Edit Profile</>}
+                      </Button>
+                    ) : (
+                      <Button variant="outline" size="sm" className="ml-auto" onClick={handleBuddyRequest}>
+                          <UserPlus className="mr-2 h-4 w-4" /> Send Buddy Request
+                      </Button>
+                    )}
                 </div>
 
                 {isEditing ? (
                     <div className="mt-6">
-                        <ProfileForm user={mockUser} onSave={() => setIsEditing(false)} />
+                        <ProfileForm user={user} onSave={() => setIsEditing(false)} />
                     </div>
                 ) : (
                   <>
                     <div className="mt-4">
-                        <h2 className="text-2xl font-bold font-headline">{mockUser.name}</h2>
-                        <p className="text-sm text-muted-foreground">@{mockUser.name.toLowerCase()}</p>
-                        <p className="mt-2 text-foreground">{mockUser.bio || 'No bio provided.'}</p>
+                        <h2 className="text-2xl font-bold font-headline">{user.name}</h2>
+                        <p className="text-sm text-muted-foreground">@{user.name.toLowerCase().replace(' ', '')}</p>
+                        <p className="mt-2 text-foreground">{user.bio || 'No bio provided.'}</p>
                     </div>
                     <div className="mt-6 grid grid-cols-2 gap-4 text-center">
                         <div className="rounded-lg border p-3">

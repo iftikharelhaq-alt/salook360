@@ -27,6 +27,7 @@ import { SettingsView } from '@/components/profile/settings-view';
 type ActiveView = 'dashboard' | 'routines' | 'social' | 'profile' | 'store' | 'settings';
 
 const mockUser = {
+  id: 'u5',
   displayName: 'Salookians',
   email: 'seeker@example.com',
   avatarUrl: 'https://picsum.photos/seed/user-avatar/100/100'
@@ -180,7 +181,7 @@ export default function Home() {
       case 'social':
         return <SocialHubView header={renderHeader()} />;
       case 'profile':
-        return <ProfileView header={renderHeader()} />;
+        return <ProfileView userId={mockUser.id} header={renderHeader()} />;
       case 'store':
         return <StoreView header={renderHeader()} />;
       case 'settings':

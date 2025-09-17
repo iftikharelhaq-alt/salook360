@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { ThumbsUp, Bookmark } from "lucide-react";
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
+import Link from 'next/link';
 
 export function PostCard({ post }: { post: Post }) {
   const { toast } = useToast();
@@ -39,12 +40,14 @@ export function PostCard({ post }: { post: Post }) {
   return (
     <Card className="overflow-hidden">
       <CardHeader className="flex-row items-center gap-3 space-y-0 p-4 bg-card">
-        <Avatar className="w-12 h-12">
-          <AvatarImage src={post.user.avatarUrl} alt={post.user.name} />
-          <AvatarFallback>{post.user.name.charAt(0)}</AvatarFallback>
-        </Avatar>
+        <Link href={`/profile/${post.user.id}`}>
+            <Avatar className="w-12 h-12">
+              <AvatarImage src={post.user.avatarUrl} alt={post.user.name} />
+              <AvatarFallback>{post.user.name.charAt(0)}</AvatarFallback>
+            </Avatar>
+        </Link>
         <div className="flex flex-col">
-            <span className="font-semibold text-base">{post.user.name}</span>
+            <Link href={`/profile/${post.user.id}`} className="font-semibold text-base hover:underline">{post.user.name}</Link>
             <span className="text-xs text-muted-foreground">{post.timestamp}</span>
         </div>
       </CardHeader>
