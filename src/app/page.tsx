@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useState, useRef } from 'react';
-import { Home as HomeIcon, Users, User, ShoppingBag, Menu, ClipboardList, LayoutGrid } from 'lucide-react';
+import { Home as HomeIcon, Users, User, ShoppingBag, Menu, ClipboardList, LayoutGrid, LogOut, Settings } from 'lucide-react';
 import Link from 'next/link';
 import { DashboardView } from '@/components/dashboard/dashboard-view';
 import { SocialHubView } from '@/components/social/social-hub-view';
@@ -28,8 +28,16 @@ import {
 import { RoutineForm } from '@/components/dashboard/routine-form';
 import Logo from '@/components/logo';
 import { RoutinesView } from '@/components/routines/routines-view';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Separator } from '@/components/ui/separator';
 
 type ActiveView = 'dashboard' | 'routines' | 'social' | 'profile' | 'store';
+
+const mockUser = {
+  displayName: 'Salookians',
+  email: 'seeker@example.com',
+  avatarUrl: 'https://picsum.photos/seed/user-avatar/100/100'
+};
 
 export default function Home() {
   const [activeView, setActiveView] = useState<ActiveView>('dashboard');
@@ -52,17 +60,43 @@ export default function Home() {
                     </Button>
                 </SheetTrigger>
                 <SheetPortal container={mainContainerRef.current}>
-                  <SheetContent side="left">
-                      <SheetHeader>
-                          <SheetTitle className="font-headline">Menu</SheetTitle>
+                   <SheetContent side="left" className="p-0">
+                      <SheetHeader className="p-4 border-b">
+                          <SheetTitle className="font-headline text-primary flex items-center gap-3">
+                              <Logo />
+                              SALOOK360
+                          </SheetTitle>
                       </SheetHeader>
-                      <div className="grid gap-4 py-4">
-                          <Button variant="ghost" className="justify-start gap-3" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
-                              <User /> Profile
-                          </Button>
-                          <Button variant="ghost" className="justify-start gap-3" onClick={() => {setActiveView('store'); setMenuOpen(false);}}>
-                              <ShoppingBag /> Store
-                          </Button>
+                      <div className="p-4">
+                          <div className="flex items-center gap-4 mb-4">
+                              <Avatar className="h-16 w-16">
+                                <AvatarImage src={mockUser.avatarUrl} />
+                                <AvatarFallback>{mockUser.displayName.charAt(0)}</AvatarFallback>
+                              </Avatar>
+                              <div>
+                                  <p className="font-semibold text-lg">{mockUser.displayName}</p>
+                                  <p className="text-sm text-muted-foreground">{mockUser.email}</p>
+                              </div>
+                          </div>
+                          <Separator />
+                      </div>
+                      <div className="flex flex-col h-full">
+                        <nav className="grid gap-2 px-4">
+                            <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
+                                <User /> Profile
+                            </Button>
+                            <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('store'); setMenuOpen(false);}}>
+                                <ShoppingBag /> Store
+                            </Button>
+                             <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
+                                <Settings /> Settings
+                            </Button>
+                        </nav>
+                        <div className="mt-auto p-4 border-t">
+                            <Button variant="ghost" className="justify-start gap-3 text-base h-12 w-full text-destructive hover:text-destructive">
+                                <LogOut /> Log Out
+                            </Button>
+                        </div>
                       </div>
                   </SheetContent>
                 </SheetPortal>
@@ -83,17 +117,43 @@ export default function Home() {
                     </Button>
                 </SheetTrigger>
                 <SheetPortal container={mainContainerRef.current}>
-                  <SheetContent side="left">
-                      <SheetHeader>
-                          <SheetTitle className="font-headline">Menu</SheetTitle>
+                  <SheetContent side="left" className="p-0">
+                      <SheetHeader className="p-4 border-b">
+                          <SheetTitle className="font-headline text-primary flex items-center gap-3">
+                              <Logo />
+                              SALOOK360
+                          </SheetTitle>
                       </SheetHeader>
-                      <div className="grid gap-4 py-4">
-                          <Button variant="ghost" className="justify-start gap-3" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
-                              <User /> Profile
-                          </Button>
-                          <Button variant="ghost" className="justify-start gap-3" onClick={() => {setActiveView('store'); setMenuOpen(false);}}>
-                              <ShoppingBag /> Store
-                          </Button>
+                      <div className="p-4">
+                          <div className="flex items-center gap-4 mb-4">
+                              <Avatar className="h-16 w-16">
+                                <AvatarImage src={mockUser.avatarUrl} />
+                                <AvatarFallback>{mockUser.displayName.charAt(0)}</AvatarFallback>
+                              </Avatar>
+                              <div>
+                                  <p className="font-semibold text-lg">{mockUser.displayName}</p>
+                                  <p className="text-sm text-muted-foreground">{mockUser.email}</p>
+                              </div>
+                          </div>
+                          <Separator />
+                      </div>
+                      <div className="flex flex-col h-full">
+                        <nav className="grid gap-2 px-4">
+                            <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
+                                <User /> Profile
+                            </Button>
+                            <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('store'); setMenuOpen(false);}}>
+                                <ShoppingBag /> Store
+                            </Button>
+                             <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
+                                <Settings /> Settings
+                            </Button>
+                        </nav>
+                        <div className="mt-auto p-4 border-t">
+                            <Button variant="ghost" className="justify-start gap-3 text-base h-12 w-full text-destructive hover:text-destructive">
+                                <LogOut /> Log Out
+                            </Button>
+                        </div>
                       </div>
                   </SheetContent>
                 </SheetPortal>
@@ -206,3 +266,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
