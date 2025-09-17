@@ -12,7 +12,7 @@ import Logo from '@/components/logo';
 import { getChatResponse } from '@/lib/actions';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
-import type { Message } from '@/ai/flows/chat';
+import type { Message } from '@/lib/types';
 
 
 const initialMessages: Message[] = [
@@ -32,7 +32,6 @@ export default function AiChatPage() {
     const [input, setInput] = useState('');
     const [state, formAction, isPending] = useActionState(getChatResponse, initialState);
     const scrollAreaRef = useRef<HTMLDivElement>(null);
-    const formRef = useRef<HTMLFormElement>(null);
 
     useEffect(() => {
         if (state.response) {
@@ -124,7 +123,6 @@ export default function AiChatPage() {
 
             <div className="p-4 border-t bg-background">
                 <form
-                    ref={formRef}
                     action={handleSubmit}
                     className="flex items-center gap-2"
                 >

@@ -9,7 +9,7 @@ import { generateDiaryTip } from "@/ai/flows/generate-diary-tip";
 import { chat } from "@/ai/flows/chat";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
-import type { Message } from "@/ai/flows/chat";
+import type { Message } from '@/lib/types';
 
 const routineSchema = z.object({
   prompt: z.string().min(10, "Please provide a more detailed prompt."),
@@ -17,15 +17,20 @@ const routineSchema = z.object({
 
 const chatSchema = z.object({
   message: z.string(),
-  history: z.any().transform((val) => {
-    if (typeof val === 'string') {
-        try {
-            return JSON.parse(val) as Message[];
-        } catch (e) {
-            return [];
-        }
+  history: z.string().transform((val, ctx) => {
+    try {
+      // Return an empty array if the string is empty
+      if (!val) return [];
+      const parsed = JSON.parse(val);
+      // You might want to add more robust validation here with Zod if needed
+      return parsed as Message[];
+    } catch (e) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Invalid JSON in history",
+      });
+      return z.NEVER;
     }
-    return val as Message[];
   }).optional(),
 });
 

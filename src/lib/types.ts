@@ -57,3 +57,8 @@ export type Challenge = {
   unit: string;
   icon: string;
 };
+
+export type Message = {
+  role: 'user' | 'model';
+  content: { text: string }[];
+};

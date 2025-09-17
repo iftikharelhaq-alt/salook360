@@ -10,12 +10,8 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import type { Message } from '@/lib/types';
 
-const MessageSchema = z.object({
-  role: z.enum(['user', 'model']),
-  content: z.array(z.object({text: z.string()})),
-});
-export type Message = z.infer<typeof MessageSchema>;
 
 const ChatInputSchema = z.object({
   history: z.array(z.any()).optional(),
