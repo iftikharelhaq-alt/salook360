@@ -6,6 +6,7 @@ import { generateGoalTip } from "@/ai/flows/generate-goal-tip";
 import { generateRoutineFromPrompt } from "@/ai/flows/generate-routine-from-prompt";
 import { generateMilestones } from "@/ai/flows/generate-milestones";
 import { generateDiaryTip } from "@/ai/flows/generate-diary-tip";
+import { generateRoutineSteps } from "@/ai/flows/generate-routine-steps";
 import { chat } from "@/ai/flows/chat";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
@@ -64,8 +65,6 @@ export async function getChatResponse(prevState: any, formData: FormData) {
   
   const { message } = validatedFields.data;
   
-  // In a real app, you would fetch the full history from a database.
-  // Here, we construct it based on the initial message for demonstration.
   const history: Message[] = [
     initialMessages[0],
     { role: 'user', content: [{ text: message }] }
@@ -150,5 +149,18 @@ export async function getMilestonesForGoal({ goal }: { goal: string }) {
     } catch (error) {
         console.error(error);
         return { milestones: [], error: "Failed to generate milestones from AI. Please try again." };
+    }
+}
+
+export async function getRoutineStepsForGoal(args: { title: string, description: string }) {
+    if (!args.title) {
+        return { steps: [], error: "Routine title cannot be empty." };
+    }
+    try {
+        const { steps } = await generateRoutineSteps(args);
+        return { steps, error: null };
+    } catch (error) {
+        console.error(error);
+        return { steps: [], error: "Failed to generate steps from AI. Please try again." };
     }
 }

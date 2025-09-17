@@ -56,7 +56,7 @@ export function RoutineForm({ onRoutineCreated }: { onRoutineCreated?: (routine:
       <form action={formAction} ref={formRef} className='space-y-4'>
           <Textarea
             name="prompt"
-            placeholder="Help me build a routine to..."
+            placeholder="Describe your goal and let our AI create a personalized routine for you."
             required
             rows={4}
             className="bg-input"

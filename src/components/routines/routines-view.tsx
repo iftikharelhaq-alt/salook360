@@ -3,14 +3,13 @@
 
 import { useState } from 'react';
 import { Routines } from "@/components/dashboard/routines";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { RoutineForm } from '@/components/dashboard/routine-form';
 import type { Routine } from '@/lib/types';
 import { Search, Wand2 } from 'lucide-react';
 import Link from 'next/link';
 import { Card } from '../ui/card';
 import { mockTemplates } from '@/lib/mock-data';
+import { CreateRoutineDialog } from './create-routine-dialog';
 
 export function RoutinesView({ header }: { header: React.ReactNode }) {
     const [customRoutines, setCustomRoutines] = useState<Routine[]>([]);
@@ -29,23 +28,16 @@ export function RoutinesView({ header }: { header: React.ReactNode }) {
         <div className="bg-background flex-1 flex flex-col">
             {header}
             <div className="p-4 md:p-6 space-y-6 flex-1 overflow-y-auto">
-                <Dialog open={isCreateOpen} onOpenChange={setCreateOpen}>
-                    <DialogTrigger asChild>
-                         <Button variant="outline" className="w-full border-dashed border-2 text-lg py-8 flex-col h-auto">
-                            <Wand2 className="h-8 w-8 mb-2 text-accent" />
-                            <span className="font-headline">Create Routine with AI</span>
-                         </Button>
-                    </DialogTrigger>
-                    <DialogContent className="sm:max-w-[425px]">
-                        <DialogHeader>
-                            <DialogTitle>SALOOK AI</DialogTitle>
-                            <DialogDescription>
-                                Describe your goal and let our AI create a personalized routine for you.
-                            </DialogDescription>
-                        </DialogHeader>
-                        <RoutineForm onRoutineCreated={handleRoutineCreated} />
-                    </DialogContent>
-                </Dialog>
+                <CreateRoutineDialog
+                    open={isCreateOpen}
+                    onOpenChange={setCreateOpen}
+                    onRoutineSet={handleRoutineCreated}
+                >
+                    <Button variant="outline" className="w-full border-dashed border-2 text-lg py-8 flex-col h-auto">
+                        <Wand2 className="h-8 w-8 mb-2 text-accent" />
+                        <span className="font-headline">Create Routine with AI</span>
+                    </Button>
+                </CreateRoutineDialog>
                 
                 {customRoutines.length > 0 ? (
                     <div className="space-y-4">
