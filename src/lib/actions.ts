@@ -6,11 +6,20 @@ import { generateGoalTip } from "@/ai/flows/generate-goal-tip";
 import { generateRoutineFromPrompt } from "@/ai/flows/generate-routine-from-prompt";
 import { generateMilestones } from "@/ai/flows/generate-milestones";
 import { generateDiaryTip } from "@/ai/flows/generate-diary-tip";
+import { chat } from "@/ai/flows/chat";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 
 const routineSchema = z.object({
   prompt: z.string().min(10, "Please provide a more detailed prompt."),
+});
+
+const chatSchema = z.object({
+  message: z.string(),
+  history: z.array(z.object({
+    role: z.enum(['user', 'model']),
+    content: z.array(z.object({ text: z.string() })),
+  })),
 });
 
 export async function getSunnahTip() {
@@ -40,6 +49,34 @@ export async function getDiaryTip() {
   } catch (error) {
     console.error(error);
     return { tip: "Could not fetch a diary tip at this time. Please try again." };
+  }
+}
+
+export async function getChatResponse(prevState: any, formData: FormData) {
+  const validatedFields = chatSchema.safeParse({
+    message: formData.get('message'),
+    history: JSON.parse(formData.get('history') as string || '[]'),
+  });
+
+  if (!validatedFields.success) {
+    return {
+      error: "Invalid input.",
+      response: null,
+    };
+  }
+  
+  try {
+    const response = await chat(validatedFields.data);
+    return {
+      error: null,
+      response,
+    };
+  } catch (error) {
+    console.error(error);
+    return {
+      error: "Failed to get response from AI. Please try again.",
+      response: null,
+    };
   }
 }
 

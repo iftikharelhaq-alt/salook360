@@ -11,13 +11,6 @@ import { StoreView } from '@/components/store/store-view';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-} from "@/components/ui/dialog";
-import {
   Sheet,
   SheetContent,
   SheetHeader,
@@ -25,7 +18,6 @@ import {
   SheetTrigger,
   SheetPortal,
 } from "@/components/ui/sheet";
-import { RoutineForm } from '@/components/dashboard/routine-form';
 import Logo from '@/components/logo';
 import { RoutinesView } from '@/components/routines/routines-view';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -41,7 +33,6 @@ const mockUser = {
 
 export default function Home() {
   const [activeView, setActiveView] = useState<ActiveView>('dashboard');
-  const [isCreateOpen, setCreateOpen] = useState(false);
   const [isMenuOpen, setMenuOpen] = useState(false);
   const mainContainerRef = useRef<HTMLDivElement>(null);
 
@@ -238,12 +229,14 @@ export default function Home() {
             
             <div className="flex justify-center items-center">
                 <Button 
+                    asChild
                     size="icon"
                     className="w-14 h-14 rounded-full bg-accent hover:bg-accent/90 shadow-lg -translate-y-4"
-                    onClick={() => setCreateOpen(true)}
                 >
+                  <Link href="/ai-chat">
                     <Logo />
-                    <span className="sr-only">Create Routine</span>
+                    <span className="sr-only">SALOOK360 AI</span>
+                  </Link>
                 </Button>
             </div>
             
@@ -251,18 +244,6 @@ export default function Home() {
             <NavButton href="/analytics" icon={LayoutGrid} label="Dashboard" />
         </div>
       </footer>
-
-      <Dialog open={isCreateOpen} onOpenChange={setCreateOpen}>
-        <DialogContent className="sm:max-w-[425px]">
-          <DialogHeader>
-            <DialogTitle>SALOOK360 AI</DialogTitle>
-            <DialogDescription>
-              Your all-in-one Life Coach. As your Faith Mentor, Fitness Coach, and Focus Coach, I provide detailed advice aligned with the Sunnah and Quranic pathway to help you grow.
-            </DialogDescription>
-          </DialogHeader>
-          <RoutineForm onRoutineCreated={() => setCreateOpen(false)} />
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }
