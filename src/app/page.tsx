@@ -22,8 +22,9 @@ import Logo from '@/components/logo';
 import { RoutinesView } from '@/components/routines/routines-view';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
+import { SettingsView } from '@/components/profile/settings-view';
 
-type ActiveView = 'dashboard' | 'routines' | 'social' | 'profile' | 'store';
+type ActiveView = 'dashboard' | 'routines' | 'social' | 'profile' | 'store' | 'settings';
 
 const mockUser = {
   displayName: 'Salookians',
@@ -79,7 +80,7 @@ export default function Home() {
                             <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('store'); setMenuOpen(false);}}>
                                 <ShoppingBag /> Store
                             </Button>
-                             <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
+                             <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('settings'); setMenuOpen(false);}}>
                                 <Settings /> Account Settings
                             </Button>
                         </nav>
@@ -136,7 +137,7 @@ export default function Home() {
                             <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('store'); setMenuOpen(false);}}>
                                 <ShoppingBag /> Store
                             </Button>
-                             <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
+                             <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('settings'); setMenuOpen(false);}}>
                                 <Settings /> Account Settings
                             </Button>
                         </nav>
@@ -163,6 +164,8 @@ export default function Home() {
             return centeredHeader("My Profile");
         case 'store':
              return centeredHeader("Store");
+        case 'settings':
+            return centeredHeader("Settings");
         default:
              return null;
     }
@@ -180,6 +183,8 @@ export default function Home() {
         return <ProfileView header={renderHeader()} />;
       case 'store':
         return <StoreView header={renderHeader()} />;
+      case 'settings':
+        return <SettingsView header={renderHeader()} />;
       default:
         return <DashboardView header={renderHeader()} />;
     }

@@ -1,7 +1,6 @@
 
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card";
-import { NotificationSettings } from "./notification-settings";
 import { ProfileForm } from "./profile-form";
 
 const mockUser = {
@@ -23,14 +22,6 @@ export function ProfileView({ header }: { header: React.ReactNode }) {
             </CardHeader>
             <CardContent>
             <ProfileForm user={mockUser} />
-            </CardContent>
-        </Card>
-        <Card>
-            <CardHeader>
-            <CardTitle className="font-headline">Notifications</CardTitle>
-            </CardHeader>
-            <CardContent>
-            <NotificationSettings />
             </CardContent>
         </Card>
         </div>
