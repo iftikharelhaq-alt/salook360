@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui
 import { ProfileForm } from "./profile-form";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Button } from "../ui/button";
-import { Edit, MessageSquare, ThumbsUp, X } from "lucide-react";
+import { Edit, MessageSquare, ThumbsUp, X, Camera } from "lucide-react";
 import { mockFeed, mockUsers } from "@/lib/mock-data";
 import { PostCard } from "../social/post-card";
 
@@ -22,15 +22,26 @@ export function ProfileView({ header }: { header: React.ReactNode }) {
         <div className="p-4 md:p-6 space-y-6">
 
         <Card className="overflow-hidden">
-            <CardHeader className="p-0">
+            <CardHeader className="p-0 relative">
                 <div className="bg-accent/20 h-24" />
+                <div className="absolute top-2 right-2">
+                    <Button variant="outline" size="sm">
+                        <Camera className="mr-2 h-4 w-4" />
+                        Change cover
+                    </Button>
+                </div>
             </CardHeader>
             <CardContent className="p-6 pt-0">
                 <div className="flex items-end -mt-12">
-                    <Avatar className="h-24 w-24 border-4 border-background">
-                        <AvatarImage src={mockUser.avatarUrl} />
-                        <AvatarFallback>{mockUser.name.charAt(0)}</AvatarFallback>
-                    </Avatar>
+                    <div className="relative group">
+                        <Avatar className="h-24 w-24 border-4 border-background">
+                            <AvatarImage src={mockUser.avatarUrl} />
+                            <AvatarFallback>{mockUser.name.charAt(0)}</AvatarFallback>
+                        </Avatar>
+                        <div className="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+                            <Camera className="h-8 w-8 text-white" />
+                        </div>
+                    </div>
                     <Button variant="outline" size="sm" className="ml-auto" onClick={() => setIsEditing(!isEditing)}>
                         {isEditing ? <><X className="mr-2 h-4 w-4" />Cancel</> : <><Edit className="mr-2 h-4 w-4" /> Edit Profile</>}
                     </Button>
