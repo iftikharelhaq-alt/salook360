@@ -18,7 +18,7 @@ import type { Message } from '@/lib/types';
 const initialMessages: Message[] = [
     {
         role: 'model',
-        content: [{ text: "Assalamu alaikum! I am SALOOK360 AI, your personal life coach. How can I help you on your journey of faith, fitness, and focus today?" }],
+        content: "Assalamu alaikum! I am SALOOK360 AI, your personal life coach. How can I help you on your journey of faith, fitness, and focus today?",
     }
 ];
 
@@ -32,14 +32,13 @@ export default function AiChatPage() {
     const [input, setInput] = useState('');
     const [state, formAction, isPending] = useActionState(getChatResponse, initialState);
     const scrollAreaRef = useRef<HTMLDivElement>(null);
-    const formRef = useRef<HTMLFormElement>(null);
 
     useEffect(() => {
         if (state.response) {
-            setMessages(prev => [...prev, { role: 'model', content: [{ text: state.response as string }] }]);
+            setMessages(prev => [...prev, { role: 'model', content: state.response as string }]);
         }
         if (state.error) {
-            setMessages(prev => [...prev, { role: 'model', content: [{ text: "I'm sorry, I encountered an error. Please try again." }] }]);
+            setMessages(prev => [...prev, { role: 'model', content: "I'm sorry, I encountered an error. Please try again." }]);
         }
     }, [state]);
 
@@ -56,9 +55,13 @@ export default function AiChatPage() {
         const currentMessage = formData.get('message') as string;
         if (!currentMessage.trim() || isPending) return;
 
-        const userMessage: Message = { role: 'user', content: [{ text: currentMessage }] };
+        const userMessage: Message = { role: 'user', content: currentMessage };
         setMessages(prev => [...prev, userMessage]);
         
+        // Pass the history along with the new message
+        const history = messages.filter(m => m.content !== initialMessages[0].content);
+        formData.set('history', JSON.stringify(history));
+
         formAction(formData);
         setInput('');
     }
@@ -96,7 +99,7 @@ export default function AiChatPage() {
                                     ? "bg-primary text-primary-foreground rounded-br-none"
                                     : "bg-muted text-foreground rounded-bl-none"
                             )}>
-                                <p>{message.content[0].text}</p>
+                                <p>{message.content}</p>
                             </div>
                              {message.role === 'user' && (
                                 <Avatar className="w-8 h-8">
@@ -123,7 +126,6 @@ export default function AiChatPage() {
 
             <div className="p-4 border-t bg-background">
                 <form
-                    ref={formRef}
                     action={handleFormAction}
                     className="flex items-center gap-2"
                 >
@@ -136,7 +138,6 @@ export default function AiChatPage() {
                         disabled={isPending}
                         autoComplete="off"
                     />
-                    <input type="hidden" name="history" value={JSON.stringify(messages)} />
                     <Button type="submit" size="icon" disabled={isPending || !input.trim()}>
                         <Send className="h-5 w-5" />
                     </Button>

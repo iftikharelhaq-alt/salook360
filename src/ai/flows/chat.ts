@@ -12,10 +12,13 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 import type { Message } from '@/lib/types';
 
+const MessageSchema = z.object({
+  role: z.enum(['user', 'model']),
+  content: z.string(),
+});
 
 const ChatInputSchema = z.object({
-  history: z.array(z.any()).optional(),
-  message: z.string(),
+  messages: z.array(MessageSchema),
 });
 export type ChatInput = z.infer<typeof ChatInputSchema>;
 
@@ -39,16 +42,13 @@ const chatPrompt = ai.definePrompt({
   output: {
     schema: z.string(),
   },
-  prompt: `{{#if history}}
-    {{#each history}}
-      {{#if (this.role === 'user')}}
-User: {{{this.content.0.text}}}
-      {{else}}
-SALOOK360 AI: {{{this.content.0.text}}}
-      {{/if}}
-    {{/each}}
-  {{/if}}
-User: {{{message}}}
+  prompt: `{{#each messages}}
+{{#if (this.role === 'user')}}
+User: {{{this.content}}}
+{{else}}
+SALOOK360 AI: {{{this.content}}}
+{{/if}}
+{{/each}}
 SALOOK360 AI:`,
 });
 

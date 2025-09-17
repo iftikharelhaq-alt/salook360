@@ -60,5 +60,5 @@ export type Challenge = {
 
 export type Message = {
   role: 'user' | 'model';
-  content: { text: string }[];
+  content: string;
 };

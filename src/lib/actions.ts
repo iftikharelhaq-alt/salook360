@@ -22,8 +22,6 @@ const chatSchema = z.object({
   history: z.string().optional(), // history is a JSON string
 });
 
-const initialAiGreeting = "Assalamu alaikum! I am SALOOK360 AI, your personal life coach. How can I help you on your journey of faith, fitness, and focus today?";
-
 export async function getSunnahTip() {
   try {
     const { tip } = await generateSunnahTip({});
@@ -72,20 +70,21 @@ export async function getChatResponse(prevState: any, formData: FormData) {
   let history: Message[] = [];
   if (historyJson) {
       try {
-          // Add a server-side failsafe to filter the initial message
-          history = JSON.parse(historyJson).filter(
-            (m: Message) => m.content[0].text !== initialAiGreeting
-          );
+          history = JSON.parse(historyJson);
       } catch (error) {
           console.error("Failed to parse chat history:", error);
           return { error: "Invalid chat history format.", response: null };
       }
   }
 
+  const messages: Message[] = [
+    ...history,
+    { role: 'user', content: message },
+  ];
+
   try {
     const response = await chat({
-        message: message,
-        history: history,
+        messages,
     });
     return {
       error: null,
@@ -118,7 +117,6 @@ export async function createRoutine(prevState: any, formData: FormData) {
     const { title, steps, pillar } = await generateRoutineFromPrompt({ 
       prompt: validatedFields.data.prompt,
     });
-    revalidatePath('/'); // Revalidate to update discover page
     
     const newRoutineId = `${title.replace(/\s+/g, '-')}-${Date.now()}-${Math.random()}`;
 
@@ -132,7 +130,12 @@ export async function createRoutine(prevState: any, formData: FormData) {
     };
     
     // Add to mock data to simulate persistence
-    mockTemplates.push({ ...newRoutine, isTemplate: true });
+    if (!mockTemplates.find(t => t.id === newRoutine.id)) {
+        mockTemplates.push({ ...newRoutine, isTemplate: true });
+    }
+    revalidatePath('/discover');
+    revalidatePath('/routines');
+
 
     return {
       error: null,
@@ -172,4 +175,3 @@ export async function getRoutineStepsForGoal(args: { title: string, description:
         return { steps: [], error: "Failed to generate steps from AI. Please try again." };
     }
 }
-
