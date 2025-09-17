@@ -18,7 +18,7 @@ const MessageSchema = z.object({
 export type Message = z.infer<typeof MessageSchema>;
 
 const ChatInputSchema = z.object({
-  history: z.array(MessageSchema).optional(),
+  history: z.array(z.any()).optional(),
   message: z.string(),
 });
 export type ChatInput = z.infer<typeof ChatInputSchema>;
@@ -48,10 +48,10 @@ const chatPrompt = ai.definePrompt({
   },
   prompt: `{{#if history}}
     {{#each history}}
-      {{#if (eq role 'user')}}
-User: {{{content.[0].text}}}
+      {{#if (eq this.role 'user')}}
+User: {{{this.content.[0].text}}}
       {{else}}
-SALOOK360 AI: {{{content.[0].text}}}
+SALOOK360 AI: {{{this.content.[0].text}}}
       {{/if}}
     {{/each}}
   {{/if}}
