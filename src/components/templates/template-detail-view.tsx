@@ -1,13 +1,14 @@
 
 'use client';
 
-import { mockTemplates } from '@/lib/mock-data';
+import { mockTemplates, mockUsers } from '@/lib/mock-data';
 import { notFound } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../ui/card';
-import { BookCopy, CheckCircle2, Dumbbell, Hand, PlusCircle, Share2 } from 'lucide-react';
+import { BookCopy, CheckCircle2, Dumbbell, Hand, PlusCircle, Share2, User } from 'lucide-react';
 import type { Pillar } from '@/lib/types';
 import { Button } from '../ui/button';
 import { useToast } from '@/hooks/use-toast';
+import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 
 const pillarIcons: Record<Pillar, React.ElementType> = {
   Faith: Hand,
@@ -24,6 +25,7 @@ export function TemplateDetailView({ templateId }: { templateId: string }) {
   }
   
   const Icon = pillarIcons[template.pillar];
+  const creator = template.creatorId ? mockUsers.find(u => u.id === template.creatorId) : null;
 
   const handleAddToRoutines = () => {
     // Here you would typically perform a server action to add the routine
@@ -55,6 +57,18 @@ export function TemplateDetailView({ templateId }: { templateId: string }) {
                     <Icon className="text-primary h-8 w-8" />
                 </div>
             </div>
+            {creator && (
+              <div className="flex items-center gap-3 pt-4">
+                <Avatar>
+                  <AvatarImage src={creator.avatarUrl} alt={creator.name} />
+                  <AvatarFallback>{creator.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <div>
+                  <p className="text-sm font-semibold text-foreground">Created by</p>
+                  <p className="text-sm text-muted-foreground">{creator.name}</p>
+                </div>
+              </div>
+            )}
         </CardHeader>
         <CardContent>
             <h3 className="mb-4 text-lg font-semibold text-foreground">Steps in this routine:</h3>

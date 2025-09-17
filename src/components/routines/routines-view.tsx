@@ -10,6 +10,7 @@ import type { Routine } from '@/lib/types';
 import { Search, Wand2 } from 'lucide-react';
 import Link from 'next/link';
 import { Card } from '../ui/card';
+import { mockTemplates } from '@/lib/mock-data';
 
 export function RoutinesView({ header }: { header: React.ReactNode }) {
     const [customRoutines, setCustomRoutines] = useState<Routine[]>([]);
@@ -17,6 +18,10 @@ export function RoutinesView({ header }: { header: React.ReactNode }) {
 
     const handleRoutineCreated = (newRoutine: Routine) => {
         setCustomRoutines(prev => [...prev, newRoutine]);
+        // Also add it to the 'global' mock data to simulate it appearing in discover
+        if (!mockTemplates.find(t => t.id === newRoutine.id)) {
+            mockTemplates.push({ ...newRoutine, isTemplate: true });
+        }
         setCreateOpen(false);
     }
 
@@ -50,7 +55,7 @@ export function RoutinesView({ header }: { header: React.ReactNode }) {
                         ))}
                     </div>
                 ) : (
-                    <div className="text-center py-10 px-4">
+                     <div className="text-center py-10 px-4 border-2 border-dashed rounded-lg">
                         <h3 className="text-lg font-semibold text-foreground">No Custom Routines Yet</h3>
                         <p className="text-sm text-muted-foreground mt-2">
                            Click the button above to create your first personalized routine with AI.

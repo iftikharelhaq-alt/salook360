@@ -10,6 +10,7 @@ import { chat } from "@/ai/flows/chat";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import type { Message } from '@/lib/types';
+import { mockRoutines } from "./mock-data";
 
 const routineSchema = z.object({
   prompt: z.string().min(10, "Please provide a more detailed prompt."),
@@ -17,20 +18,6 @@ const routineSchema = z.object({
 
 const chatSchema = z.object({
   message: z.string(),
-  history: z.string().transform((val, ctx) => {
-    try {
-      if (!val) return [];
-      const parsed = JSON.parse(val);
-      // More robust validation could be added here if needed
-      return parsed as Message[];
-    } catch (e) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: "Invalid JSON in history",
-      });
-      return z.NEVER;
-    }
-  }).optional().default([]),
 });
 
 export async function getSunnahTip() {
@@ -66,7 +53,6 @@ export async function getDiaryTip() {
 export async function getChatResponse(prevState: any, formData: FormData) {
   const validatedFields = chatSchema.safeParse({
     message: formData.get('message'),
-    history: formData.get('history'),
   });
 
   if (!validatedFields.success) {
@@ -77,17 +63,21 @@ export async function getChatResponse(prevState: any, formData: FormData) {
     };
   }
   
-  const { message, history } = validatedFields.data;
+  const { message } = validatedFields.data;
+
+  // This is a simplified example. In a real app, you'd fetch this from a database.
+  // For now, we'll construct it based on a mock initial state.
+  const history: Message[] = [
+     {
+        role: 'model',
+        content: [{ text: "Assalamu alaikum! I am SALOOK360 AI, your personal life coach. How can I help you on your journey of faith, fitness, and focus today?" }],
+    }
+  ];
 
   try {
-    // The last message in history is the current user message, which is also in `message`.
-    // The `chat` flow expects the `message` to be the latest user query.
-    // The `history` should contain all messages *before* the current one.
-    const conversationHistory = history.slice(0, -1);
-
     const response = await chat({
         message: message,
-        history: conversationHistory,
+        history: history,
     });
     return {
       error: null,
@@ -120,13 +110,15 @@ export async function createRoutine(prevState: any, formData: FormData) {
     const { title, steps, pillar } = await generateRoutineFromPrompt({ 
       prompt: validatedFields.data.prompt,
     });
-    revalidatePath('/');
+    revalidatePath('/'); // Revalidate to update discover page
     return {
       error: null,
       routine: {
         id: `${Date.now()}-${Math.random()}`,
         title: title,
         pillar: pillar,
+        description: validatedFields.data.prompt,
+        creatorId: 'u5', // Mock current user
         steps: steps.map(step => ({ id: Math.random().toString(), text: step, completed: false })),
       },
     };

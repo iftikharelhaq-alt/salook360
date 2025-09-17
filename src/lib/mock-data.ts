@@ -19,6 +19,7 @@ export const mockTemplates: Routine[] = [
     description: 'Start your day with remembrance of Allah.',
     pillar: 'Faith',
     isTemplate: true,
+    creatorId: 'u1',
     steps: [
       { id: 't1-1', text: 'Recite Ayat al-Kursi', completed: false },
       { id: 't1-2', text: 'Say "SubhanAllah", "Alhamdulillah", "Allahu Akbar" (33 times each)', completed: false },
@@ -32,6 +33,7 @@ export const mockTemplates: Routine[] = [
     description: 'Embrace a healthier lifestyle with Sunnah-inspired eating habits.',
     pillar: 'Fitness',
     isTemplate: true,
+    creatorId: 'u2',
     steps: [
       { id: 't2-1', text: 'Start meals with "Bismillah"', completed: false },
       { id: 't2-2', text: 'Eat with your right hand', completed: false },
@@ -46,6 +48,7 @@ export const mockTemplates: Routine[] = [
     description: 'Build a consistent relationship with the Quran.',
     pillar: 'Faith',
     isTemplate: true,
+    creatorId: 'u3',
     steps: [
       { id: 't3-1', text: 'Day 1: Read Surah Al-Fatihah with translation', completed: false },
       { id: 't3-2', text: 'Day 2: Read first 5 verses of Surah Al-Baqarah', completed: false },
@@ -62,6 +65,7 @@ export const mockTemplates: Routine[] = [
     description: 'Reduce screen time and increase mindfulness.',
     pillar: 'Focus',
     isTemplate: true,
+    creatorId: 'u4',
     steps: [
       { id: 't4-1', text: 'No phone for the first hour of the day', completed: false },
       { id: 't4-2', text: 'Set a 30-minute time limit for social media', completed: false },
@@ -273,5 +277,3 @@ export const challengeCategories: {title: ChallengeCategory, description: string
         href: '/challenges/community-wellness'
     }
 ];
-
-    
