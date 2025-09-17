@@ -111,15 +111,18 @@ export async function createRoutine(prevState: any, formData: FormData) {
       prompt: validatedFields.data.prompt,
     });
     revalidatePath('/'); // Revalidate to update discover page
+    
+    const newRoutineId = `${title.replace(/\s+/g, '-')}-${Date.now()}`;
+
     return {
       error: null,
       routine: {
-        id: `${Date.now()}-${Math.random()}`,
+        id: newRoutineId,
         title: title,
         pillar: pillar,
         description: validatedFields.data.prompt,
         creatorId: 'u5', // Mock current user
-        steps: steps.map(step => ({ id: Math.random().toString(), text: step, completed: false })),
+        steps: steps.map((step, index) => ({ id: `${newRoutineId}-step-${index}`, text: step, completed: false })),
       },
     };
   } catch (error) {
