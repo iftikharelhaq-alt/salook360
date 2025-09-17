@@ -1,19 +1,19 @@
 
 'use client';
 
-import { useState, useRef, useEffect, useActionState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ChevronLeft, Send, User } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Input } from '@/components/ui/input';
 import Logo from '@/components/logo';
-import { getChatResponse } from '@/lib/actions';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 import type { Message } from '@/lib/types';
-
+import { model } from '@/lib/firebase';
+import { useToast } from '@/hooks/use-toast';
 
 const initialMessages: Message[] = [
     {
@@ -22,25 +22,20 @@ const initialMessages: Message[] = [
     }
 ];
 
-const initialState = {
-  error: null,
-  response: null,
-};
-
 export default function AiChatPage() {
+    const { toast } = useToast();
     const [messages, setMessages] = useState<Message[]>(initialMessages);
     const [input, setInput] = useState('');
-    const [state, formAction, isPending] = useActionState(getChatResponse, initialState);
+    const [isPending, setIsPending] = useState(false);
     const scrollAreaRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        if (state.response) {
-            setMessages(prev => [...prev, { role: 'model', content: state.response as string }]);
-        }
-        if (state.error) {
-            setMessages(prev => [...prev, { role: 'model', content: "I'm sorry, I encountered an error. Please try again." }]);
-        }
-    }, [state]);
+    
+    // Maintain a chat history for the model
+    const chat = useRef(model.startChat({
+        history: initialMessages.map(m => ({
+            role: m.role,
+            parts: [{ text: m.content }]
+        }))
+    })).current;
 
     useEffect(() => {
         if (scrollAreaRef.current) {
@@ -51,20 +46,33 @@ export default function AiChatPage() {
         }
     }, [messages, isPending]);
 
-    const handleFormAction = (formData: FormData) => {
-        const currentMessage = formData.get('message') as string;
-        if (!currentMessage.trim() || isPending) return;
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        const currentMessage = input.trim();
+        if (!currentMessage || isPending) return;
 
         const userMessage: Message = { role: 'user', content: currentMessage };
         setMessages(prev => [...prev, userMessage]);
-        
-        // Pass the history along with the new message
-        const history = messages.filter(m => m.content !== initialMessages[0].content);
-        formData.set('history', JSON.stringify(history));
-
-        formAction(formData);
         setInput('');
-    }
+        setIsPending(true);
+
+        try {
+            const result = await chat.sendMessage(currentMessage);
+            const modelResponse = result.response.text();
+            setMessages(prev => [...prev, { role: 'model', content: modelResponse }]);
+        } catch (error) {
+            console.error("Error sending message:", error);
+            toast({
+                variant: "destructive",
+                title: "Error",
+                description: "Could not get a response from the AI. Please check your Firebase configuration and try again.",
+            });
+             // Remove the user message if the API call fails to allow retry
+            setMessages(prev => prev.slice(0, -1));
+        } finally {
+            setIsPending(false);
+        }
+    };
 
     return (
         <div className="bg-background flex flex-col h-full">
@@ -126,7 +134,7 @@ export default function AiChatPage() {
 
             <div className="p-4 border-t bg-background">
                 <form
-                    action={handleFormAction}
+                    onSubmit={handleSubmit}
                     className="flex items-center gap-2"
                 >
                     <Input
