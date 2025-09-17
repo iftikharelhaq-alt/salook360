@@ -68,21 +68,6 @@ export function ProfileForm({ user = defaultUser, onSave }: { user?: Partial<Pro
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-        <Card className="overflow-visible text-center border-none shadow-none">
-          <CardContent className="p-0">
-             <div className="relative inline-block">
-                <Avatar className="h-32 w-32 border-4 border-card-foreground/10 shadow-md">
-                    <AvatarImage src={user.avatarUrl} alt={user.userName} />
-                    <AvatarFallback>{user.userName?.charAt(0).toUpperCase() || 'S'}</AvatarFallback>
-                </Avatar>
-                <Button type="button" size="icon" className="absolute bottom-1 right-1 rounded-full h-10 w-10 bg-primary hover:bg-primary/90 border-2 border-background">
-                    <Camera className="h-5 w-5" />
-                    <span className="sr-only">Change profile picture</span>
-                </Button>
-            </div>
-          </CardContent>
-        </Card>
-
         <FormField
           control={form.control}
           name="userName"
