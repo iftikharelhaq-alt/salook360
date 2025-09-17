@@ -81,12 +81,12 @@ export function TemplateDetailView({ templateId }: { templateId: string }) {
                 ))}
             </ul>
         </CardContent>
-        <CardFooter className="flex-col sm:flex-row gap-2 p-4 border-t">
-            <Button onClick={handleAddToRoutines} className="w-full bg-primary/90 hover:bg-primary text-primary-foreground">
+        <CardFooter className="flex items-center gap-2 p-4 border-t">
+            <Button onClick={handleAddToRoutines} className="flex-1 bg-primary/90 hover:bg-primary text-primary-foreground">
                 <PlusCircle className="mr-2 h-4 w-4" /> Add to My Routines
             </Button>
-            <Button onClick={handleShare} variant="outline" className="w-full">
-                <Share2 className="mr-2 h-4 w-4" /> Share with Community
+            <Button onClick={handleShare} variant="outline" size="icon">
+                <Share2 className="h-4 w-4" />
             </Button>
         </CardFooter>
       </Card>
