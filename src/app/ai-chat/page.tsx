@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { chat } from "@/lib/actions";
 import type { Message } from "@/lib/types";
 import { Button } from "@/components/ui/button";
