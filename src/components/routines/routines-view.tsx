@@ -7,8 +7,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Button } from '@/components/ui/button';
 import { RoutineForm } from '@/components/dashboard/routine-form';
 import type { Routine } from '@/lib/types';
-import { PlusCircle, Wand2 } from 'lucide-react';
-import { Card, CardContent } from '../ui/card';
+import { Wand2 } from 'lucide-react';
 
 export function RoutinesView({ header }: { header: React.ReactNode }) {
     const [customRoutines, setCustomRoutines] = useState<Routine[]>([]);
