@@ -68,7 +68,7 @@ export async function createRoutine(prevState: any, formData: FormData) {
     return {
       error: null,
       routine: {
-        id: new Date().toISOString(),
+        id: `${Date.now()}-${Math.random()}`,
         title: title,
         pillar: validatedFields.data.pillar,
         steps: steps.map(step => ({ id: Math.random().toString(), text: step, completed: false })),
