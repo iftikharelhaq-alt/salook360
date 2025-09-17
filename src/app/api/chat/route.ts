@@ -1,20 +1,18 @@
+
 // src/app/api/chat/route.ts (App Router style)
 import { NextResponse } from "next/server";
 import { chat } from "@/lib/actions";
+import type { Message } from "@/lib/types";
 
 export async function POST(req: Request) {
   try {
-    const { message } = await req.json();
+    const { messages }: { messages: Message[] } = await req.json();
 
-    if (!message) {
-        return NextResponse.json({ reply: "Message is required." }, { status: 400 });
+    if (!messages || messages.length === 0) {
+        return NextResponse.json({ reply: "Messages are required." }, { status: 400 });
     }
 
-    // The chat flow expects an array of messages.
-    // For a simple API like this, we can construct the history on the server.
-    const reply = await chat({
-        messages: [{ role: 'user', content: message }]
-    });
+    const reply = await chat({ messages });
 
     return NextResponse.json({ reply });
   } catch (err: any) {

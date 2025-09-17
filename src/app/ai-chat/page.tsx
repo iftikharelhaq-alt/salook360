@@ -2,38 +2,39 @@
 "use client";
 
 import { useState } from "react";
+import type { Message } from "@/lib/types";
 
 export default function AIChatPage() {
   const [input, setInput] = useState("");
-  const [messages, setMessages] = useState<{ role: string; text: string }[]>([]);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(false);
 
   async function sendMessage() {
     if (!input.trim()) return;
 
-    const userMsg = { role: "user", text: input };
-    setMessages((m) => [...m, userMsg]);
+    const newMessages: Message[] = [...messages, { role: "user", content: input }];
+    setMessages(newMessages);
     setLoading(true);
+    setInput("");
 
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: input }),
+        body: JSON.stringify({ messages: newMessages }),
       });
 
       const data = await res.json();
-      const aiMsg = { role: "assistant", text: data.reply };
+      const aiMsg = { role: "model", content: data.reply };
       setMessages((m) => [...m, aiMsg]);
     } catch (err) {
       console.error(err);
       setMessages((m) => [
         ...m,
-        { role: "assistant", text: "⚠️ Sorry, I had trouble answering. Try again later." },
+        { role: "model", content: "⚠️ Sorry, I had trouble answering. Try again later." },
       ]);
     } finally {
       setLoading(false);
-      setInput("");
     }
   }
 
@@ -43,7 +44,7 @@ export default function AIChatPage() {
         {messages.map((m, i) => (
           <div key={i} className={m.role === "user" ? "text-right" : "text-left"}>
             <span className="block my-2">
-              <strong>{m.role === "user" ? "You" : "SALOOK360 AI"}:</strong> {m.text}
+              <strong>{m.role === "user" ? "You" : "SALOOK360 AI"}:</strong> {m.content}
             </span>
           </div>
         ))}
@@ -64,3 +65,4 @@ export default function AIChatPage() {
     </div>
   );
 }
+
