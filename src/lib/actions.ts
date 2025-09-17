@@ -9,7 +9,7 @@ import { generateDiaryTip } from "@/ai/flows/generate-diary-tip";
 import { chat } from "@/ai/flows/chat";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
-import type { Message } from '@/lib/types';
+import type { Message, Routine } from '@/lib/types';
 import { mockRoutines } from "./mock-data";
 
 const routineSchema = z.object({
@@ -56,7 +56,6 @@ export async function getChatResponse(prevState: any, formData: FormData) {
   });
 
   if (!validatedFields.success) {
-    console.error(validatedFields.error);
     return {
       error: "Invalid input.",
       response: null,
@@ -64,20 +63,18 @@ export async function getChatResponse(prevState: any, formData: FormData) {
   }
   
   const { message } = validatedFields.data;
-
-  // This is a simplified example. In a real app, you'd fetch this from a database.
-  // For now, we'll construct it based on a mock initial state.
+  
+  // In a real app, you would fetch the full history from a database.
+  // Here, we construct it based on the initial message for demonstration.
   const history: Message[] = [
-     {
-        role: 'model',
-        content: [{ text: "Assalamu alaikum! I am SALOOK360 AI, your personal life coach. How can I help you on your journey of faith, fitness, and focus today?" }],
-    }
+    initialMessages[0],
+    { role: 'user', content: [{ text: message }] }
   ];
 
   try {
     const response = await chat({
         message: message,
-        history: history,
+        history: history
     });
     return {
       error: null,
@@ -91,6 +88,13 @@ export async function getChatResponse(prevState: any, formData: FormData) {
     };
   }
 }
+
+const initialMessages: Message[] = [
+    {
+        role: 'model',
+        content: [{ text: "Assalamu alaikum! I am SALOOK360 AI, your personal life coach. How can I help you on your journey of faith, fitness, and focus today?" }],
+    }
+];
 
 
 export async function createRoutine(prevState: any, formData: FormData) {
@@ -112,18 +116,20 @@ export async function createRoutine(prevState: any, formData: FormData) {
     });
     revalidatePath('/'); // Revalidate to update discover page
     
-    const newRoutineId = `${title.replace(/\s+/g, '-')}-${Date.now()}`;
+    const newRoutineId = `${title.replace(/\s+/g, '-')}-${Date.now()}-${Math.random()}`;
 
+    const newRoutine: Routine = {
+      id: newRoutineId,
+      title: title,
+      pillar: pillar,
+      description: validatedFields.data.prompt,
+      creatorId: 'u5', // Mock current user
+      steps: steps.map((step, index) => ({ id: `${newRoutineId}-step-${index}`, text: step, completed: false })),
+    };
+    
     return {
       error: null,
-      routine: {
-        id: newRoutineId,
-        title: title,
-        pillar: pillar,
-        description: validatedFields.data.prompt,
-        creatorId: 'u5', // Mock current user
-        steps: steps.map((step, index) => ({ id: `${newRoutineId}-step-${index}`, text: step, completed: false })),
-      },
+      routine: newRoutine,
     };
   } catch (error) {
     console.error(error);
