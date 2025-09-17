@@ -19,6 +19,7 @@ const routineSchema = z.object({
 
 const chatSchema = z.object({
   message: z.string(),
+  history: z.string().optional(), // history is a JSON string
 });
 
 export async function getSunnahTip() {
@@ -54,6 +55,7 @@ export async function getDiaryTip() {
 export async function getChatResponse(prevState: any, formData: FormData) {
   const validatedFields = chatSchema.safeParse({
     message: formData.get('message'),
+    history: formData.get('history'),
   });
 
   if (!validatedFields.success) {
@@ -63,17 +65,22 @@ export async function getChatResponse(prevState: any, formData: FormData) {
     };
   }
   
-  const { message } = validatedFields.data;
+  const { message, history: historyJson } = validatedFields.data;
   
-  const history: Message[] = [
-    initialMessages[0],
-    { role: 'user', content: [{ text: message }] }
-  ];
+  let history: Message[] = [];
+  if (historyJson) {
+      try {
+          history = JSON.parse(historyJson);
+      } catch (error) {
+          console.error("Failed to parse chat history:", error);
+          return { error: "Invalid chat history format.", response: null };
+      }
+  }
 
   try {
     const response = await chat({
         message: message,
-        history: history
+        history: history,
     });
     return {
       error: null,
@@ -87,13 +94,6 @@ export async function getChatResponse(prevState: any, formData: FormData) {
     };
   }
 }
-
-const initialMessages: Message[] = [
-    {
-        role: 'model',
-        content: [{ text: "Assalamu alaikum! I am SALOOK360 AI, your personal life coach. How can I help you on your journey of faith, fitness, and focus today?" }],
-    }
-];
 
 
 export async function createRoutine(prevState: any, formData: FormData) {
