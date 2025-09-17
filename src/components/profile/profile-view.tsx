@@ -24,12 +24,14 @@ export function ProfileView({ header }: { header: React.ReactNode }) {
         <Card className="overflow-hidden">
             <CardHeader className="p-0 relative">
                 <div className="bg-accent/20 h-24" />
-                <div className="absolute top-2 right-2">
-                    <Button variant="outline" size="sm">
-                        <Camera className="mr-2 h-4 w-4" />
-                        Change cover
-                    </Button>
-                </div>
+                {isEditing && (
+                    <div className="absolute top-2 right-2">
+                        <Button variant="outline" size="sm">
+                            <Camera className="mr-2 h-4 w-4" />
+                            Change cover
+                        </Button>
+                    </div>
+                )}
             </CardHeader>
             <CardContent className="p-6 pt-0">
                 <div className="flex items-end -mt-12">
@@ -38,9 +40,11 @@ export function ProfileView({ header }: { header: React.ReactNode }) {
                             <AvatarImage src={mockUser.avatarUrl} />
                             <AvatarFallback>{mockUser.name.charAt(0)}</AvatarFallback>
                         </Avatar>
-                        <div className="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
-                            <Camera className="h-8 w-8 text-white" />
-                        </div>
+                        {isEditing && (
+                            <div className="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center opacity-100 transition-opacity cursor-pointer">
+                                <Camera className="h-8 w-8 text-white" />
+                            </div>
+                        )}
                     </div>
                     <Button variant="outline" size="sm" className="ml-auto" onClick={() => setIsEditing(!isEditing)}>
                         {isEditing ? <><X className="mr-2 h-4 w-4" />Cancel</> : <><Edit className="mr-2 h-4 w-4" /> Edit Profile</>}
