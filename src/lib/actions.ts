@@ -17,11 +17,6 @@ const routineSchema = z.object({
   prompt: z.string().min(10, "Please provide a more detailed prompt."),
 });
 
-const chatSchema = z.object({
-  message: z.string(),
-  history: z.string().optional(), // history is a JSON string
-});
-
 export async function getSunnahTip() {
   try {
     const { tip } = await generateSunnahTip({});
@@ -51,54 +46,6 @@ export async function getDiaryTip() {
     return { tip: "Could not fetch a diary tip at this time. Please try again." };
   }
 }
-
-export async function getChatResponse(prevState: any, formData: FormData) {
-  const validatedFields = chatSchema.safeParse({
-    message: formData.get('message'),
-    history: formData.get('history'),
-  });
-
-  if (!validatedFields.success) {
-    return {
-      error: "Invalid input.",
-      response: null,
-    };
-  }
-  
-  const { message, history: historyJson } = validatedFields.data;
-  
-  let history: Message[] = [];
-  if (historyJson) {
-      try {
-          history = JSON.parse(historyJson);
-      } catch (error) {
-          console.error("Failed to parse chat history:", error);
-          return { error: "Invalid chat history format.", response: null };
-      }
-  }
-
-  const messages: Message[] = [
-    ...history,
-    { role: 'user', content: message },
-  ];
-
-  try {
-    const response = await chat({
-        messages,
-    });
-    return {
-      error: null,
-      response,
-    };
-  } catch (error) {
-    console.error(error);
-    return {
-      error: "Failed to get response from AI. Please try again.",
-      response: null,
-    };
-  }
-}
-
 
 export async function createRoutine(prevState: any, formData: FormData) {
   const validatedFields = routineSchema.safeParse({
