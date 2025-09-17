@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useRef, useEffect, useActionState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ChevronLeft, Send, User } from 'lucide-react';
@@ -12,8 +12,8 @@ import Logo from '@/components/logo';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 import type { Message } from '@/lib/types';
-import { getChatResponse } from '@/lib/actions';
 import { useToast } from '@/hooks/use-toast';
+import { model } from '@/lib/firebase';
 
 
 const initialMessages: Message[] = [
@@ -23,29 +23,20 @@ const initialMessages: Message[] = [
     }
 ];
 
+async function chatWithSALOOK(userMessage: string) {
+    const chat = model.startChat();
+    const result = await chat.sendMessage(userMessage);
+    const response = result.response;
+    return response.text();
+}
+
+
 export default function AiChatPage() {
     const { toast } = useToast();
     const [messages, setMessages] = useState<Message[]>(initialMessages);
     const [input, setInput] = useState('');
+    const [isPending, setIsPending] = useState(false);
     const scrollAreaRef = useRef<HTMLDivElement>(null);
-
-    const [state, formAction, isPending] = useActionState(getChatResponse, { response: null, error: null });
-
-    useEffect(() => {
-        if (state.error) {
-            toast({
-                variant: "destructive",
-                title: "Error",
-                description: state.error,
-            });
-            // If there was an error, remove the last user message to allow retry
-            setMessages(prev => prev.slice(0, -1));
-        }
-
-        if (state.response) {
-            setMessages(prev => [...prev, { role: 'model', content: state.response as string }]);
-        }
-    }, [state, toast]);
 
     useEffect(() => {
         if (scrollAreaRef.current) {
@@ -56,20 +47,31 @@ export default function AiChatPage() {
         }
     }, [messages, isPending]);
 
-    const handleFormAction = (formData: FormData) => {
-        const currentMessage = formData.get('message') as string;
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        const currentMessage = input.trim();
         if (!currentMessage) return;
 
         const userMessage: Message = { role: 'user', content: currentMessage };
         setMessages(prev => [...prev, userMessage]);
-
-        // The history should not include the initial greeting from the AI
-        const history = messages.slice(1); 
-        formData.append('history', JSON.stringify(history));
-
-        formAction(formData);
-        
         setInput('');
+        setIsPending(true);
+
+        try {
+            const response = await chatWithSALOOK(currentMessage);
+            setMessages(prev => [...prev, { role: 'model', content: response }]);
+        } catch (error) {
+            console.error("Error getting AI response:", error);
+            toast({
+                variant: "destructive",
+                title: "Error",
+                description: "Could not get a response from the AI. Please try again.",
+            });
+            // Revert by removing the user's message
+            setMessages(prev => prev.slice(0, -1));
+        } finally {
+            setIsPending(false);
+        }
     };
 
     return (
@@ -132,7 +134,7 @@ export default function AiChatPage() {
 
             <div className="p-4 border-t bg-background">
                 <form
-                    action={handleFormAction}
+                    onSubmit={handleSubmit}
                     className="flex items-center gap-2"
                 >
                     <Input
