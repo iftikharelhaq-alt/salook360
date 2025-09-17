@@ -13,7 +13,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 import type { Message } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
-import { model } from '@/lib/firebase';
+import { chat } from '@/ai/flows/chat';
 
 
 const initialMessages: Message[] = [
@@ -22,13 +22,6 @@ const initialMessages: Message[] = [
         content: "Assalamu alaikum! I am SALOOK360 AI, your personal life coach. How can I help you on your journey of faith, fitness, and focus today?",
     }
 ];
-
-async function chatWithSALOOK(userMessage: string) {
-    const chat = model.startChat();
-    const result = await chat.sendMessage(userMessage);
-    const response = result.response;
-    return response.text();
-}
 
 
 export default function AiChatPage() {
@@ -53,12 +46,14 @@ export default function AiChatPage() {
         if (!currentMessage) return;
 
         const userMessage: Message = { role: 'user', content: currentMessage };
-        setMessages(prev => [...prev, userMessage]);
+        const newMessages: Message[] = [...messages, userMessage];
+
+        setMessages(newMessages);
         setInput('');
         setIsPending(true);
 
         try {
-            const response = await chatWithSALOOK(currentMessage);
+            const response = await chat({ messages: newMessages });
             setMessages(prev => [...prev, { role: 'model', content: response }]);
         } catch (error) {
             console.error("Error getting AI response:", error);

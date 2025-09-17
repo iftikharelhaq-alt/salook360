@@ -2,7 +2,7 @@
 'use client';
 
 import { initializeApp, getApp, getApps } from "firebase/app";
-import { getVertexAI, getGenerativeModel } from "firebase/vertex-ai";
+import { getVertexAI, getGenerativeModel } from "@firebase/vertexai-preview";
 
 // Your web app's Firebase configuration
 // IMPORTANT: Replace with your actual Firebase project config
