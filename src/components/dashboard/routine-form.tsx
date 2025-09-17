@@ -28,7 +28,7 @@ function SubmitButton() {
   );
 }
 
-export function RoutineForm({ onRoutineCreated }: { onRoutineCreated?: () => void }) {
+export function RoutineForm({ onRoutineCreated }: { onRoutineCreated?: (routine: Routine) => void }) {
   const [state, formAction] = useActionState(createRoutine, initialState as { error: string | null; routine: Routine | null });
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
@@ -47,7 +47,7 @@ export function RoutineForm({ onRoutineCreated }: { onRoutineCreated?: () => voi
             description: "Your new routine has been created.",
         });
         formRef.current?.reset();
-        onRoutineCreated?.();
+        onRoutineCreated?.(state.routine);
     }
   }, [state, toast, onRoutineCreated]);
 
@@ -80,7 +80,7 @@ export function RoutineForm({ onRoutineCreated }: { onRoutineCreated?: () => voi
           />
           <SubmitButton />
       </form>
-      {state.routine && (
+      {state.routine && !onRoutineCreated && ( // Only show preview if not handled by parent
         <div className="mt-6">
             <h3 className="mb-2 font-semibold text-center text-muted-foreground">Here is your new routine:</h3>
             <RoutineCard routine={state.routine} isNew />

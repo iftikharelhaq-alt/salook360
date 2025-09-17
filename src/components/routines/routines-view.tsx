@@ -1,45 +1,61 @@
 
+'use client';
 
+import { useState } from 'react';
 import { Routines } from "@/components/dashboard/routines";
-import { mockRoutines } from "@/lib/mock-data";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { BookCopy, Dumbbell, Hand } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Button } from '@/components/ui/button';
+import { RoutineForm } from '@/components/dashboard/routine-form';
+import type { Routine } from '@/lib/types';
+import { PlusCircle, Wand2 } from 'lucide-react';
+import { Card, CardContent } from '../ui/card';
 
 export function RoutinesView({ header }: { header: React.ReactNode }) {
-    const faithRoutines = mockRoutines.filter(r => r.pillar === 'Faith');
-    const fitnessRoutines = mockRoutines.filter(r => r.pillar === 'Fitness');
-    const focusRoutines = mockRoutines.filter(r => r.pillar === 'Focus');
+    const [customRoutines, setCustomRoutines] = useState<Routine[]>([]);
+    const [isCreateOpen, setCreateOpen] = useState(false);
+
+    const handleRoutineCreated = (newRoutine: Routine) => {
+        setCustomRoutines(prev => [...prev, newRoutine]);
+        setCreateOpen(false);
+    }
 
     return (
         <div className="bg-background flex-1 flex flex-col">
             {header}
             <div className="p-4 md:p-6 space-y-6 flex-1 overflow-y-auto">
-                 <Tabs defaultValue="all" className="w-full">
-                    <TabsList className="grid w-full grid-cols-4">
-                        <TabsTrigger value="all">All</TabsTrigger>
-                        <TabsTrigger value="faith">
-                            <Hand className="mr-2" /> Faith
-                        </TabsTrigger>
-                        <TabsTrigger value="fitness">
-                            <Dumbbell className="mr-2" /> Fitness
-                        </TabsTrigger>
-                        <TabsTrigger value="focus">
-                            <BookCopy className="mr-2" /> Focus
-                        </TabsTrigger>
-                    </TabsList>
-                    <TabsContent value="all" className="space-y-4">
-                        <Routines routines={mockRoutines} pillar="Faith" />
-                    </TabsContent>
-                    <TabsContent value="faith" className="space-y-4">
-                        <Routines routines={faithRoutines} pillar="Faith" />
-                    </TabsContent>
-                    <TabsContent value="fitness" className="space-y-4">
-                        <Routines routines={fitnessRoutines} pillar="Fitness" />
-                    </TabsContent>
-                    <TabsContent value="focus" className="space-y-4">
-                        <Routines routines={focusRoutines} pillar="Focus" />
-                    </TabsContent>
-                </Tabs>
+                <Dialog open={isCreateOpen} onOpenChange={setCreateOpen}>
+                    <DialogTrigger asChild>
+                         <Button variant="outline" className="w-full border-dashed border-2 text-lg py-8 flex-col h-auto">
+                            <Wand2 className="h-8 w-8 mb-2 text-accent" />
+                            <span className="font-headline">Create Routine with AI</span>
+                         </Button>
+                    </DialogTrigger>
+                    <DialogContent className="sm:max-w-[425px]">
+                        <DialogHeader>
+                            <DialogTitle>SALOOK AI</DialogTitle>
+                            <DialogDescription>
+                            Describe your goal and let our AI create a personalized routine for you.
+                            </DialogDescription>
+                        </DialogHeader>
+                        <RoutineForm onRoutineCreated={handleRoutineCreated} />
+                    </DialogContent>
+                </Dialog>
+                
+                {customRoutines.length > 0 ? (
+                    <div className="space-y-4">
+                        <h2 className="text-xl font-headline text-primary">Your Custom Routines</h2>
+                        {customRoutines.map((routine) => (
+                           <Routines key={routine.id} routines={[routine]} pillar={routine.pillar} />
+                        ))}
+                    </div>
+                ) : (
+                    <div className="text-center py-10 px-4">
+                        <h3 className="text-lg font-semibold text-foreground">No Custom Routines Yet</h3>
+                        <p className="text-sm text-muted-foreground mt-2">
+                           Click the button above to create your first personalized routine with AI.
+                        </p>
+                    </div>
+                )}
             </div>
         </div>
     )
