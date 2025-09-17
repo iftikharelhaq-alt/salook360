@@ -1,150 +1,66 @@
 
-'use client';
+"use client";
 
-import { useState, useRef, useEffect } from 'react';
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import { ChevronLeft, Send, User } from 'lucide-react';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Input } from '@/components/ui/input';
-import Logo from '@/components/logo';
-import { Skeleton } from '@/components/ui/skeleton';
-import { cn } from '@/lib/utils';
-import type { Message } from '@/lib/types';
-import { useToast } from '@/hooks/use-toast';
-import { chat } from '@/ai/flows/chat';
+import { useState } from "react";
 
+export default function AIChatPage() {
+  const [input, setInput] = useState("");
+  const [messages, setMessages] = useState<{ role: string; text: string }[]>([]);
+  const [loading, setLoading] = useState(false);
 
-const initialMessages: Message[] = [
-    {
-        role: 'model',
-        content: "Assalamu alaikum! I am SALOOK360 AI, your personal life coach. How can I help you on your journey of faith, fitness, and focus today?",
+  async function sendMessage() {
+    if (!input.trim()) return;
+
+    const userMsg = { role: "user", text: input };
+    setMessages((m) => [...m, userMsg]);
+    setLoading(true);
+
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: input }),
+      });
+
+      const data = await res.json();
+      const aiMsg = { role: "assistant", text: data.reply };
+      setMessages((m) => [...m, aiMsg]);
+    } catch (err) {
+      console.error(err);
+      setMessages((m) => [
+        ...m,
+        { role: "assistant", text: "⚠️ Sorry, I had trouble answering. Try again later." },
+      ]);
+    } finally {
+      setLoading(false);
+      setInput("");
     }
-];
+  }
 
+  return (
+    <div className="p-4 max-w-lg mx-auto">
+      <div className="border rounded p-3 h-96 overflow-y-auto">
+        {messages.map((m, i) => (
+          <div key={i} className={m.role === "user" ? "text-right" : "text-left"}>
+            <span className="block my-2">
+              <strong>{m.role === "user" ? "You" : "SALOOK360 AI"}:</strong> {m.text}
+            </span>
+          </div>
+        ))}
+      </div>
 
-export default function AiChatPage() {
-    const { toast } = useToast();
-    const [messages, setMessages] = useState<Message[]>(initialMessages);
-    const [input, setInput] = useState('');
-    const [isPending, setIsPending] = useState(false);
-    const scrollAreaRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        if (scrollAreaRef.current) {
-            scrollAreaRef.current.scrollTo({
-                top: scrollAreaRef.current.scrollHeight,
-                behavior: 'smooth',
-            });
-        }
-    }, [messages, isPending]);
-
-    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        if (!input.trim()) return;
-
-        const userMessage: Message = { role: 'user', content: input };
-        const newMessages: Message[] = [...messages, userMessage];
-
-        setMessages(newMessages);
-        setInput('');
-        setIsPending(true);
-
-        try {
-            const response = await chat({ messages: newMessages });
-            setMessages(prev => [...prev, { role: 'model', content: response }]);
-        } catch (error) {
-            console.error("Error getting AI response:", error);
-            toast({
-                variant: "destructive",
-                title: "Error",
-                description: "Could not get a response from the AI. Please try again.",
-            });
-            // Revert by removing the user's message
-            setMessages(prev => prev.slice(0, -1));
-        } finally {
-            setIsPending(false);
-        }
-    };
-
-    return (
-        <div className="bg-background flex flex-col h-full">
-            <header className="sticky top-0 bg-background/80 backdrop-blur-sm z-10 p-4 border-b flex items-center gap-4">
-                <Button asChild variant="ghost" size="icon">
-                    <Link href="/">
-                        <ChevronLeft className="h-6 w-6" />
-                    </Link>
-                </Button>
-                <div className="flex items-center gap-2">
-                    <Logo />
-                    <h1 className="text-xl font-headline font-bold text-primary">
-                        SALOOK360 AI
-                    </h1>
-                </div>
-            </header>
-
-            <ScrollArea className="flex-1" ref={scrollAreaRef as any}>
-                <div className="p-4 md:p-6 space-y-6">
-                    {messages.map((message, index) => (
-                        <div key={index} className={cn("flex items-start gap-3", message.role === 'user' && "justify-end")}>
-                            {message.role === 'model' && (
-                                <Avatar className="w-8 h-8 border-2 border-primary">
-                                    <div className="bg-primary p-1.5">
-                                        <Logo />
-                                    </div>
-                                </Avatar>
-                            )}
-                            <div className={cn(
-                                "max-w-[80%] rounded-xl p-3 text-base",
-                                message.role === 'user'
-                                    ? "bg-primary text-primary-foreground rounded-br-none"
-                                    : "bg-muted text-foreground rounded-bl-none"
-                            )}>
-                                <p>{message.content}</p>
-                            </div>
-                             {message.role === 'user' && (
-                                <Avatar className="w-8 h-8">
-                                    <AvatarFallback><User /></AvatarFallback>
-                                </Avatar>
-                            )}
-                        </div>
-                    ))}
-                    {isPending && (
-                         <div className="flex items-start gap-3">
-                            <Avatar className="w-8 h-8 border-2 border-primary">
-                                <div className="bg-primary p-1.5">
-                                    <Logo />
-                                </div>
-                            </Avatar>
-                            <div className="bg-muted text-foreground rounded-xl p-3 space-y-2">
-                                <Skeleton className="h-4 w-48" />
-                                <Skeleton className="h-4 w-32" />
-                            </div>
-                        </div>
-                    )}
-                </div>
-            </ScrollArea>
-
-            <div className="p-4 border-t bg-background">
-                <form
-                    onSubmit={handleSubmit}
-                    className="flex items-center gap-2"
-                >
-                    <Input
-                        name="message"
-                        value={input}
-                        onChange={(e) => setInput(e.target.value)}
-                        placeholder="Ask for advice..."
-                        className="flex-1 bg-input"
-                        disabled={isPending}
-                        autoComplete="off"
-                    />
-                    <Button type="submit" size="icon" disabled={isPending || !input.trim()}>
-                        <Send className="h-5 w-5" />
-                    </Button>
-                </form>
-            </div>
-        </div>
-    );
+      <div className="flex gap-2 mt-3">
+        <input
+          className="flex-1 border rounded px-2"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && sendMessage()}
+          placeholder="Ask SALOOK360..."
+        />
+        <button onClick={sendMessage} disabled={loading} className="bg-green-600 text-white px-3 py-1 rounded">
+          {loading ? "..." : "Send"}
+        </button>
+      </div>
+    </div>
+  );
 }
