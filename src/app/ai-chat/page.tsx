@@ -13,7 +13,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 import type { Message } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
-import { chat } from '@/ai/flows/chat';
+import { chat as chatWithSALOOK } from '@/lib/firebase';
 
 
 const initialMessages: Message[] = [
@@ -53,7 +53,7 @@ export default function AiChatPage() {
         setIsPending(true);
 
         try {
-            const response = await chat({ messages: newMessages });
+            const response = await chatWithSALOOK(currentMessage);
             setMessages(prev => [...prev, { role: 'model', content: response }]);
         } catch (error) {
             console.error("Error getting AI response:", error);

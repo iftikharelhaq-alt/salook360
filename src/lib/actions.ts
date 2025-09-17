@@ -7,7 +7,6 @@ import { generateRoutineFromPrompt } from "@/ai/flows/generate-routine-from-prom
 import { generateMilestones } from "@/ai/flows/generate-milestones";
 import { generateDiaryTip } from "@/ai/flows/generate-diary-tip";
 import { generateRoutineSteps } from "@/ai/flows/generate-routine-steps";
-import { chat } from "@/ai/flows/chat";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import type { Routine, Message } from '@/lib/types';
