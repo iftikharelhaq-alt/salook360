@@ -2,7 +2,6 @@
 'use client';
 
 import { initializeApp, getApp, getApps } from "firebase/app";
-import { getVertexAI, getGenerativeModel } from "@firebase/vertexai-preview";
 
 // Your web app's Firebase configuration
 // IMPORTANT: Replace with your actual Firebase project config
@@ -17,18 +16,3 @@ const firebaseConfig = {
 
 // Initialize Firebase
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
-const vertexAI = getVertexAI(app);
-
-const model = getGenerativeModel(vertexAI, {
-  model: "gemini-1.5-flash",
-  systemInstruction: `
-  You are SALOOK360 AI, a personal life coach.
-  Your purpose: guide users on FAITH, FITNESS, and FOCUS.
-  Always reply in a friendly, motivational, human-like conversational style.
-  Keep answers short (60–100 words), clear, and actionable.
-  If user asks something negative (e.g., "lazy", "tired"), respond with encouragement and a simple tip.
-  Never refuse unless inappropriate.
-  `
-});
-
-export { model };
