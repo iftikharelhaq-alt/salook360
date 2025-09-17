@@ -10,7 +10,7 @@ import { generateRoutineSteps } from "@/ai/flows/generate-routine-steps";
 import { chat } from "@/ai/flows/chat";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
-import type { Message, Routine } from '@/lib/types';
+import type { Routine } from '@/lib/types';
 import { mockTemplates } from "./mock-data";
 
 const routineSchema = z.object({
@@ -21,6 +21,8 @@ const chatSchema = z.object({
   message: z.string(),
   history: z.string().optional(), // history is a JSON string
 });
+
+const initialAiGreeting = "Assalamu alaikum! I am SALOOK360 AI, your personal life coach. How can I help you on your journey of faith, fitness, and focus today?";
 
 export async function getSunnahTip() {
   try {
@@ -67,10 +69,13 @@ export async function getChatResponse(prevState: any, formData: FormData) {
   
   const { message, history: historyJson } = validatedFields.data;
   
-  let history: Message[] = [];
+  let history: {role: string, content: string}[] = [];
   if (historyJson) {
       try {
-          history = JSON.parse(historyJson);
+          // Add a server-side failsafe to filter the initial message
+          history = JSON.parse(historyJson).filter(
+            (m: {content: string}) => m.content !== initialAiGreeting
+          );
       } catch (error) {
           console.error("Failed to parse chat history:", error);
           return { error: "Invalid chat history format.", response: null };

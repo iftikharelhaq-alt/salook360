@@ -51,21 +51,28 @@ export default function AiChatPage() {
         }
     }, [messages, isPending]);
 
-    const handleSubmit = (formData: FormData) => {
-        const message = formData.get('message') as string;
-        if (!message.trim() || isPending) return;
+    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        const currentMessage = input;
+        if (!currentMessage.trim() || isPending) return;
 
-        const userMessage: Message = { role: 'user', content: [{ text: message }] };
-        setMessages(prev => [...prev, userMessage]);
+        const userMessage: Message = { role: 'user', content: [{ text: currentMessage }] };
+        const newMessages = [...messages, userMessage];
+        setMessages(newMessages);
         
-        // Pass the full history to the action
-        const history = [...messages.filter(m => m.role !== 'model' || m.content[0].text !== initialMessages[0].content[0].text), userMessage];
-        
-        const newFormData = new FormData();
-        newFormData.append('message', message);
-        newFormData.append('history', JSON.stringify(history));
+        // Filter out the initial greeting and map to the format expected by the action
+        const history = newMessages
+            .filter(m => m.content[0].text !== initialMessages[0].content[0].text)
+            .map(m => ({
+                role: m.role,
+                content: m.content[0].text,
+            }));
 
-        formAction(newFormData);
+        const formData = new FormData();
+        formData.append('message', currentMessage);
+        formData.append('history', JSON.stringify(history));
+
+        formAction(formData);
         
         setInput('');
     };
@@ -130,7 +137,7 @@ export default function AiChatPage() {
 
             <div className="p-4 border-t bg-background">
                 <form
-                    action={handleSubmit}
+                    onSubmit={handleSubmit}
                     className="flex items-center gap-2"
                 >
                     <Input
