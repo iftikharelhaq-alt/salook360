@@ -11,7 +11,6 @@ import { revalidatePath } from "next/cache";
 
 const routineSchema = z.object({
   prompt: z.string().min(10, "Please provide a more detailed prompt."),
-  pillar: z.enum(['Faith', 'Fitness', 'Focus']),
 });
 
 export async function getSunnahTip() {
@@ -48,21 +47,19 @@ export async function getDiaryTip() {
 export async function createRoutine(prevState: any, formData: FormData) {
   const validatedFields = routineSchema.safeParse({
     prompt: formData.get('prompt'),
-    pillar: formData.get('pillar'),
   });
 
   if (!validatedFields.success) {
     const formErrors = validatedFields.error.flatten().fieldErrors;
     return {
-      error: formErrors.prompt?.[0] || formErrors.pillar?.[0] || "Invalid input.",
+      error: formErrors.prompt?.[0] || "Invalid input.",
       routine: null,
     };
   }
 
   try {
-    const { title, steps } = await generateRoutineFromPrompt({ 
+    const { title, steps, pillar } = await generateRoutineFromPrompt({ 
       prompt: validatedFields.data.prompt,
-      pillar: validatedFields.data.pillar,
     });
     revalidatePath('/');
     return {
@@ -70,7 +67,7 @@ export async function createRoutine(prevState: any, formData: FormData) {
       routine: {
         id: `${Date.now()}-${Math.random()}`,
         title: title,
-        pillar: validatedFields.data.pillar,
+        pillar: pillar,
         steps: steps.map(step => ({ id: Math.random().toString(), text: step, completed: false })),
       },
     };

@@ -5,13 +5,11 @@ import { useFormStatus } from 'react-dom';
 import { createRoutine } from '@/lib/actions';
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { BookCopy, Dumbbell, Hand, Wand2 } from 'lucide-react';
+import { Wand2 } from 'lucide-react';
 import { useEffect, useRef, useActionState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { Routine } from '@/lib/types';
 import { RoutineCard } from './routines';
-import { RadioGroup, RadioGroupItem } from '../ui/radio-group';
-import { Label } from '../ui/label';
 
 const initialState = {
   error: null,
@@ -54,28 +52,11 @@ export function RoutineForm({ onRoutineCreated }: { onRoutineCreated?: (routine:
   return (
     <>
       <form action={formAction} ref={formRef} className='space-y-4'>
-            <RadioGroup name="pillar" defaultValue="Faith" className="grid grid-cols-3 gap-4">
-              <Label htmlFor="faith-radio" className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
-                <RadioGroupItem value="Faith" id="faith-radio" className="sr-only" />
-                <Hand className="mb-3 h-6 w-6" />
-                Faith
-              </Label>
-              <Label htmlFor="fitness-radio" className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
-                 <RadioGroupItem value="Fitness" id="fitness-radio" className="sr-only" />
-                <Dumbbell className="mb-3 h-6 w-6" />
-                Fitness
-              </Label>
-              <Label htmlFor="focus-radio" className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
-                 <RadioGroupItem value="Focus" id="focus-radio" className="sr-only" />
-                <BookCopy className="mb-3 h-6 w-6" />
-                Focus
-              </Label>
-            </RadioGroup>
           <Textarea
             name="prompt"
             placeholder="Help me build a routine to..."
             required
-            rows={3}
+            rows={4}
             className="bg-input"
           />
           <SubmitButton />
