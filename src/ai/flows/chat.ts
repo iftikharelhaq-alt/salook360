@@ -42,9 +42,9 @@ const chatPrompt = ai.definePrompt({
   prompt: `{{#if history}}
     {{#each history}}
       {{#if (eq this.role 'user')}}
-User: {{{this.content.[0].text}}}
+User: {{{this.content}}}
       {{else}}
-SALOOK360 AI: {{{this.content.[0].text}}}
+SALOOK360 AI: {{{this.content}}}
       {{/if}}
     {{/each}}
   {{/if}}
