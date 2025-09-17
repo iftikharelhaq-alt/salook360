@@ -11,7 +11,7 @@ import { chat } from "@/ai/flows/chat";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import type { Message, Routine } from '@/lib/types';
-import { mockRoutines } from "./mock-data";
+import { mockTemplates } from "./mock-data";
 
 const routineSchema = z.object({
   prompt: z.string().min(10, "Please provide a more detailed prompt."),
@@ -126,6 +126,9 @@ export async function createRoutine(prevState: any, formData: FormData) {
       steps: steps.map((step, index) => ({ id: `${newRoutineId}-step-${index}`, text: step, completed: false })),
     };
     
+    // Add to mock data to simulate persistence
+    mockTemplates.push({ ...newRoutine, isTemplate: true });
+
     return {
       error: null,
       routine: newRoutine,
