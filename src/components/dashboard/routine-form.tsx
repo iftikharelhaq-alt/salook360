@@ -45,7 +45,9 @@ export function RoutineForm({ onRoutineCreated }: { onRoutineCreated?: (routine:
             description: "Your new routine has been created.",
         });
         formRef.current?.reset();
-        onRoutineCreated?.(state.routine);
+        if (onRoutineCreated) {
+          onRoutineCreated(state.routine);
+        }
     }
   }, [state, toast, onRoutineCreated]);
 
