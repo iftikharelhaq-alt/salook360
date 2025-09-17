@@ -7,6 +7,7 @@ import { generateRoutineFromPrompt } from "@/ai/flows/generate-routine-from-prom
 import { generateMilestones } from "@/ai/flows/generate-milestones";
 import { generateDiaryTip } from "@/ai/flows/generate-diary-tip";
 import { generateRoutineSteps } from "@/ai/flows/generate-routine-steps";
+import { chat as chatFlow } from "@/ai/flows/chat";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import type { Routine, Message } from '@/lib/types';
@@ -120,4 +121,8 @@ export async function getRoutineStepsForGoal(args: { title: string, description:
         console.error(error);
         return { steps: [], error: "Failed to generate steps from AI. Please try again." };
     }
+}
+
+export async function chat(input: { messages: Message[] }) {
+    return await chatFlow(input);
 }
