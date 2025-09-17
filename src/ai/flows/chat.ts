@@ -21,10 +21,7 @@ export type ChatInput = z.infer<typeof ChatInputSchema>;
 
 
 export async function chat(input: ChatInput): Promise<string> {
-  const {output} = await chatFlow({
-    history: input.history,
-    message: input.message,
-  });
+  const {output} = await chatFlow(input);
   return output!;
 }
 
@@ -51,7 +48,6 @@ SALOOK360 AI: {{{this.content.[0].text}}}
       {{/if}}
     {{/each}}
   {{/if}}
-
 User: {{{message}}}
 SALOOK360 AI:`,
 });

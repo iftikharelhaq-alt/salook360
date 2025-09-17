@@ -19,10 +19,9 @@ const chatSchema = z.object({
   message: z.string(),
   history: z.string().transform((val, ctx) => {
     try {
-      // Return an empty array if the string is empty
       if (!val) return [];
       const parsed = JSON.parse(val);
-      // You might want to add more robust validation here with Zod if needed
+      // More robust validation could be added here if needed
       return parsed as Message[];
     } catch (e) {
       ctx.addIssue({
@@ -31,7 +30,7 @@ const chatSchema = z.object({
       });
       return z.NEVER;
     }
-  }).optional(),
+  }).optional().default([]),
 });
 
 export async function getSunnahTip() {
@@ -78,8 +77,18 @@ export async function getChatResponse(prevState: any, formData: FormData) {
     };
   }
   
+  const { message, history } = validatedFields.data;
+
   try {
-    const response = await chat(validatedFields.data);
+    // The last message in history is the current user message, which is also in `message`.
+    // The `chat` flow expects the `message` to be the latest user query.
+    // The `history` should contain all messages *before* the current one.
+    const conversationHistory = history.slice(0, -1);
+
+    const response = await chat({
+        message: message,
+        history: conversationHistory,
+    });
     return {
       error: null,
       response,

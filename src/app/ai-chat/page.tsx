@@ -58,7 +58,14 @@ export default function AiChatPage() {
         const userMessage: Message = { role: 'user', content: [{ text: message }] };
         setMessages(prev => [...prev, userMessage]);
         
-        formAction(formData);
+        // Pass the full history to the action
+        const history = [...messages.filter(m => m.role !== 'model' || m.content[0].text !== initialMessages[0].content[0].text), userMessage];
+        
+        const newFormData = new FormData();
+        newFormData.append('message', message);
+        newFormData.append('history', JSON.stringify(history));
+
+        formAction(newFormData);
         
         setInput('');
     };
@@ -135,7 +142,6 @@ export default function AiChatPage() {
                         disabled={isPending}
                         autoComplete="off"
                     />
-                    <input type="hidden" name="history" value={JSON.stringify(messages.filter(m => m.role !== 'model' || m.content[0].text !== initialMessages[0].content[0].text))} />
                     <Button type="submit" size="icon" disabled={isPending || !input.trim()}>
                         <Send className="h-5 w-5" />
                     </Button>
