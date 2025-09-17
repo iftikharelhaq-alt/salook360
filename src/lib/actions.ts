@@ -9,6 +9,7 @@ import { generateDiaryTip } from "@/ai/flows/generate-diary-tip";
 import { chat } from "@/ai/flows/chat";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
+import type { Message } from "@/ai/flows/chat";
 
 const routineSchema = z.object({
   prompt: z.string().min(10, "Please provide a more detailed prompt."),
@@ -16,10 +17,16 @@ const routineSchema = z.object({
 
 const chatSchema = z.object({
   message: z.string(),
-  history: z.array(z.object({
-    role: z.enum(['user', 'model']),
-    content: z.array(z.object({ text: z.string() })),
-  })),
+  history: z.any().transform((val) => {
+    if (typeof val === 'string') {
+        try {
+            return JSON.parse(val) as Message[];
+        } catch (e) {
+            return [];
+        }
+    }
+    return val as Message[];
+  }).optional(),
 });
 
 export async function getSunnahTip() {
@@ -55,10 +62,11 @@ export async function getDiaryTip() {
 export async function getChatResponse(prevState: any, formData: FormData) {
   const validatedFields = chatSchema.safeParse({
     message: formData.get('message'),
-    history: JSON.parse(formData.get('history') as string || '[]'),
+    history: formData.get('history'),
   });
 
   if (!validatedFields.success) {
+    console.error(validatedFields.error);
     return {
       error: "Invalid input.",
       response: null,

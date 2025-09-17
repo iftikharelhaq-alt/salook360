@@ -52,14 +52,13 @@ export default function AiChatPage() {
         }
     }, [messages, isPending]);
 
-    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
-        if (!input.trim() || isPending) return;
+    const handleSubmit = (formData: FormData) => {
+        const message = formData.get('message') as string;
+        if (!message.trim() || isPending) return;
 
-        const userMessage: Message = { role: 'user', content: [{ text: input }] };
+        const userMessage: Message = { role: 'user', content: [{ text: message }] };
         setMessages(prev => [...prev, userMessage]);
         
-        const formData = new FormData(event.currentTarget);
         formAction(formData);
         
         setInput('');
@@ -126,7 +125,7 @@ export default function AiChatPage() {
             <div className="p-4 border-t bg-background">
                 <form
                     ref={formRef}
-                    onSubmit={handleSubmit}
+                    action={handleSubmit}
                     className="flex items-center gap-2"
                 >
                     <Input
@@ -138,7 +137,7 @@ export default function AiChatPage() {
                         disabled={isPending}
                         autoComplete="off"
                     />
-                    <input type="hidden" name="history" value={JSON.stringify(messages.slice(0, -1))} />
+                    <input type="hidden" name="history" value={JSON.stringify(messages.filter(m => m.role !== 'model' || m.content[0].text !== initialMessages[0].content[0].text))} />
                     <Button type="submit" size="icon" disabled={isPending || !input.trim()}>
                         <Send className="h-5 w-5" />
                     </Button>
