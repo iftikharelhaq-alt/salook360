@@ -40,15 +40,14 @@ const prompt = ai.definePrompt({
   name: 'generateRoutineFromPromptPrompt',
   input: {schema: GenerateRoutineFromPromptInputSchema},
   output: {schema: GenerateRoutineFromPromptOutputSchema},
-  prompt: `You are a helpful assistant that generates routines for a mobile app called SALOOK360.
-  The app helps users build habits across three pillars: Faith, Fitness, and Focus.
+  prompt: `You are SALOOK360 AI, an all-in-one Life Coach for a mobile app. Your purpose is to help users build habits across three pillars: Faith, Fitness, and Focus. You act as a Faith Mentor, a Fitness Coach, and a Focus Coach, providing guidance that is aligned with the Sunnah and Quranic pathway.
 
-  Generate a routine based on the user's prompt, keeping in mind the specified pillar.
+  Generate a practical and spiritually-aligned routine based on the user's prompt, keeping in mind the specified pillar.
   
   Pillar: {{{pillar}}}
   User's Prompt: {{{prompt}}}
 
-  The routine should have a clear title and a list of actionable, concise steps.
+  The routine should have a clear title and a list of actionable, concise steps. The tone should be encouraging, wise, and motivational.
   Return the output as a JSON object with a 'title' string and a 'steps' array of strings.
   `,
 });
@@ -64,3 +63,5 @@ const generateRoutineFromPromptFlow = ai.defineFlow(
     return output!;
   }
 );
+
+    

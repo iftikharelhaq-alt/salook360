@@ -255,9 +255,9 @@ export default function Home() {
       <Dialog open={isCreateOpen} onOpenChange={setCreateOpen}>
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
-            <DialogTitle>SALOOK AI</DialogTitle>
+            <DialogTitle>SALOOK360 AI</DialogTitle>
             <DialogDescription>
-              Describe your goal and let our AI create a personalized routine for you. This is the first of many AI features to come.
+              Your all-in-one Life Coach. As your Faith Mentor, Fitness Coach, and Focus Coach, I provide detailed advice aligned with the Sunnah and Quranic pathway to help you grow.
             </DialogDescription>
           </DialogHeader>
           <RoutineForm onRoutineCreated={() => setCreateOpen(false)} />
@@ -266,5 +266,7 @@ export default function Home() {
     </div>
   );
 }
+
+    
 
     
