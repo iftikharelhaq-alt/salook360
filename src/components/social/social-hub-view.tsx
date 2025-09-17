@@ -49,8 +49,14 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
             </TabsContent>
             <TabsContent value="buddy" className="flex-1">
                  <div className="p-4 md:p-6 text-center">
-                    <h2 className="text-lg font-semibold">Accountability Buddy</h2>
-                    <p className="text-muted-foreground mt-2">Coming soon! Pair up with a buddy to stay motivated.</p>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline">Accountability Buddy</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <p className="text-muted-foreground">Coming soon! Pair up with a buddy to stay motivated on your journey.</p>
+                        </CardContent>
+                    </Card>
                 </div>
             </TabsContent>
             <TabsContent value="challenges" className="flex-1">

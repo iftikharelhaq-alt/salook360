@@ -73,7 +73,7 @@ export default function Home() {
     const centeredHeader = (title: string) => (
         <header className="sticky top-0 bg-background/80 backdrop-blur-sm z-10 p-4 border-b flex justify-between items-center">
              <div className="w-10"></div>
-            <h1 className="text-2xl font-headline font-bold text-primary text-center flex-1">
+            <h1 className="text-xl font-headline font-bold text-primary text-center flex-1">
                 {title}
             </h1>
              <Sheet open={isMenuOpen} onOpenChange={setMenuOpen}>
