@@ -13,9 +13,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-const GenerateSunnahTipInputSchema = z.object({
-    language: z.string().describe('The language to generate the tip in (e.g., "English", "Arabic", "Urdu").'),
-});
+const GenerateSunnahTipInputSchema = z.object({});
 export type GenerateSunnahTipInput = z.infer<typeof GenerateSunnahTipInputSchema>;
 
 const GenerateSunnahTipOutputSchema = z.object({
@@ -39,8 +37,6 @@ const prompt = ai.definePrompt({
   The tip should be no more than two sentences.
   Focus on actions and teachings from the Sunnah (the practices and traditions of the Prophet Muhammad, peace be upon him).
   For example, focus on kindness to neighbors, the importance of prayer, or the value of honesty.
-
-  VERY IMPORTANT: Generate the response in the following language: {{{language}}}.
 
   Tip:`,config: {
     safetySettings: [

@@ -8,10 +8,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Button } from "../ui/button";
 import { Check, UserPlus, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { useTranslation } from '@/hooks/use-translation';
 
 export function BuddyRequests({ requests: initialRequests }: { requests: BuddyRequest[] }) {
-    const { t } = useTranslation();
     const { toast } = useToast();
     const [requests, setRequests] = useState(initialRequests);
 
@@ -22,8 +20,8 @@ export function BuddyRequests({ requests: initialRequests }: { requests: BuddyRe
         setRequests(prev => prev.filter(r => r.id !== requestId));
         
         toast({
-            title: accepted ? t('my_buddies_request_accepted_title') : t('my_buddies_request_declined_title'),
-            description: accepted ? t('my_buddies_request_accepted_desc').replace('{name}', request.from.name) : t('my_buddies_request_declined_desc').replace('{name}', request.from.name),
+            title: accepted ? "Buddy Request Accepted!" : "Buddy Request Declined",
+            description: accepted ? `You are now buddies with ${request.from.name}.` : `You have declined the buddy request from ${request.from.name}.`,
         });
     }
 
@@ -31,9 +29,9 @@ export function BuddyRequests({ requests: initialRequests }: { requests: BuddyRe
         return (
             <div className="text-center py-10 px-4 border-2 border-dashed rounded-lg">
                 <UserPlus className="mx-auto h-12 w-12 text-muted-foreground" />
-                <h3 className="mt-4 text-lg font-semibold text-foreground">{t('buddy_requests_empty_title')}</h3>
+                <h3 className="mt-4 text-lg font-semibold text-foreground">No New Requests</h3>
                 <p className="text-sm text-muted-foreground mt-2">
-                    {t('buddy_requests_empty_description')}
+                    You have no pending buddy requests at this time.
                 </p>
             </div>
         );
@@ -42,8 +40,8 @@ export function BuddyRequests({ requests: initialRequests }: { requests: BuddyRe
     return (
         <Card className="shadow-lg border-primary/20">
             <CardHeader>
-                <CardTitle className="font-headline text-xl">{t('buddy_requests_title')}</CardTitle>
-                <CardDescription>{t('buddy_requests_description')}</CardDescription>
+                <CardTitle className="font-headline text-xl">Buddy Requests</CardTitle>
+                <CardDescription>Accept or decline requests to connect with others.</CardDescription>
             </CardHeader>
             <CardContent>
                 <div className="space-y-4">
@@ -56,7 +54,7 @@ export function BuddyRequests({ requests: initialRequests }: { requests: BuddyRe
                                 </Avatar>
                                 <div>
                                     <p className="font-semibold">{request.from.name}</p>
-                                    <p className="text-sm text-muted-foreground">{t('buddy_requests_wants_to_be_buddy')}</p>
+                                    <p className="text-sm text-muted-foreground">Wants to be your buddy</p>
                                 </div>
                             </div>
                             <div className="flex gap-2">

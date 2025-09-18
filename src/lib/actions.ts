@@ -11,16 +11,16 @@ import { generateDashboardTip, type GenerateDashboardTipInput } from "@/ai/flows
 import { chat as chatFlow } from "@/ai/flows/chat";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
-import type { Routine, Message, Language } from '@/lib/types';
+import type { Routine, Message } from '@/lib/types';
 import { mockTemplates } from "./mock-data";
 
 const routineSchema = z.object({
   prompt: z.string().min(10, "Please provide a more detailed prompt."),
 });
 
-export async function getSunnahTip({ language }: { language: Language }) {
+export async function getSunnahTip() {
   try {
-    const { tip } = await generateSunnahTip({ language });
+    const { tip } = await generateSunnahTip({});
     return { tip };
   } catch (error) {
     console.error(error);
@@ -28,9 +28,9 @@ export async function getSunnahTip({ language }: { language: Language }) {
   }
 }
 
-export async function getGoalTip({ goal, language }: { goal: string, language: Language }) {
+export async function getGoalTip({ goal }: { goal: string }) {
   try {
-    const { tip } = await generateGoalTip({ goal, language });
+    const { tip } = await generateGoalTip({ goal });
     return { tip };
   } catch (error) {
     console.error(error);
@@ -38,9 +38,9 @@ export async function getGoalTip({ goal, language }: { goal: string, language: L
   }
 }
 
-export async function getDiaryTip({ language }: { language: Language }) {
+export async function getDiaryTip() {
   try {
-    const { tip } = await generateDiaryTip({ language });
+    const { tip } = await generateDiaryTip({});
     return { tip };
   } catch (error) {
     console.error(error);

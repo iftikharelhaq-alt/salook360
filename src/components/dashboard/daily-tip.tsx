@@ -7,28 +7,26 @@ import { Button } from "@/components/ui/button";
 import { Lightbulb, RefreshCw } from "lucide-react";
 import { getSunnahTip } from "@/lib/actions";
 import { Skeleton } from '../ui/skeleton';
-import { useTranslation } from '@/hooks/use-translation';
 
 export function DailyTip() {
-  const { language } = useTranslation();
   const [tip, setTip] = useState("");
   const [isPending, startTransition] = useTransition();
   const [isLoadingInitial, setIsLoadingInitial] = useState(true);
 
   const fetchTip = () => {
     startTransition(async () => {
-      const result = await getSunnahTip({ language });
+      const result = await getSunnahTip();
       setTip(result.tip);
     });
   };
 
   useEffect(() => {
     startTransition(async () => {
-      const result = await getSunnahTip({ language });
+      const result = await getSunnahTip();
       setTip(result.tip);
       setIsLoadingInitial(false);
     });
-  }, [language]);
+  }, []);
 
   return (
     <Card className="bg-gradient-to-br from-primary to-green-800 text-primary-foreground border-none shadow-lg">

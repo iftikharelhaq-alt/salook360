@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import Link from "next/link";
@@ -17,11 +16,9 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
-import { useTranslation } from "@/hooks/use-translation";
 
 
 export function DashboardView({ header }: { header: React.ReactNode }) {
-  const { t } = useTranslation();
   const faithRoutines = mockRoutines.filter(r => r.pillar === 'Faith');
   const fitnessRoutines = mockRoutines.filter(r => r.pillar === 'Fitness' && r.id !== '4'); // Exclude water intake
   const focusRoutines = mockRoutines.filter(r => r.pillar === 'Focus');
@@ -36,17 +33,17 @@ export function DashboardView({ header }: { header: React.ReactNode }) {
         <DailyTip />
 
         <div>
-            <h2 className="text-2xl font-headline text-primary mb-4">{t('dashboard_routine_title')}</h2>
+            <h2 className="text-2xl font-headline text-primary mb-4">SALOOK360 Routine</h2>
             <Tabs defaultValue="faith" className="w-full">
                 <TabsList className="grid w-full grid-cols-3">
                     <TabsTrigger value="faith">
-                        <Hand className="mr-2" /> {t('dashboard_tab_faith')}
+                        <Hand className="mr-2" /> Faith
                     </TabsTrigger>
                     <TabsTrigger value="fitness">
-                        <Dumbbell className="mr-2" /> {t('dashboard_tab_fitness')}
+                        <Dumbbell className="mr-2" /> Fitness
                     </TabsTrigger>
                     <TabsTrigger value="focus">
-                        <BookCopy className="mr-2" /> {t('dashboard_tab_focus')}
+                        <BookCopy className="mr-2" /> Focus
                     </TabsTrigger>
                 </TabsList>
                 <TabsContent value="faith" className="space-y-4">
@@ -57,8 +54,8 @@ export function DashboardView({ header }: { header: React.ReactNode }) {
                                 <BookOpenCheck className="h-6 w-6 text-primary" />
                             </div>
                             <div>
-                                <h3 className="font-headline text-lg text-primary">{t('dashboard_quran_recitation_title')}</h3>
-                                <p className="text-sm text-muted-foreground">{t('dashboard_quran_recitation_desc')}</p>
+                                <h3 className="font-headline text-lg text-primary">Quran Recitation</h3>
+                                <p className="text-sm text-muted-foreground">Listen, learn, and reflect.</p>
                             </div>
                         </Card>
                     </Link>
@@ -68,8 +65,8 @@ export function DashboardView({ header }: { header: React.ReactNode }) {
                                 <ShieldCheck className="h-6 w-6 text-primary" />
                             </div>
                             <div>
-                                <h3 className="font-headline text-lg text-primary">{t('dashboard_adhkar_title')}</h3>
-                                <p className="text-sm text-muted-foreground">{t('dashboard_adhkar_desc')}</p>
+                                <h3 className="font-headline text-lg text-primary">Adhkar</h3>
+                                <p className="text-sm text-muted-foreground">Morning, evening, and post-salah remembrances.</p>
                             </div>
                         </Card>
                     </Link>
@@ -83,8 +80,8 @@ export function DashboardView({ header }: { header: React.ReactNode }) {
                                 <HeartPulse className="h-6 w-6 text-secondary" />
                             </div>
                             <div>
-                                <h3 className="font-headline text-lg text-primary">{t('dashboard_workouts_title')}</h3>
-                                <p className="text-sm text-muted-foreground">{t('dashboard_workouts_desc')}</p>
+                                <h3 className="font-headline text-lg text-primary">Workouts</h3>
+                                <p className="text-sm text-muted-foreground">Explore different exercise routines.</p>
                             </div>
                         </Card>
                     </Link>
@@ -94,8 +91,8 @@ export function DashboardView({ header }: { header: React.ReactNode }) {
                                 <Salad className="h-6 w-6 text-primary" />
                             </div>
                             <div>
-                                <h3 className="font-headline text-lg text-primary">{t('dashboard_diet_title')}</h3>
-                                <p className="text-sm text-muted-foreground">{t('dashboard_diet_desc')}</p>
+                                <h3 className="font-headline text-lg text-primary">Healthy Diet</h3>
+                                <p className="text-sm text-muted-foreground">Tips and recipes for a balanced diet.</p>
                             </div>
                         </Card>
                     </Link>
@@ -108,8 +105,8 @@ export function DashboardView({ header }: { header: React.ReactNode }) {
                                 <Target className="h-6 w-6 text-primary" />
                             </div>
                             <div>
-                                <h3 className="font-headline text-lg text-primary">{t('dashboard_goal_title')}</h3>
-                                <p className="text-sm text-muted-foreground">{t('dashboard_goal_desc')}</p>
+                                <h3 className="font-headline text-lg text-primary">GOAL</h3>
+                                <p className="text-sm text-muted-foreground">Track your progress towards a big goal.</p>
                             </div>
                         </Card>
                     </Link>
@@ -119,8 +116,8 @@ export function DashboardView({ header }: { header: React.ReactNode }) {
                                 <BookText className="h-6 w-6 text-primary" />
                             </div>
                             <div>
-                                <h3 className="font-headline text-lg text-primary">{t('dashboard_diary_title')}</h3>
-                                <p className="text-sm text-muted-foreground">{t('dashboard_diary_desc')}</p>
+                                <h3 className="font-headline text-lg text-primary">Daily Diary</h3>
+                                <p className="text-sm text-muted-foreground">Reflect, record, and grow.</p>
                             </div>
                         </Card>
                     </Link>

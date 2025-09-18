@@ -7,28 +7,26 @@ import { Button } from "@/components/ui/button";
 import { Lightbulb, RefreshCw } from "lucide-react";
 import { getDashboardTip, type GenerateDashboardTipInput } from "@/lib/actions";
 import { Skeleton } from '../ui/skeleton';
-import { useTranslation } from '@/hooks/use-translation';
 
-export function DashboardTip({ analyticsData }: { analyticsData: Omit<GenerateDashboardTipInput, 'language'> }) {
-  const { language } = useTranslation();
+export function DashboardTip({ analyticsData }: { analyticsData: GenerateDashboardTipInput }) {
   const [tip, setTip] = useState("");
   const [isPending, startTransition] = useTransition();
   const [isLoadingInitial, setIsLoadingInitial] = useState(true);
 
   const fetchTip = () => {
     startTransition(async () => {
-      const result = await getDashboardTip({ ...analyticsData, language });
+      const result = await getDashboardTip(analyticsData);
       setTip(result.tip);
     });
   };
 
   useEffect(() => {
     startTransition(async () => {
-      const result = await getDashboardTip({ ...analyticsData, language });
+      const result = await getDashboardTip(analyticsData);
       setTip(result.tip);
       setIsLoadingInitial(false);
     });
-  }, [analyticsData, language]);
+  }, [analyticsData]);
 
   return (
     <Card className="bg-gradient-to-br from-primary to-green-800 text-primary-foreground border-none shadow-lg">

@@ -12,9 +12,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-const GenerateDiaryTipInputSchema = z.object({
-  language: z.string().describe('The language to generate the tip in (e.g., "English", "Arabic", "Urdu").'),
-});
+const GenerateDiaryTipInputSchema = z.object({});
 export type GenerateDiaryTipInput = z.infer<typeof GenerateDiaryTipInputSchema>;
 
 const GenerateDiaryTipOutputSchema = z.object({
@@ -36,8 +34,6 @@ const prompt = ai.definePrompt({
 
   Generate a concise, actionable, and inspiring tip to help a user get started with writing in their daily diary.
   The tip should be no more than two sentences and focus on the benefits or provide a simple prompt.
-
-  VERY IMPORTANT: Generate the response in the following language: {{{language}}}.
 
   Motivational Tip:`,
   config: {

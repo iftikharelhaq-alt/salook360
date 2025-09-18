@@ -19,7 +19,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { useTranslation } from '@/hooks/use-translation';
 import { KeyMetrics } from '@/components/analytics/key-metrics';
 
 
@@ -71,7 +70,6 @@ const dashboardTipData = {
 type ActivityFilter = 'day' | 'week' | 'month' | 'year';
 
 export default function AnalyticsPage() {
-  const { t } = useTranslation();
   const [activityFilter, setActivityFilter] = useState<ActivityFilter>('week');
   const [activityData, setActivityData] = useState<ActivityData[]>(weeklyActivityData);
 
@@ -103,7 +101,7 @@ export default function AnalyticsPage() {
           </Link>
         </Button>
         <h1 className="text-xl font-headline font-bold text-primary text-center">
-          {t('analytics_my_dashboard')}
+          My Dashboard
         </h1>
         <Button variant="ghost" size="icon" className="opacity-0 cursor-default">
             <ChevronLeft className="h-6 w-6" />
@@ -127,19 +125,19 @@ export default function AnalyticsPage() {
                     <div className="flex items-center justify-between">
                         <div className="space-y-1">
                             <CardTitle className='font-headline text-2xl flex items-center gap-2'>
-                                <CalendarDays className='text-primary' /> {t('analytics_activity')}
+                                <CalendarDays className='text-primary' /> Activity
                             </CardTitle>
-                            <CardDescription>{t('analytics_activity_desc')}</CardDescription>
+                            <CardDescription>Your routine completions.</CardDescription>
                         </div>
                         <Select value={activityFilter} onValueChange={(value) => setActivityFilter(value as ActivityFilter)}>
                             <SelectTrigger className="w-[120px]">
                                 <SelectValue placeholder="Select period" />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="day">{t('analytics_filter_daily')}</SelectItem>
-                                <SelectItem value="week">{t('analytics_filter_weekly')}</SelectItem>
-                                <SelectItem value="month">{t('analytics_filter_monthly')}</SelectItem>
-                                <SelectItem value="year">{t('analytics_filter_yearly')}</SelectItem>
+                                <SelectItem value="day">Daily</SelectItem>
+                                <SelectItem value="week">Weekly</SelectItem>
+                                <SelectItem value="month">Monthly</SelectItem>
+                                <SelectItem value="year">Yearly</SelectItem>
                             </SelectContent>
                         </Select>
                     </div>
@@ -159,7 +157,7 @@ export default function AnalyticsPage() {
 
             {buddy && <Card>
                 <CardHeader>
-                    <CardTitle className='font-headline text-xl flex items-center gap-2'>{t('analytics_buddy')}</CardTitle>
+                    <CardTitle className='font-headline text-xl flex items-center gap-2'>Accountability Buddy</CardTitle>
                 </CardHeader>
                 <CardContent className='flex items-center gap-4'>
                     <Avatar className='h-16 w-16'>
@@ -169,7 +167,7 @@ export default function AnalyticsPage() {
                     <div className='flex-1 space-y-1'>
                         <h3 className='font-semibold text-lg'>{buddy.name}</h3>
                         <Progress value={buddyProgress} className='h-3' />
-                        <p className='text-sm text-muted-foreground'>{buddyProgress}% {t('analytics_buddy_progress')}</p>
+                        <p className='text-sm text-muted-foreground'>{buddyProgress}% of shared tasks completed</p>
                     </div>
                 </CardContent>
             </Card>}

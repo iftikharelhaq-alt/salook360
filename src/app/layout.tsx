@@ -2,7 +2,6 @@
 import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
-import { LanguageProvider } from '@/context/language-context';
 
 export const metadata: Metadata = {
   title: 'SALOOK360',
@@ -22,7 +21,6 @@ export default function RootLayout({
           <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
         </head>
         <body className="font-body antialiased">
-          <LanguageProvider>
             <div className="phone-wrapper">
                 <div className="phone-frame">
                     <div className="phone-screen">
@@ -31,7 +29,6 @@ export default function RootLayout({
                     </div>
                 </div>
             </div>
-          </LanguageProvider>
         </body>
       </html>
   );

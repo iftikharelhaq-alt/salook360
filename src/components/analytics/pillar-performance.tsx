@@ -4,7 +4,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Hand, Dumbbell, BookCopy, TrendingUp } from 'lucide-react';
-import { useTranslation } from '@/hooks/use-translation';
 
 const pillarIcons = {
     'Faith': Hand,
@@ -20,15 +19,13 @@ interface PillarPerformanceProps {
 }
 
 export function PillarPerformance({ pillarData }: PillarPerformanceProps) {
-    const { t } = useTranslation();
-
     return (
         <Card>
             <CardHeader>
                 <CardTitle className='font-headline text-2xl flex items-center gap-2'>
-                    <TrendingUp className='text-primary' /> {t('analytics_pillar_performance')}
+                    <TrendingUp className='text-primary' /> Pillar Performance
                 </CardTitle>
-                <CardDescription>{t('analytics_pillar_performance_desc')}</CardDescription>
+                <CardDescription>Your balance across Faith, Fitness, and Focus.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
                 {pillarData.map(pillar => {
@@ -48,4 +45,3 @@ export function PillarPerformance({ pillarData }: PillarPerformanceProps) {
         </Card>
     );
 }
-

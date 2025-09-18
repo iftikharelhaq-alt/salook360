@@ -10,17 +10,15 @@ import { ThumbsUp, Bookmark } from "lucide-react";
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
-import { useTranslation } from '@/hooks/use-translation';
 
 export function PostCard({ post }: { post: Post }) {
-  const { t } = useTranslation();
   const { toast } = useToast();
   const [isBookmarked, setIsBookmarked] = useState(false);
 
   const handleSupport = () => {
     toast({
-      title: t('post_card_support_toast_title'),
-      description: t('post_card_support_toast_desc').replace('{name}', post.user.name),
+      title: "Support Shown!",
+      description: `You've shown your support for ${post.user.name}.`,
     });
   }
 
@@ -28,13 +26,13 @@ export function PostCard({ post }: { post: Post }) {
     setIsBookmarked(!isBookmarked);
     if (!isBookmarked) {
         toast({
-            title: t('post_card_saved_toast_title'),
-            description: t('post_card_saved_toast_desc'),
+            title: "Saved to Journal",
+            description: "This post has been saved to your daily diary for reflection.",
         });
     } else {
          toast({
-            title: t('post_card_unsaved_toast_title'),
-            description: t('post_card_unsaved_toast_desc'),
+            title: "Removed from Journal",
+            description: "This post has been removed from your diary.",
         });
     }
   }
@@ -59,11 +57,11 @@ export function PostCard({ post }: { post: Post }) {
       <CardFooter className="p-2 bg-card border-t grid grid-cols-2 gap-1">
         <Button variant="ghost" size="sm" onClick={handleSupport} className="flex-1 flex items-center gap-2 text-muted-foreground hover:text-primary">
           <ThumbsUp className="h-5 w-5" />
-          <span>{t('post_card_support')}</span>
+          <span>Support</span>
         </Button>
         <Button variant="ghost" size="sm" onClick={handleSaveToJournal} className="flex-1 flex items-center gap-2 text-muted-foreground hover:text-accent">
           <Bookmark className={cn("h-5 w-5", isBookmarked && "fill-accent text-accent")} />
-          <span>{isBookmarked ? t('post_card_saved') : t('post_card_save')}</span>
+          <span>{isBookmarked ? "Saved" : "Save"}</span>
         </Button>
       </CardFooter>
     </Card>
