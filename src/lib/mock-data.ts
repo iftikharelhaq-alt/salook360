@@ -9,7 +9,15 @@ export const mockUsers: User[] = [
     { id: 'u2', name: 'Bilal Khan', avatarUrl: 'https://picsum.photos/seed/avatar2/100/100' },
     { id: 'u3', name: 'Fatima Zahra', avatarUrl: 'https://picsum.photos/seed/avatar3/100/100' },
     { id: 'u4', name: 'Yusuf Ali', avatarUrl: 'https://picsum.photos/seed/avatar4/100/100' },
-    { id: 'u5', name: 'Salookians', avatarUrl: 'https://picsum.photos/seed/user-avatar/100/100', buddy: { id: 'u2', name: 'Bilal Khan', avatarUrl: 'https://picsum.photos/seed/avatar2/100/100' } },
+    { 
+      id: 'u5', 
+      name: 'Salookians', 
+      avatarUrl: 'https://picsum.photos/seed/user-avatar/100/100', 
+      buddies: [
+        { id: 'u2', name: 'Bilal Khan', avatarUrl: 'https://picsum.photos/seed/avatar2/100/100' },
+        { id: 'u1', name: 'Aisha Ahmed', avatarUrl: 'https://picsum.photos/seed/avatar1/100/100' },
+      ]
+    },
 ];
 
 
@@ -291,3 +299,19 @@ export const mockBuddyRequests: BuddyRequest[] = [
         status: 'pending'
     }
 ]
+
+export const mockSharedRoutine: Routine = {
+    id: 'sr1',
+    title: '7-Day Quran Habit',
+    pillar: 'Faith',
+    creatorId: 'u3',
+    steps: [
+      { id: 'sr1-1', text: 'Day 1: Read Surah Al-Fatihah with translation', completed: true },
+      { id: 'sr1-2', text: 'Day 2: Read first 5 verses of Surah Al-Baqarah', completed: true },
+      { id: 'sr1-3', text: 'Read a page from a Juz you enjoy', completed: true },
+      { id: 'sr1-4', text: 'Listen to a short Quran recitation', completed: false },
+      { id: 'sr1-5', text: 'Reflect on one verse that stood out to you', completed: false },
+      { id: 'sr1-6', text: 'Learn the meaning of a new Arabic word from the Quran', completed: false },
+      { id: 'sr1-7', text: 'Share what you learned with a friend or family member', completed: false },
+    ],
+}

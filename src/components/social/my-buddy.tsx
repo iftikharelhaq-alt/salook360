@@ -2,78 +2,122 @@
 'use client';
 
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../ui/card";
-import type { User } from "@/lib/types";
+import type { User, Routine, Step } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Button } from "../ui/button";
 import Link from 'next/link';
 import { Badge } from "../ui/badge";
-import { ArrowRight, Bell, CheckCircle, Flame, Send } from "lucide-react";
+import { ArrowRight, Bell, CheckCircle, Flame, Send, Target } from "lucide-react";
 import { Progress } from "../ui/progress";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "../ui/carousel";
+import { mockSharedRoutine } from "@/lib/mock-data";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../ui/accordion";
+import { cn } from "@/lib/utils";
 
-export function MyBuddy({ buddy }: { buddy?: User }) {
-    if (!buddy) {
+function BuddyProgressCard({ buddy, routine }: { buddy: User, routine: Routine }) {
+    const completedSteps = routine.steps.filter(s => s.completed).length;
+    const totalSteps = routine.steps.length;
+    const progressPercentage = totalSteps > 0 ? (completedSteps / totalSteps) * 100 : 0;
+    const streak = Math.floor(Math.random() * 20) + 1; // Mock streak
+
+    return (
+        <Card className="overflow-hidden shadow-lg border-accent/20 transform hover:shadow-xl transition-shadow duration-300 w-full">
+            <CardHeader className="bg-gradient-to-br from-card to-accent/5 p-4">
+                <div className="flex items-center justify-between">
+                    <Link href={`/profile/${buddy.id}`} className="flex items-center gap-3 group">
+                        <Avatar className="h-12 w-12 border-2 border-accent">
+                            <AvatarImage src={buddy.avatarUrl} alt={buddy.name} />
+                            <AvatarFallback>{buddy.name.charAt(0)}</AvatarFallback>
+                        </Avatar>
+                        <div>
+                            <h3 className="text-lg font-bold group-hover:underline">{buddy.name}</h3>
+                            <p className="text-xs text-muted-foreground">@{buddy.name.toLowerCase().replace(/\s/g, '')}</p>
+                        </div>
+                    </Link>
+                    <Badge variant="secondary" className="flex items-center gap-1.5">
+                        <Flame className="h-4 w-4 text-orange-500"/> {streak} Day Streak
+                    </Badge>
+                </div>
+            </CardHeader>
+            <CardContent className="p-4 space-y-4">
+                <Accordion type="single" collapsible>
+                    <AccordionItem value="progress">
+                        <AccordionTrigger>
+                            <div>
+                                <h4 className="font-semibold text-left">"{routine.title}"</h4>
+                                <div className="space-y-1 mt-2">
+                                    <Progress value={progressPercentage} className="h-2" />
+                                    <p className="text-xs text-muted-foreground">{Math.round(progressPercentage)}% Complete</p>
+                                </div>
+                            </div>
+                        </AccordionTrigger>
+                        <AccordionContent>
+                            <ul className="space-y-3 mt-4 max-h-40 overflow-y-auto pr-2">
+                                {routine.steps.map((step) => (
+                                <li key={step.id} 
+                                    className={`flex items-center gap-3 transition-colors text-sm ${step.completed ? 'text-muted-foreground' : ''}`}
+                                >
+                                    <CheckCircle className={cn("h-4 w-4 shrink-0", step.completed ? 'text-primary' : 'text-muted-foreground/30')} />
+                                    <span className={cn(step.completed && "line-through")}>{step.text}</span>
+                                </li>
+                                ))}
+                            </ul>
+                        </AccordionContent>
+                    </AccordionItem>
+                </Accordion>
+            </CardContent>
+            <CardFooter className="bg-card grid grid-cols-2 gap-2 p-2 border-t">
+                <Button variant="outline" className="h-11 shadow-sm hover:bg-accent/10 hover:border-accent">
+                    <Target className="mr-2 text-primary" />
+                    View Goal
+                </Button>
+                <Button variant="outline" className="h-11 shadow-sm hover:bg-accent/10 hover:border-accent">
+                     <Send className="mr-2 text-primary"/>
+                    Nudge Buddy
+                </Button>
+            </CardFooter>
+        </Card>
+    );
+}
+
+
+export function MyBuddies({ buddies }: { buddies?: User[] }) {
+    if (!buddies || buddies.length === 0) {
          return (
             <Card className="text-center shadow-lg border-accent/20">
                 <CardHeader>
-                    <CardTitle className="font-headline text-xl">My Buddy</CardTitle>
+                    <CardTitle className="font-headline text-xl">My Buddies</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <p className="text-muted-foreground">You don't have a buddy yet.</p>
+                    <p className="text-muted-foreground">You don't have any buddies yet.</p>
                     <p className="text-sm text-muted-foreground">Accept a request or find a buddy in the feed!</p>
                 </CardContent>
             </Card>
         );
     }
     
-    // Mock data for demonstration
-    const sharedProgress = 75;
-    const streak = 5;
-
     return (
-        <Card className="overflow-hidden shadow-lg border-accent/20 transform hover:shadow-xl transition-shadow duration-300">
-            <CardHeader className="bg-gradient-to-br from-card to-accent/5 p-6">
-                <div className="flex items-center justify-between">
-                    <CardTitle className="font-headline text-2xl text-primary">My Buddy</CardTitle>
-                    <Badge variant="secondary" className="flex items-center gap-1.5">
-                        <Flame className="h-4 w-4 text-orange-500"/> {streak} Day Streak
-                    </Badge>
-                </div>
-                <CardDescription>Your partner in accountability and growth.</CardDescription>
-            </CardHeader>
-            <CardContent className="p-6 space-y-6">
-                <div className="flex items-center gap-4">
-                    <Avatar className="h-20 w-20 border-4 border-accent">
-                        <AvatarImage src={buddy.avatarUrl} alt={buddy.name} />
-                        <AvatarFallback>{buddy.name.charAt(0)}</AvatarFallback>
-                    </Avatar>
-                    <div className="flex-1">
-                        <h3 className="text-xl font-bold">{buddy.name}</h3>
-                        <p className="text-sm text-muted-foreground">@{buddy.name.toLowerCase().replace(/\s/g, '')}</p>
-                         <Button asChild variant="link" className="p-0 h-auto text-primary">
-                            <Link href={`/profile/${buddy.id}`}>View Profile <ArrowRight className="ml-1" /></Link>
-                        </Button>
-                    </div>
-                </div>
-
-                <div>
-                    <h4 className="font-semibold mb-2">Shared Routine Progress</h4>
-                    <div className="space-y-2">
-                        <Progress value={sharedProgress} className="h-3" />
-                        <p className="text-sm text-muted-foreground text-right">{sharedProgress}% Complete</p>
-                    </div>
-                </div>
-
-            </CardContent>
-            <CardFooter className="bg-card grid grid-cols-2 gap-2 p-2 border-t">
-                <Button variant="outline" className="h-12 border-dashed shadow-sm hover:bg-accent/10 hover:border-accent">
-                    <CheckCircle className="mr-2 text-primary" />
-                    Start Routine
-                </Button>
-                <Button variant="outline" className="h-12 border-dashed shadow-sm hover:bg-accent/10 hover:border-accent">
-                     <Send className="mr-2 text-primary"/>
-                    Nudge Buddy
-                </Button>
-            </CardFooter>
-        </Card>
+        <div>
+            <div className="flex items-center justify-between mb-4">
+                 <h2 className="text-2xl font-headline text-primary">My Buddies</h2>
+            </div>
+            <Carousel opts={{ loop: buddies.length > 1 }} className="w-full">
+                <CarouselContent>
+                    {buddies.map((buddy) => (
+                        <CarouselItem key={buddy.id}>
+                            <div className="p-1">
+                                <BuddyProgressCard buddy={buddy} routine={mockSharedRoutine} />
+                            </div>
+                        </CarouselItem>
+                    ))}
+                </CarouselContent>
+                {buddies.length > 1 && (
+                    <>
+                        <CarouselPrevious className="absolute left-[-12px] top-1/2 -translate-y-1/2" />
+                        <CarouselNext className="absolute right-[-12px] top-1/2 -translate-y-1/2" />
+                    </>
+                )}
+            </Carousel>
+        </div>
     );
 }

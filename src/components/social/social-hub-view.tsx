@@ -10,7 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Link from "next/link";
 import { CreateChallengeDialog } from "../challenges/create-challenge-dialog";
 import { BuddyRequests } from "./buddy-requests";
-import { MyBuddy } from "./my-buddy";
+import { MyBuddies } from "./my-buddy";
 
 const currentUserId = 'u5';
 
@@ -55,7 +55,7 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
             </TabsContent>
             <TabsContent value="buddy" className="flex-1 bg-muted/20">
                  <div className="p-4 md:p-6 space-y-6">
-                    <MyBuddy buddy={currentUser?.buddy} />
+                    <MyBuddies buddies={currentUser?.buddies} />
                     <BuddyRequests requests={mockBuddyRequests} />
                 </div>
             </TabsContent>

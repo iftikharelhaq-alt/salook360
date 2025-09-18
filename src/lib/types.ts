@@ -24,7 +24,7 @@ export type User = {
   avatarUrl: string;
   bio?: string;
   focusPreference?: string;
-  buddy?: User;
+  buddies?: User[];
 };
 
 export type Post = {
