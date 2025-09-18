@@ -13,8 +13,10 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { mockSharedRoutine } from "@/lib/mock-data";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../ui/accordion";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "@/hooks/use-translation";
 
 function BuddyProgressCard({ buddy, routine }: { buddy: User, routine: Routine }) {
+    const { t } = useTranslation();
     const completedSteps = routine.steps.filter(s => s.completed).length;
     const totalSteps = routine.steps.length;
     const progressPercentage = totalSteps > 0 ? (completedSteps / totalSteps) * 100 : 0;
@@ -35,7 +37,7 @@ function BuddyProgressCard({ buddy, routine }: { buddy: User, routine: Routine }
                         </div>
                     </Link>
                     <Badge variant="secondary" className="flex items-center gap-1.5">
-                        <Flame className="h-4 w-4 text-orange-500"/> {streak} Day Streak
+                        <Flame className="h-4 w-4 text-orange-500"/> {streak} {t('my_buddies_day_streak')}
                     </Badge>
                 </div>
             </CardHeader>
@@ -47,7 +49,7 @@ function BuddyProgressCard({ buddy, routine }: { buddy: User, routine: Routine }
                                 <h4 className="font-semibold text-left">"{routine.title}"</h4>
                                 <div className="space-y-1 mt-2">
                                     <Progress value={progressPercentage} className="h-2" />
-                                    <p className="text-xs text-muted-foreground">{Math.round(progressPercentage)}% Complete</p>
+                                    <p className="text-xs text-muted-foreground">{Math.round(progressPercentage)}% {t('my_buddies_progress_complete')}</p>
                                 </div>
                             </div>
                         </AccordionTrigger>
@@ -69,11 +71,11 @@ function BuddyProgressCard({ buddy, routine }: { buddy: User, routine: Routine }
             <CardFooter className="bg-card grid grid-cols-2 gap-2 p-2 border-t">
                 <Button variant="outline" className="h-11 shadow-sm hover:bg-accent/10 hover:border-accent">
                     <Target className="mr-2 text-primary" />
-                    View Goal
+                    {t('my_buddies_view_goal')}
                 </Button>
                 <Button variant="outline" className="h-11 shadow-sm hover:bg-accent/10 hover:border-accent">
                      <Send className="mr-2 text-primary"/>
-                    Nudge Buddy
+                    {t('my_buddies_nudge_buddy')}
                 </Button>
             </CardFooter>
         </Card>
@@ -82,15 +84,17 @@ function BuddyProgressCard({ buddy, routine }: { buddy: User, routine: Routine }
 
 
 export function MyBuddies({ buddies }: { buddies?: User[] }) {
+    const { t } = useTranslation();
+
     if (!buddies || buddies.length === 0) {
          return (
             <Card className="text-center shadow-lg border-accent/20">
                 <CardHeader>
-                    <CardTitle className="font-headline text-xl">My Buddies</CardTitle>
+                    <CardTitle className="font-headline text-xl">{t('my_buddies_title')}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <p className="text-muted-foreground">You don't have any buddies yet.</p>
-                    <p className="text-sm text-muted-foreground">Accept a request or find a buddy in the feed!</p>
+                    <p className="text-muted-foreground">{t('my_buddies_empty_title')}</p>
+                    <p className="text-sm text-muted-foreground">{t('my_buddies_empty_description')}</p>
                 </CardContent>
             </Card>
         );
@@ -99,7 +103,7 @@ export function MyBuddies({ buddies }: { buddies?: User[] }) {
     return (
         <div>
             <div className="flex items-center justify-between mb-4">
-                 <h2 className="text-2xl font-headline text-primary">My Buddies</h2>
+                 <h2 className="text-2xl font-headline text-primary">{t('my_buddies_title')}</h2>
             </div>
             <Carousel opts={{ loop: buddies.length > 1 }} className="w-full">
                 <CarouselContent>
