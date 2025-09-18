@@ -24,7 +24,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const [translations, setTranslations] = useState<Record<string, string>>(englishTranslations);
 
   useEffect(() => {
-    // Set initial direction
+    // This effect ensures the document direction is set on initial load and on language change.
     if (language === 'Arabic' || language === 'Urdu') {
       document.documentElement.dir = 'rtl';
     } else {
@@ -32,37 +32,27 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [language]);
 
-  const setLanguage = useCallback((lang: Language) => {
+  const setLanguage = useCallback(async (lang: Language) => {
+    if (lang === language) return;
+
     setLanguageState(lang);
-    
-    if (lang === 'Arabic' || lang === 'Urdu') {
-        document.documentElement.dir = 'rtl';
-    } else {
-        document.documentElement.dir = 'ltr';
+
+    if (translationsCache[lang]) {
+      setTranslations(translationsCache[lang]!);
+      return;
     }
 
-    const loadTranslations = async () => {
-        // Use cached translations if available
-        if (translationsCache[lang]) {
-            setTranslations(translationsCache[lang]!);
-            return;
-        }
-
-        // Otherwise, import the language file
-        try {
-            const translationModule = await import(`@/locales/${lang.toLowerCase()}.json`);
-            const loadedTranslations = translationModule.default;
-            translationsCache[lang] = loadedTranslations; // Cache the newly loaded translations
-            setTranslations(loadedTranslations);
-        } catch (error) {
-            console.error(`Could not load translations for ${lang}`, error);
-            setTranslations(englishTranslations); // Fallback to English on error
-        }
-    };
-    
-    loadTranslations();
-
-  }, []);
+    try {
+      const translationModule = await import(`@/locales/${lang.toLowerCase()}.json`);
+      const loadedTranslations = translationModule.default;
+      translationsCache[lang] = loadedTranslations; // Cache the newly loaded translations
+      setTranslations(loadedTranslations);
+    } catch (error) {
+      console.error(`Could not load translations for ${lang}`, error);
+      setLanguageState('English'); // Fallback to English
+      setTranslations(englishTranslations);
+    }
+  }, [language]);
 
   const t = useCallback((key: string): string => {
     // Fallback logic: Try the current language, then English, then return the key
