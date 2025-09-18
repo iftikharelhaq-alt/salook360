@@ -60,9 +60,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, translations, t }}>
-        <div key={language}>
-            {children}
-        </div>
+      {children}
     </LanguageContext.Provider>
   );
 };
