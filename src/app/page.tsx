@@ -83,7 +83,7 @@ export default function Home() {
                           </div>
                           <Separator />
                       </div>
-                      <div className="flex flex-col h-full">
+                      <div className="flex flex-col justify-between h-[calc(100%-150px)]">
                         <nav className="grid gap-2 px-4">
                             <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
                                 <User /> Profile
@@ -94,9 +94,11 @@ export default function Home() {
                              <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('settings'); setMenuOpen(false);}}>
                                 <Settings /> Account Settings
                             </Button>
-                             <DropdownMenu>
+                        </nav>
+                        <div className="p-4 border-t">
+                            <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
-                                    <Button variant="ghost" className="justify-start gap-3 text-base h-12">
+                                    <Button variant="ghost" className="justify-start gap-3 text-base h-12 w-full">
                                         <Languages /> {language}
                                     </Button>
                                 </DropdownMenuTrigger>
@@ -115,8 +117,6 @@ export default function Home() {
                                     </DropdownMenuItem>
                                 </DropdownMenuContent>
                             </DropdownMenu>
-                        </nav>
-                        <div className="mt-auto p-4 border-t">
                             <Button variant="ghost" className="justify-start gap-3 text-base h-12 w-full text-destructive hover:text-destructive">
                                 <LogOut /> Log Out
                             </Button>
@@ -161,7 +161,7 @@ export default function Home() {
                           </div>
                           <Separator />
                       </div>
-                      <div className="flex flex-col h-full">
+                      <div className="flex flex-col justify-between h-[calc(100%-150px)]">
                         <nav className="grid gap-2 px-4">
                             <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
                                 <User /> Profile
@@ -172,9 +172,11 @@ export default function Home() {
                              <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('settings'); setMenuOpen(false);}}>
                                 <Settings /> Account Settings
                             </Button>
+                        </nav>
+                        <div className="p-4 border-t">
                             <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
-                                    <Button variant="ghost" className="justify-start gap-3 text-base h-12">
+                                    <Button variant="ghost" className="justify-start gap-3 text-base h-12 w-full">
                                         <Languages /> {language}
                                     </Button>
                                 </DropdownMenuTrigger>
@@ -193,8 +195,6 @@ export default function Home() {
                                     </DropdownMenuItem>
                                 </DropdownMenuContent>
                             </DropdownMenu>
-                        </nav>
-                        <div className="mt-auto p-4 border-t">
                             <Button variant="ghost" className="justify-start gap-3 text-base h-12 w-full text-destructive hover:text-destructive">
                                 <LogOut /> Log Out
                             </Button>
