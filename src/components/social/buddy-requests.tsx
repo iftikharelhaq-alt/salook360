@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui
 import type { BuddyRequest } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Button } from "../ui/button";
-import { Check, X } from "lucide-react";
+import { Check, UserPlus, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export function BuddyRequests({ requests: initialRequests }: { requests: BuddyRequest[] }) {
@@ -26,11 +26,19 @@ export function BuddyRequests({ requests: initialRequests }: { requests: BuddyRe
     }
 
     if (requests.length === 0) {
-        return null;
+        return (
+            <div className="text-center py-10 px-4 border-2 border-dashed rounded-lg">
+                <UserPlus className="mx-auto h-12 w-12 text-muted-foreground" />
+                <h3 className="mt-4 text-lg font-semibold text-foreground">No New Requests</h3>
+                <p className="text-sm text-muted-foreground mt-2">
+                    You have no pending buddy requests at this time.
+                </p>
+            </div>
+        );
     }
 
     return (
-        <Card>
+        <Card className="shadow-lg border-primary/20">
             <CardHeader>
                 <CardTitle className="font-headline text-xl">Buddy Requests</CardTitle>
                 <CardDescription>Accept or decline requests to connect with others.</CardDescription>
@@ -38,9 +46,9 @@ export function BuddyRequests({ requests: initialRequests }: { requests: BuddyRe
             <CardContent>
                 <div className="space-y-4">
                     {requests.map(request => (
-                        <div key={request.id} className="flex items-center justify-between">
+                        <div key={request.id} className="flex items-center justify-between p-3 bg-card rounded-lg shadow-sm">
                             <div className="flex items-center gap-3">
-                                <Avatar>
+                                <Avatar className="h-12 w-12">
                                     <AvatarImage src={request.from.avatarUrl} alt={request.from.name} />
                                     <AvatarFallback>{request.from.name.charAt(0)}</AvatarFallback>
                                 </Avatar>
@@ -50,11 +58,11 @@ export function BuddyRequests({ requests: initialRequests }: { requests: BuddyRe
                                 </div>
                             </div>
                             <div className="flex gap-2">
-                                <Button size="icon" variant="outline" className="text-green-600 hover:text-green-600 hover:bg-green-50" onClick={() => handleRequest(request.id, true)}>
-                                    <Check className="h-4 w-4" />
+                                <Button size="icon" className="bg-green-500 hover:bg-green-600 text-white rounded-full h-10 w-10 shadow-md hover:scale-110 transition-transform" onClick={() => handleRequest(request.id, true)}>
+                                    <Check className="h-5 w-5" />
                                 </Button>
-                                <Button size="icon" variant="outline" className="text-destructive hover:text-destructive hover:bg-red-50" onClick={() => handleRequest(request.id, false)}>
-                                    <X className="h-4 w-4" />
+                                <Button size="icon" variant="destructive" className="rounded-full h-10 w-10 shadow-md hover:scale-110 transition-transform" onClick={() => handleRequest(request.id, false)}>
+                                    <X className="h-5 w-5" />
                                 </Button>
                             </div>
                         </div>

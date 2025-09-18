@@ -53,10 +53,10 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
                     </div>
                 </div>
             </TabsContent>
-            <TabsContent value="buddy" className="flex-1">
+            <TabsContent value="buddy" className="flex-1 bg-muted/20">
                  <div className="p-4 md:p-6 space-y-6">
-                    <BuddyRequests requests={mockBuddyRequests} />
                     <MyBuddy buddy={currentUser?.buddy} />
+                    <BuddyRequests requests={mockBuddyRequests} />
                 </div>
             </TabsContent>
             <TabsContent value="challenges" className="flex-1">
