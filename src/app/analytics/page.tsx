@@ -20,6 +20,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { KeyMetrics } from '@/components/analytics/key-metrics';
+import { useTranslation } from '@/hooks/use-translation';
 
 
 // Mock Data - In a real app, this would come from state or a database
@@ -70,6 +71,7 @@ const dashboardTipData = {
 type ActivityFilter = 'day' | 'week' | 'month' | 'year';
 
 export default function AnalyticsPage() {
+  const { t } = useTranslation();
   const [activityFilter, setActivityFilter] = useState<ActivityFilter>('week');
   const [activityData, setActivityData] = useState<ActivityData[]>(weeklyActivityData);
 
@@ -101,7 +103,7 @@ export default function AnalyticsPage() {
           </Link>
         </Button>
         <h1 className="text-xl font-headline font-bold text-primary text-center">
-          My Dashboard
+          {t('myDashboard')}
         </h1>
         <Button variant="ghost" size="icon" className="opacity-0 cursor-default">
             <ChevronLeft className="h-6 w-6" />
@@ -115,7 +117,6 @@ export default function AnalyticsPage() {
             <KeyMetrics 
               currentStreak={currentStreak}
               completionRate={completionRate}
-              buddyProgress={buddyProgress}
             />
 
             <PillarPerformance pillarData={pillarData} />
@@ -125,19 +126,19 @@ export default function AnalyticsPage() {
                     <div className="flex items-center justify-between">
                         <div className="space-y-1">
                             <CardTitle className='font-headline text-2xl flex items-center gap-2'>
-                                <CalendarDays className='text-primary' /> Activity
+                                <CalendarDays className='text-primary' /> {t('activity')}
                             </CardTitle>
-                            <CardDescription>Your routine completions.</CardDescription>
+                            <CardDescription>{t('activityDesc')}</CardDescription>
                         </div>
                         <Select value={activityFilter} onValueChange={(value) => setActivityFilter(value as ActivityFilter)}>
                             <SelectTrigger className="w-[120px]">
-                                <SelectValue placeholder="Select period" />
+                                <SelectValue placeholder={t('selectPeriod')} />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="day">Daily</SelectItem>
-                                <SelectItem value="week">Weekly</SelectItem>
-                                <SelectItem value="month">Monthly</SelectItem>
-                                <SelectItem value="year">Yearly</SelectItem>
+                                <SelectItem value="day">{t('daily')}</SelectItem>
+                                <SelectItem value="week">{t('weekly')}</SelectItem>
+                                <SelectItem value="month">{t('monthly')}</SelectItem>
+                                <SelectItem value="year">{t('yearly')}</SelectItem>
                             </SelectContent>
                         </Select>
                     </div>
@@ -157,7 +158,7 @@ export default function AnalyticsPage() {
 
             {buddy && <Card>
                 <CardHeader>
-                    <CardTitle className='font-headline text-xl flex items-center gap-2'>Accountability Buddy</CardTitle>
+                    <CardTitle className='font-headline text-xl flex items-center gap-2'>{t('accountabilityBuddy')}</CardTitle>
                 </CardHeader>
                 <CardContent className='flex items-center gap-4'>
                     <Avatar className='h-16 w-16'>
@@ -167,7 +168,7 @@ export default function AnalyticsPage() {
                     <div className='flex-1 space-y-1'>
                         <h3 className='font-semibold text-lg'>{buddy.name}</h3>
                         <Progress value={buddyProgress} className='h-3' />
-                        <p className='text-sm text-muted-foreground'>{buddyProgress}% of shared tasks completed</p>
+                        <p className='text-sm text-muted-foreground'>{t('buddyProgressDesc', { progress: buddyProgress })}</p>
                     </div>
                 </CardContent>
             </Card>}

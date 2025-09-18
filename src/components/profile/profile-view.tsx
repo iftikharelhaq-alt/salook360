@@ -11,10 +11,12 @@ import { mockFeed, mockUsers } from "@/lib/mock-data";
 import { PostCard } from "../social/post-card";
 import { notFound } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
+import { useTranslation } from '@/hooks/use-translation';
 
 const currentUserId = 'u5';
 
 export function ProfileView({ userId = currentUserId, header }: { userId?: string, header: React.ReactNode }) {
+  const { t } = useTranslation();
   const { toast } = useToast();
   const [isEditing, setIsEditing] = useState(false);
   
@@ -28,8 +30,8 @@ export function ProfileView({ userId = currentUserId, header }: { userId?: strin
 
   const handleBuddyRequest = () => {
     toast({
-        title: "Buddy Request Sent!",
-        description: `Your request has been sent to ${user.name}.`,
+        title: t('buddyRequestSent'),
+        description: t('buddyRequestSentDesc', { name: user.name }),
     });
   }
 
@@ -45,7 +47,7 @@ export function ProfileView({ userId = currentUserId, header }: { userId?: strin
                     <div className="absolute top-2 right-2">
                         <Button variant="outline" size="sm">
                             <Camera className="mr-2 h-4 w-4" />
-                            Change cover
+                            {t('changeCover')}
                         </Button>
                     </div>
                 )}
@@ -65,11 +67,11 @@ export function ProfileView({ userId = currentUserId, header }: { userId?: strin
                     </div>
                     {isCurrentUser ? (
                       <Button variant="outline" size="sm" className="ml-auto" onClick={() => setIsEditing(!isEditing)}>
-                          {isEditing ? <><X className="mr-2 h-4 w-4" />Cancel</> : <><Edit className="mr-2 h-4 w-4" /> Edit Profile</>}
+                          {isEditing ? <><X className="mr-2 h-4 w-4" />{t('cancel')}</> : <><Edit className="mr-2 h-4 w-4" />{t('editProfile')}</>}
                       </Button>
                     ) : (
                       <Button variant="outline" size="sm" className="ml-auto" onClick={handleBuddyRequest}>
-                          <UserPlus className="mr-2 h-4 w-4" /> Send Buddy Request
+                          <UserPlus className="mr-2 h-4 w-4" /> {t('sendBuddyRequest')}
                       </Button>
                     )}
                 </div>
@@ -83,25 +85,25 @@ export function ProfileView({ userId = currentUserId, header }: { userId?: strin
                     <div className="mt-4">
                         <h2 className="text-2xl font-bold font-headline">{user.name}</h2>
                         <p className="text-sm text-muted-foreground">@{user.name.toLowerCase().replace(' ', '')}</p>
-                        <p className="mt-2 text-foreground">{user.bio || 'No bio provided.'}</p>
+                        <p className="mt-2 text-foreground">{user.bio || t('noBio')}</p>
                     </div>
                     <div className="mt-6 grid grid-cols-2 gap-4 text-center">
                         <div className="rounded-lg border p-3">
                             <p className="text-2xl font-bold">12</p>
-                            <p className="text-sm text-muted-foreground flex items-center justify-center gap-1"><MessageSquare className="h-4 w-4"/> Posts</p>
+                            <p className="text-sm text-muted-foreground flex items-center justify-center gap-1"><MessageSquare className="h-4 w-4"/> {t('posts')}</p>
                         </div>
                         <div className="rounded-lg border p-3">
                             <p className="text-2xl font-bold">87</p>
-                            <p className="text-sm text-muted-foreground flex items-center justify-center gap-1"><ThumbsUp className="h-4 w-4"/> Supports</p>
+                            <p className="text-sm text-muted-foreground flex items-center justify-center gap-1"><ThumbsUp className="h-4 w-4"/> {t('supports')}</p>
                         </div>
                     </div>
                     <div className="mt-6">
-                        <h3 className="text-lg font-semibold mb-4">Recent Activity</h3>
+                        <h3 className="text-lg font-semibold mb-4">{t('recentActivity')}</h3>
                         <div className="space-y-4">
                             {userPosts.length > 0 ? (
                                 userPosts.map(post => <PostCard key={post.id} post={post} />)
                             ) : (
-                                <p className="text-muted-foreground text-center">No posts yet.</p>
+                                <p className="text-muted-foreground text-center">{t('noPosts')}</p>
                             )}
                         </div>
                     </div>
