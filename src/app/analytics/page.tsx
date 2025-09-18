@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { ChevronLeft, BarChart, TrendingUp, Flame, Target, Users, CalendarDays, CheckCircle } from 'lucide-react';
+import { ChevronLeft, CalendarDays, Users } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { mockUsers } from '@/lib/mock-data';
 import { DashboardTip } from '@/components/analytics/dashboard-tip';
@@ -19,6 +19,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { useTranslation } from '@/hooks/use-translation';
+import { KeyMetrics } from '@/components/analytics/key-metrics';
 
 
 // Mock Data - In a real app, this would come from state or a database
@@ -69,6 +71,7 @@ const dashboardTipData = {
 type ActivityFilter = 'day' | 'week' | 'month' | 'year';
 
 export default function AnalyticsPage() {
+  const { t } = useTranslation();
   const [activityFilter, setActivityFilter] = useState<ActivityFilter>('week');
   const [activityData, setActivityData] = useState<ActivityData[]>(weeklyActivityData);
 
@@ -100,7 +103,7 @@ export default function AnalyticsPage() {
           </Link>
         </Button>
         <h1 className="text-xl font-headline font-bold text-primary text-center">
-          My Dashboard
+          {t('analytics_my_dashboard')}
         </h1>
         <Button variant="ghost" size="icon" className="opacity-0 cursor-default">
             <ChevronLeft className="h-6 w-6" />
@@ -111,35 +114,11 @@ export default function AnalyticsPage() {
         <div className="p-4 md:p-6 space-y-6">
             <DashboardTip analyticsData={dashboardTipData} />
 
-            <div className="grid gap-4 md:grid-cols-3 grid-cols-3">
-                <Card className="flex flex-col items-center justify-center text-center p-3">
-                    <CardHeader className="p-1">
-                        <Flame className="h-6 w-6 text-muted-foreground mx-auto" />
-                    </CardHeader>
-                    <CardContent className="p-1">
-                        <div className="text-xl font-bold">{currentStreak}</div>
-                        <p className="text-xs text-muted-foreground">Day Streak</p>
-                    </CardContent>
-                </Card>
-                <Card className="flex flex-col items-center justify-center text-center p-3">
-                     <CardHeader className="p-1">
-                        <Target className="h-6 w-6 text-muted-foreground mx-auto" />
-                    </CardHeader>
-                    <CardContent className="p-1">
-                        <div className="text-xl font-bold">{completionRate}%</div>
-                        <p className="text-xs text-muted-foreground">Completion</p>
-                    </CardContent>
-                </Card>
-                <Card className="flex flex-col items-center justify-center text-center p-3">
-                     <CardHeader className="p-1">
-                        <Users className="h-6 w-6 text-muted-foreground mx-auto" />
-                    </CardHeader>
-                    <CardContent className="p-1">
-                        <div className="text-xl font-bold">{buddyProgress}%</div>
-                        <p className="text-xs text-muted-foreground">Buddy Goal</p>
-                    </CardContent>
-                </Card>
-            </div>
+            <KeyMetrics 
+              currentStreak={currentStreak}
+              completionRate={completionRate}
+              buddyProgress={buddyProgress}
+            />
 
             <PillarPerformance pillarData={pillarData} />
 
@@ -148,19 +127,19 @@ export default function AnalyticsPage() {
                     <div className="flex items-center justify-between">
                         <div className="space-y-1">
                             <CardTitle className='font-headline text-2xl flex items-center gap-2'>
-                                <CalendarDays className='text-primary' /> Activity
+                                <CalendarDays className='text-primary' /> {t('analytics_activity')}
                             </CardTitle>
-                            <CardDescription>Your routine completions.</CardDescription>
+                            <CardDescription>{t('analytics_activity_desc')}</CardDescription>
                         </div>
                         <Select value={activityFilter} onValueChange={(value) => setActivityFilter(value as ActivityFilter)}>
                             <SelectTrigger className="w-[120px]">
                                 <SelectValue placeholder="Select period" />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="day">Daily</SelectItem>
-                                <SelectItem value="week">Weekly</SelectItem>
-                                <SelectItem value="month">Monthly</SelectItem>
-                                <SelectItem value="year">Yearly</SelectItem>
+                                <SelectItem value="day">{t('analytics_filter_daily')}</SelectItem>
+                                <SelectItem value="week">{t('analytics_filter_weekly')}</SelectItem>
+                                <SelectItem value="month">{t('analytics_filter_monthly')}</SelectItem>
+                                <SelectItem value="year">{t('analytics_filter_yearly')}</SelectItem>
                             </SelectContent>
                         </Select>
                     </div>
@@ -180,7 +159,7 @@ export default function AnalyticsPage() {
 
             {buddy && <Card>
                 <CardHeader>
-                    <CardTitle className='font-headline text-xl flex items-center gap-2'>Accountability Buddy</CardTitle>
+                    <CardTitle className='font-headline text-xl flex items-center gap-2'>{t('analytics_buddy')}</CardTitle>
                 </CardHeader>
                 <CardContent className='flex items-center gap-4'>
                     <Avatar className='h-16 w-16'>
@@ -190,7 +169,7 @@ export default function AnalyticsPage() {
                     <div className='flex-1 space-y-1'>
                         <h3 className='font-semibold text-lg'>{buddy.name}</h3>
                         <Progress value={buddyProgress} className='h-3' />
-                        <p className='text-sm text-muted-foreground'>{buddyProgress}% of shared tasks completed</p>
+                        <p className='text-sm text-muted-foreground'>{buddyProgress}% {t('analytics_buddy_progress')}</p>
                     </div>
                 </CardContent>
             </Card>}
