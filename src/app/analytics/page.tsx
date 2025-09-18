@@ -1,6 +1,7 @@
 
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -11,6 +12,14 @@ import { mockUsers } from '@/lib/mock-data';
 import { DashboardTip } from '@/components/analytics/dashboard-tip';
 import { Progress } from '@/components/ui/progress';
 import { PillarPerformance } from '@/components/analytics/pillar-performance';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+
 
 // Mock Data - In a real app, this would come from state or a database
 const weeklyActivityData = [
@@ -39,6 +48,8 @@ const dashboardTipData = {
 };
 
 export default function AnalyticsPage() {
+  const [activityFilter, setActivityFilter] = useState('week');
+  
   return (
     <div className="bg-background flex flex-col h-full">
       <header className="sticky top-0 bg-background/80 backdrop-blur-sm z-10 p-4 border-b flex items-center justify-between gap-4">
@@ -93,10 +104,25 @@ export default function AnalyticsPage() {
 
             <Card>
                 <CardHeader>
-                    <CardTitle className='font-headline text-2xl flex items-center gap-2'>
-                        <CalendarDays className='text-primary' /> Weekly Activity
-                    </CardTitle>
-                    <CardDescription>Your routine completions this week.</CardDescription>
+                    <div className="flex items-center justify-between">
+                        <div className="space-y-1">
+                            <CardTitle className='font-headline text-2xl flex items-center gap-2'>
+                                <CalendarDays className='text-primary' /> Activity
+                            </CardTitle>
+                            <CardDescription>Your routine completions.</CardDescription>
+                        </div>
+                        <Select value={activityFilter} onValueChange={setActivityFilter}>
+                            <SelectTrigger className="w-[120px]">
+                                <SelectValue placeholder="Select period" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="day">Daily</SelectItem>
+                                <SelectItem value="week">Weekly</SelectItem>
+                                <SelectItem value="month">Monthly</SelectItem>
+                                <SelectItem value="year">Yearly</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
                 </CardHeader>
                 <CardContent className="space-y-4">
                     {weeklyActivityData.map(item => (
