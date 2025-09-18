@@ -1,57 +1,34 @@
 
-"use client";
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { ChevronLeft, BrainCircuit, Sparkles, Target, HandHeart } from 'lucide-react';
+import Link from 'next/link';
+import Logo from '@/components/logo';
 
-import React, { useState, useEffect } from "react";
-import { chat } from "@/lib/actions";
-import type { Message } from "@/lib/types";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { Card, CardContent } from "@/components/ui/card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import Logo from "@/components/logo";
-import { ChevronLeft, Send } from "lucide-react";
-import Link from "next/link";
-import { Skeleton } from "@/components/ui/skeleton";
-
-export default function AIChatPage() {
-  const [input, setInput] = useState("");
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [loading, setLoading] = useState(false);
-  const scrollAreaRef = React.useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (scrollAreaRef.current) {
-        scrollAreaRef.current.scrollTo({
-            top: scrollAreaRef.current.scrollHeight,
-            behavior: "smooth"
-        });
+const features = [
+    {
+        icon: BrainCircuit,
+        title: "Personalized Coaching",
+        description: "Get guidance on Faith, Fitness, and Focus tailored just for you."
+    },
+    {
+        icon: Sparkles,
+        title: "AI-Powered Routines",
+        description: "Instantly generate effective routines based on your personal goals."
+    },
+    {
+        icon: Target,
+        title: "Intelligent Goal Setting",
+        description: "Let our AI help you define clear, achievable monthly goals."
+    },
+    {
+        icon: HandHeart,
+        title: "Faith-Based Guidance",
+        description: "Receive insights and tips that are aligned with your spiritual values."
     }
-  }, [messages]);
+]
 
-  async function sendMessage() {
-    if (!input.trim()) return;
-
-    const newMessages: Message[] = [...messages, { role: "user", content: input }];
-    setMessages(newMessages);
-    setLoading(true);
-    setInput("");
-
-    try {
-      const reply = await chat({ messages: newMessages });
-      const aiMsg = { role: "model", content: reply };
-      setMessages((m) => [...m, aiMsg]);
-    } catch (err) {
-      console.error(err);
-      setMessages((m) => [
-        ...m,
-        { role: "model", content: "⚠️ Sorry, I had trouble answering. Try again later." },
-      ]);
-    } finally {
-      setLoading(false);
-    }
-  }
-
+export default function AIChatComingSoonPage() {
   return (
     <div className="bg-background flex flex-col h-full">
       <header className="sticky top-0 bg-background/80 backdrop-blur-sm z-10 p-4 border-b flex items-center gap-4">
@@ -60,77 +37,40 @@ export default function AIChatPage() {
             <ChevronLeft className="h-6 w-6" />
           </Link>
         </Button>
-        <div className="flex items-center gap-3">
-          <Logo />
-          <div>
-            <h1 className="text-lg font-headline font-bold text-primary">
-              SALOOK360 AI
-            </h1>
-            <p className="text-xs text-muted-foreground flex items-center gap-1.5">
-                <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-                </span>
-                Online
-            </p>
-          </div>
-        </div>
+        <h1 className="text-xl font-headline font-bold text-primary text-center">
+          SALOOK360 AI
+        </h1>
       </header>
-      <ScrollArea className="flex-1" ref={scrollAreaRef}>
-        <div className="p-4 space-y-4">
-          {messages.map((m, i) => (
-            <div
-              key={i}
-              className={`flex items-end gap-2 ${
-                m.role === "user" ? "justify-end" : "justify-start"
-              }`}
-            >
-              {m.role === "model" && (
-                <Avatar className="h-8 w-8">
-                    <div className="h-full w-full bg-primary flex items-center justify-center p-1.5">
-                        <Logo />
-                    </div>
-                </Avatar>
-              )}
-              <div
-                className={`max-w-xs md:max-w-md rounded-xl px-4 py-3 text-base ${
-                  m.role === "user"
-                    ? "bg-primary text-primary-foreground rounded-br-none"
-                    : "bg-card border rounded-bl-none"
-                }`}
-              >
-                {m.content}
-              </div>
-            </div>
-          ))}
-          {loading && (
-             <div className="flex items-end gap-2 justify-start">
-                <Avatar className="h-8 w-8">
-                     <div className="h-full w-full bg-primary flex items-center justify-center p-1.5">
-                        <Logo />
-                    </div>
-                </Avatar>
-                <div className="max-w-xs md:max-w-md rounded-xl px-4 py-3 bg-card border rounded-bl-none space-y-2">
-                    <Skeleton className="h-4 w-20" />
-                </div>
-            </div>
-          )}
+      <div className="flex-1 overflow-y-auto p-4 md:p-6 flex flex-col items-center justify-center text-center">
+        <div className="p-4 bg-primary/10 rounded-full mb-4">
+            <Logo />
         </div>
-      </ScrollArea>
-      <div className="p-4 bg-card border-t">
-        <div className="flex items-center gap-2">
-          <Input
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && sendMessage()}
-            placeholder="Ask SALOOK360..."
-            className="flex-1 text-base md:text-sm"
-            disabled={loading}
-          />
-          <Button onClick={sendMessage} disabled={loading || !input.trim()} size="icon">
-            <Send className="h-5 w-5" />
-          </Button>
-        </div>
+        <h2 className="text-3xl font-headline font-bold text-primary mb-2">The Future of Growth is Coming Soon</h2>
+        <p className="max-w-md text-muted-foreground mb-8">
+            Our revolutionary AI life coach is being fine-tuned to provide you with unparalleled guidance on your journey. Get ready for a smarter way to build habits.
+        </p>
+
+        <Card className="w-full max-w-md text-left">
+            <CardHeader>
+                <CardTitle className="font-headline text-2xl">What to Expect</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                {features.map((feature) => {
+                    const Icon = feature.icon;
+                    return (
+                        <div key={feature.title} className="flex items-start gap-4">
+                            <div className="p-2 bg-accent/10 rounded-lg">
+                                <Icon className="h-6 w-6 text-accent" />
+                            </div>
+                            <div>
+                                <h3 className="font-semibold">{feature.title}</h3>
+                                <p className="text-sm text-muted-foreground">{feature.description}</p>
+                            </div>
+                        </div>
+                    )
+                })}
+            </CardContent>
+        </Card>
       </div>
     </div>
   );
