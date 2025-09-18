@@ -22,6 +22,10 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu"
 
 import Logo from '@/components/logo';
@@ -29,6 +33,7 @@ import { RoutinesView } from '@/components/routines/routines-view';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
 import { SettingsView } from '@/components/profile/settings-view';
+import { useTranslation } from '@/hooks/use-translation';
 
 
 type ActiveView = 'dashboard' | 'routines' | 'social' | 'profile' | 'store' | 'settings';
@@ -45,12 +50,13 @@ export default function Home() {
   const [activeView, setActiveView] = useState<ActiveView>('dashboard');
   const [isMenuOpen, setMenuOpen] = useState(false);
   const mainContainerRef = useRef<HTMLDivElement>(null);
+  const { t, setLanguage, language } = useTranslation();
 
   const renderHeader = () => {
     const defaultHeader = (
         <header className="p-4 md:p-6 flex items-center justify-between sticky top-0 bg-background/80 backdrop-blur-sm z-10 border-b">
             <div>
-                <h1 className="text-2xl font-bold text-foreground">Hello,</h1>
+                <h1 className="text-2xl font-bold text-foreground">{t('hello')},</h1>
                 <p className="text-3xl font-headline text-primary">{mockUser.displayName}</p>
             </div>
             <Sheet open={isMenuOpen} onOpenChange={setMenuOpen}>
@@ -79,21 +85,35 @@ export default function Home() {
                           </div>
                           <Separator />
                       </div>
-                      <div className="flex flex-col justify-between h-[calc(100%-150px)]">
+                      <div className="flex flex-col justify-between h-[calc(100%-200px)]">
                         <nav className="grid gap-2 px-4">
                             <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
-                                <User /> Profile
+                                <User /> {t('profile')}
                             </Button>
                             <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('store'); setMenuOpen(false);}}>
-                                <ShoppingBag /> Store
+                                <ShoppingBag /> {t('store')}
                             </Button>
                              <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('settings'); setMenuOpen(false);}}>
-                                <Settings /> Account Settings
+                                <Settings /> {t('accountSettings')}
                             </Button>
+                            <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                    <Button variant="ghost" className="justify-start gap-3 text-base h-12">
+                                        <Languages /> {t('language')}
+                                    </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent>
+                                    <DropdownMenuRadioGroup value={language} onValueChange={(value) => setLanguage(value as 'en' | 'ar' | 'ur')}>
+                                        <DropdownMenuRadioItem value="en">English</DropdownMenuRadioItem>
+                                        <DropdownMenuRadioItem value="ar">العربية</DropdownMenuRadioItem>
+                                        <DropdownMenuRadioItem value="ur">اردو</DropdownMenuRadioItem>
+                                    </DropdownMenuRadioGroup>
+                                </DropdownMenuContent>
+                            </DropdownMenu>
                         </nav>
                         <div className="p-4 border-t">
                             <Button variant="ghost" className="justify-start gap-3 text-base h-12 w-full text-destructive hover:text-destructive">
-                                <LogOut /> Log Out
+                                <LogOut /> {t('logOut')}
                             </Button>
                         </div>
                       </div>
@@ -134,21 +154,35 @@ export default function Home() {
                           </div>
                           <Separator />
                       </div>
-                      <div className="flex flex-col justify-between h-[calc(100%-150px)]">
+                      <div className="flex flex-col justify-between h-[calc(100%-200px)]">
                         <nav className="grid gap-2 px-4">
                             <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
-                                <User /> Profile
+                                <User /> {t('profile')}
                             </Button>
                             <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('store'); setMenuOpen(false);}}>
-                                <ShoppingBag /> Store
+                                <ShoppingBag /> {t('store')}
                             </Button>
                              <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('settings'); setMenuOpen(false);}}>
-                                <Settings /> Account Settings
+                                <Settings /> {t('accountSettings')}
                             </Button>
+                             <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                    <Button variant="ghost" className="justify-start gap-3 text-base h-12">
+                                        <Languages /> {t('language')}
+                                    </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent>
+                                    <DropdownMenuRadioGroup value={language} onValueChange={(value) => setLanguage(value as 'en' | 'ar' | 'ur')}>
+                                        <DropdownMenuRadioItem value="en">English</DropdownMenuRadioItem>
+                                        <DropdownMenuRadioItem value="ar">العربية</DropdownMenuRadioItem>
+                                        <DropdownMenuRadioItem value="ur">اردو</DropdownMenuRadioItem>
+                                    </DropdownMenuRadioGroup>
+                                </DropdownMenuContent>
+                            </DropdownMenu>
                         </nav>
                         <div className="p-4 border-t">
                              <Button variant="ghost" className="justify-start gap-3 text-base h-12 w-full text-destructive hover:text-destructive">
-                                <LogOut /> Log Out
+                                <LogOut /> {t('logOut')}
                             </Button>
                         </div>
                       </div>
@@ -161,15 +195,15 @@ export default function Home() {
         case 'dashboard':
             return defaultHeader;
         case 'routines':
-            return centeredHeader("My Routines");
+            return centeredHeader(t('myRoutines'));
         case 'social':
-             return centeredHeader("Social Hub");
+             return centeredHeader(t('socialHub'));
         case 'profile':
-            return centeredHeader("My Profile");
+            return centeredHeader(t('myProfile'));
         case 'store':
-             return centeredHeader("Store");
+             return centeredHeader(t('store'));
         case 'settings':
-            return centeredHeader("Settings");
+            return centeredHeader(t('settings'));
         default:
              return null;
     }
@@ -194,11 +228,11 @@ export default function Home() {
     }
   };
 
-  const NavButton = ({ view, icon: Icon, label, href }: { view?: ActiveView; icon: React.ElementType; label: string, href?: string }) => {
+  const NavButton = ({ view, icon: Icon, labelKey, href }: { view?: ActiveView; icon: React.ElementType; labelKey: string, href?: string }) => {
     const content = (
         <>
             <Icon className="h-6 w-6" />
-            <span>{label}</span>
+            <span>{t(labelKey)}</span>
         </>
     );
 
@@ -233,8 +267,8 @@ export default function Home() {
 
       <footer className="h-20 bg-card border-t shadow-inner">
         <div className="grid grid-cols-5 h-full items-center">
-            <NavButton view="dashboard" icon={HomeIcon} label="Home" />
-            <NavButton view="routines" icon={ClipboardList} label="My Routines" />
+            <NavButton view="dashboard" icon={HomeIcon} labelKey="home" />
+            <NavButton view="routines" icon={ClipboardList} labelKey="myRoutines" />
             
             <div className="flex justify-center items-center">
                 <Button 
@@ -249,8 +283,8 @@ export default function Home() {
                 </Button>
             </div>
             
-            <NavButton view="social" icon={Users} label="Social Hub" />
-            <NavButton href="/analytics" icon={LayoutGrid} label="Dashboard" />
+            <NavButton view="social" icon={Users} labelKey="socialHub" />
+            <NavButton href="/analytics" icon={LayoutGrid} labelKey="dashboard" />
         </div>
       </footer>
     </div>
