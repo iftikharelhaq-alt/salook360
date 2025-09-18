@@ -5,9 +5,13 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { ChevronLeft, BarChart, PieChart, TrendingUp } from 'lucide-react';
-import { Bar, BarChart as RechartsBarChart, Pie, PieChart as RechartsPieChart, ResponsiveContainer, XAxis, YAxis, Tooltip, Legend, Cell } from 'recharts';
+import { ChevronLeft, BarChart, TrendingUp, Flame, Target, Users, CalendarDays, BarChart3 } from 'lucide-react';
+import { Bar, BarChart as RechartsBarChart, ResponsiveContainer, XAxis, YAxis, Tooltip, Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Legend } from 'recharts';
 import { ChartConfig, ChartContainer, ChartTooltipContent } from '@/components/ui/chart';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Progress } from '@/components/ui/progress';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { mockUsers } from '@/lib/mock-data';
 
 
 const weeklyActivityData = [
@@ -21,33 +25,28 @@ const weeklyActivityData = [
 ];
 const weeklyActivityChartConfig = {
     tasks: {
-        label: "Tasks Completed",
+        label: "Tasks",
         color: "hsl(var(--primary))",
     },
 } satisfies ChartConfig
 
 const pillarData = [
-  { name: 'Faith', value: 400, fill: "hsl(var(--chart-1))" },
-  { name: 'Fitness', value: 300, fill: "hsl(var(--chart-2))" },
-  { name: 'Focus', value: 300, fill: "hsl(var(--chart-3))" },
+  { subject: 'Faith', A: 85, fullMark: 100 },
+  { subject: 'Fitness', A: 90, fullMark: 100 },
+  { subject: 'Focus', A: 65, fullMark: 100 },
 ];
+
 const pillarChartConfig = {
-    value: {
-        label: 'Pillar Progress',
-    },
-    Faith: {
-        label: 'Faith',
-        color: 'hsl(var(--chart-1))',
-    },
-    Fitness: {
-        label: 'Fitness',
-        color: 'hsl(var(--chart-2))',
-    },
-    Focus: {
-        label: 'Focus',
-        color: 'hsl(var(--chart-3))',
-    },
-} satisfies ChartConfig
+  value: {
+    label: "Progress",
+  },
+  A: {
+    label: "Your Progress",
+    color: "hsl(var(--primary))",
+  }
+} satisfies ChartConfig;
+
+const buddy = mockUsers.find(u => u.id === 'u2');
 
 
 export default function AnalyticsPage() {
@@ -67,81 +66,158 @@ export default function AnalyticsPage() {
             <ChevronLeft className="h-6 w-6" />
         </Button>
       </header>
-      <ScrollArea className="flex-1">
-        <div className="p-4 md:p-6 space-y-6">
-          
-          <Card>
-            <CardHeader>
-                <div className="flex items-center gap-2">
-                    <TrendingUp className="h-6 w-6 text-primary" />
-                    <CardTitle className="font-headline text-2xl">Overall Progress</CardTitle>
-                </div>
-                <CardDescription>A summary of your journey so far.</CardDescription>
-            </CardHeader>
-            <CardContent>
-                <p className="text-muted-foreground text-center">More detailed overall stats coming soon.</p>
-            </CardContent>
-          </Card>
 
-          <Card>
-            <CardHeader>
-                <div className="flex items-center gap-2">
-                    <PieChart className="h-6 w-6 text-primary" />
-                    <CardTitle className="font-headline text-2xl">Pillar Breakdown</CardTitle>
-                </div>
-                <CardDescription>How you're distributing your efforts.</CardDescription>
-            </CardHeader>
-            <CardContent className="aspect-video">
-                <ChartContainer config={pillarChartConfig}>
-                    <ResponsiveContainer width="100%" height="100%">
-                        <RechartsPieChart>
-                            <Tooltip content={<ChartTooltipContent nameKey="name" />} />
-                            <Pie data={pillarData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80} label>
-                                {pillarData.map((entry, index) => (
-                                    <Cell key={`cell-${index}`} fill={entry.fill} />
-                                ))}
-                            </Pie>
-                             <Legend content={({ payload }) => {
-                                return (
-                                <ul className="flex justify-center gap-4 mt-4">
-                                    {payload?.map((entry, index) => (
-                                    <li key={`item-${index}`} className="flex items-center gap-2 text-sm">
-                                        <span className="h-3 w-3 rounded-full" style={{ backgroundColor: entry.color }} />
-                                        {entry.value}
-                                    </li>
-                                    ))}
-                                </ul>
-                                )
-                            }} />
-                        </RechartsPieChart>
-                    </ResponsiveContainer>
-                </ChartContainer>
-            </CardContent>
-          </Card>
+       <Tabs defaultValue="weekly" className="w-full flex flex-col flex-1">
+          <TabsList className="grid w-full grid-cols-3 sticky top-0 bg-background z-10 rounded-none border-b h-12">
+              <TabsTrigger value="weekly">
+                  Weekly
+              </TabsTrigger>
+              <TabsTrigger value="monthly">
+                  Monthly
+              </TabsTrigger>
+              <TabsTrigger value="yearly">
+                  Yearly
+              </TabsTrigger>
+          </TabsList>
+          <ScrollArea className="flex-1">
+            <TabsContent value="weekly">
+                <div className="p-4 md:p-6 space-y-6">
+                    <div className="grid gap-4 md:grid-cols-3">
+                        <Card>
+                            <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                <CardTitle className="text-sm font-medium">Current Streak</CardTitle>
+                                <Flame className="h-4 w-4 text-muted-foreground" />
+                            </CardHeader>
+                            <CardContent>
+                                <div className="text-2xl font-bold">12 Days</div>
+                                <p className="text-xs text-muted-foreground">Keep it up!</p>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                <CardTitle className="text-sm font-medium">Routines Completed</CardTitle>
+                                <Target className="h-4 w-4 text-muted-foreground" />
+                            </CardHeader>
+                            <CardContent>
+                                <div className="text-2xl font-bold">85%</div>
+                                <p className="text-xs text-muted-foreground">vs. last week</p>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                <CardTitle className="text-sm font-medium">Buddy Progress</CardTitle>
+                                <Users className="h-4 w-4 text-muted-foreground" />
+                            </CardHeader>
+                            <CardContent>
+                                <div className="text-2xl font-bold">78%</div>
+                                <p className="text-xs text-muted-foreground">{buddy?.name}'s completion rate</p>
+                            </CardContent>
+                        </Card>
+                    </div>
 
-          <Card>
-            <CardHeader>
-                <div className="flex items-center gap-2">
-                    <BarChart className="h-6 w-6 text-primary" />
-                    <CardTitle className="font-headline text-2xl">Weekly Activity</CardTitle>
+                    <div className="grid gap-4 md:grid-cols-2">
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className='font-headline text-2xl flex items-center gap-2'>
+                                    <BarChart3 className='text-primary' />
+                                    Activity
+                                </CardTitle>
+                                <CardDescription>Your routine completions this week.</CardDescription>
+                            </CardHeader>
+                            <CardContent className="pl-2">
+                                <ChartContainer config={weeklyActivityChartConfig} className="w-full h-[250px]">
+                                    <RechartsBarChart
+                                    accessibilityLayer
+                                    data={weeklyActivityData}
+                                    margin={{
+                                        left: 12,
+                                        right: 12,
+                                    }}
+                                    >
+                                    <XAxis
+                                        dataKey="day"
+                                        tickLine={false}
+                                        axisLine={false}
+                                        tickMargin={8}
+                                        tickFormatter={(value) => value.slice(0, 3)}
+                                    />
+                                    <ChartTooltip
+                                        cursor={false}
+                                        content={<ChartTooltipContent indicator="dot" />}
+                                    />
+                                    <Bar
+                                        dataKey="tasks"
+                                        fill="var(--color-tasks)"
+                                        radius={8}
+                                    />
+                                    </RechartsBarChart>
+                                </ChartContainer>
+                            </CardContent>
+                        </Card>
+                         <Card>
+                            <CardHeader>
+                                <CardTitle className='font-headline text-2xl flex items-center gap-2'>
+                                    <TrendingUp className='text-primary' />
+                                    Pillar Performance</CardTitle>
+                                <CardDescription>Your balance across Faith, Fitness, and Focus.</CardDescription>
+                            </CardHeader>
+                            <CardContent className="pb-0">
+                                <ChartContainer
+                                config={pillarChartConfig}
+                                className="mx-auto aspect-square h-[250px]"
+                                >
+                                <RadarChart data={pillarData}>
+                                    <ChartTooltip
+                                    cursor={false}
+                                    content={<ChartTooltipContent hideLabel />}
+                                    />
+                                    <PolarGrid />
+                                    <PolarAngleAxis dataKey="subject" />
+                                    <PolarRadiusAxis angle={30} domain={[0, 100]} />
+                                    <Radar
+                                    dataKey="A"
+                                    stroke="hsl(var(--primary))"
+                                    fill="hsl(var(--primary))"
+                                    fillOpacity={0.6}
+                                    />
+                                </RadarChart>
+                                </ChartContainer>
+                            </CardContent>
+                        </Card>
+                    </div>
+
+                     {buddy && <Card>
+                        <CardHeader>
+                            <CardTitle className='font-headline text-xl flex items-center gap-2'>Accountability Buddy</CardTitle>
+                        </CardHeader>
+                        <CardContent className='flex items-center gap-4'>
+                            <Avatar className='h-16 w-16'>
+                                <AvatarImage src={buddy.avatarUrl} />
+                                <AvatarFallback>{buddy.name.charAt(0)}</AvatarFallback>
+                            </Avatar>
+                            <div className='flex-1 space-y-1'>
+                                <h3 className='font-semibold text-lg'>{buddy.name}</h3>
+                                <Progress value={78} className='h-3' />
+                                <p className='text-sm text-muted-foreground'>78% of shared tasks completed</p>
+                            </div>
+                        </CardContent>
+                    </Card>}
                 </div>
-                <CardDescription>Tasks and routines completed this week.</CardDescription>
-            </CardHeader>
-            <CardContent className="aspect-video">
-                <ChartContainer config={weeklyActivityChartConfig} className="w-full h-[250px]">
-                    <ResponsiveContainer width="100%" height="100%">
-                        <RechartsBarChart data={weeklyActivityData}>
-                            <XAxis dataKey="day" tickLine={false} axisLine={false} tickMargin={8} />
-                            <YAxis />
-                            <Tooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
-                            <Bar dataKey="tasks" fill="hsl(var(--primary))" radius={8} />
-                        </RechartsBarChart>
-                    </ResponsiveContainer>
-                </ChartContainer>
-            </CardContent>
-          </Card>
-        </div>
-      </ScrollArea>
+            </TabsContent>
+            <TabsContent value="monthly">
+                <div className="flex items-center justify-center h-96">
+                    <p className="text-muted-foreground">Monthly analytics coming soon.</p>
+                </div>
+            </TabsContent>
+            <TabsContent value="yearly">
+                 <div className="flex items-center justify-center h-96">
+                    <p className="text-muted-foreground">Yearly analytics coming soon.</p>
+                </div>
+            </TabsContent>
+          </ScrollArea>
+       </Tabs>
     </div>
   );
 }
+
+    
