@@ -1,0 +1,17 @@
+
+{
+    "header_greeting": "Hello",
+    "header_my_routines": "My Routines",
+    "header_social_hub": "Social Hub",
+    "header_my_profile": "My Profile",
+    "header_store": "Store",
+    "header_settings": "Settings",
+    "nav_home": "Home",
+    "nav_my_routines": "My Routines",
+    "nav_social_hub": "Social Hub",
+    "nav_dashboard": "Dashboard",
+    "profile": "Profile",
+    "store": "Store",
+    "account_settings": "Account Settings",
+    "log_out": "Log Out"
+}

@@ -15,8 +15,8 @@ import {
   SheetContent,
   SheetHeader,
   SheetTitle,
-  SheetTrigger,
   SheetPortal,
+  SheetTrigger,
 } from "@/components/ui/sheet";
 import {
   DropdownMenu,
@@ -30,9 +30,11 @@ import { RoutinesView } from '@/components/routines/routines-view';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
 import { SettingsView } from '@/components/profile/settings-view';
+import { useTranslation } from '@/hooks/use-translation';
+import type { Language } from '@/context/language-context';
+
 
 type ActiveView = 'dashboard' | 'routines' | 'social' | 'profile' | 'store' | 'settings';
-type Language = 'English' | 'العربية' | 'اردو';
 
 
 const mockUser = {
@@ -45,16 +47,15 @@ const mockUser = {
 export default function Home() {
   const [activeView, setActiveView] = useState<ActiveView>('dashboard');
   const [isMenuOpen, setMenuOpen] = useState(false);
-  const [language, setLanguage] = useState<Language>('English');
   const mainContainerRef = useRef<HTMLDivElement>(null);
-
+  const { language, setLanguage, t } = useTranslation();
 
   const renderHeader = () => {
     const defaultHeader = (
         <header className="p-4 md:p-6 flex items-center justify-between sticky top-0 bg-background/80 backdrop-blur-sm z-10 border-b">
             <div>
-                <h1 className="text-2xl font-bold text-foreground">Hello,</h1>
-                <p className="text-3xl font-headline text-primary">Salookians</p>
+                <h1 className="text-2xl font-bold text-foreground">{t('header_greeting')},</h1>
+                <p className="text-3xl font-headline text-primary">{mockUser.displayName}</p>
             </div>
             <Sheet open={isMenuOpen} onOpenChange={setMenuOpen}>
                 <SheetTrigger asChild>
@@ -86,13 +87,13 @@ export default function Home() {
                       <div className="flex flex-col justify-between h-[calc(100%-150px)]">
                         <nav className="grid gap-2 px-4">
                             <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
-                                <User /> Profile
+                                <User /> {t('profile')}
                             </Button>
                             <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('store'); setMenuOpen(false);}}>
-                                <ShoppingBag /> Store
+                                <ShoppingBag /> {t('store')}
                             </Button>
                              <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('settings'); setMenuOpen(false);}}>
-                                <Settings /> Account Settings
+                                <Settings /> {t('account_settings')}
                             </Button>
                         </nav>
                         <div className="p-4 border-t">
@@ -107,18 +108,18 @@ export default function Home() {
                                         <span className="flex-1">English</span>
                                         {language === 'English' && <Check className="h-4 w-4" />}
                                     </DropdownMenuItem>
-                                     <DropdownMenuItem onClick={() => setLanguage('العربية')}>
+                                     <DropdownMenuItem onClick={() => setLanguage('Arabic')}>
                                         <span className="flex-1">العربية</span>
-                                        {language === 'العربية' && <Check className="h-4 w-4" />}
+                                        {language === 'Arabic' && <Check className="h-4 w-4" />}
                                     </DropdownMenuItem>
-                                     <DropdownMenuItem onClick={() => setLanguage('اردو')}>
+                                     <DropdownMenuItem onClick={() => setLanguage('Urdu')}>
                                         <span className="flex-1">اردو</span>
-                                        {language === 'اردو' && <Check className="h-4 w-4" />}
+                                        {language === 'Urdu' && <Check className="h-4 w-4" />}
                                     </DropdownMenuItem>
                                 </DropdownMenuContent>
                             </DropdownMenu>
                             <Button variant="ghost" className="justify-start gap-3 text-base h-12 w-full text-destructive hover:text-destructive">
-                                <LogOut /> Log Out
+                                <LogOut /> {t('log_out')}
                             </Button>
                         </div>
                       </div>
@@ -128,11 +129,11 @@ export default function Home() {
         </header>
     );
 
-    const centeredHeader = (title: string) => (
+    const centeredHeader = (titleKey: string) => (
         <header className="sticky top-0 bg-background/80 backdrop-blur-sm z-10 p-4 border-b flex justify-between items-center">
              <div className="w-10"></div>
             <h1 className="text-xl font-headline font-bold text-primary text-center flex-1">
-                {title}
+                {t(titleKey)}
             </h1>
              <Sheet open={isMenuOpen} onOpenChange={setMenuOpen}>
                 <SheetTrigger asChild>
@@ -164,13 +165,13 @@ export default function Home() {
                       <div className="flex flex-col justify-between h-[calc(100%-150px)]">
                         <nav className="grid gap-2 px-4">
                             <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
-                                <User /> Profile
+                                <User /> {t('profile')}
                             </Button>
                             <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('store'); setMenuOpen(false);}}>
-                                <ShoppingBag /> Store
+                                <ShoppingBag /> {t('store')}
                             </Button>
                              <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('settings'); setMenuOpen(false);}}>
-                                <Settings /> Account Settings
+                                <Settings /> {t('account_settings')}
                             </Button>
                         </nav>
                         <div className="p-4 border-t">
@@ -185,18 +186,18 @@ export default function Home() {
                                         <span className="flex-1">English</span>
                                         {language === 'English' && <Check className="h-4 w-4" />}
                                     </DropdownMenuItem>
-                                     <DropdownMenuItem onClick={() => setLanguage('العربية')}>
+                                     <DropdownMenuItem onClick={() => setLanguage('Arabic')}>
                                         <span className="flex-1">العربية</span>
-                                        {language === 'العربية' && <Check className="h-4 w-4" />}
+                                        {language === 'Arabic' && <Check className="h-4 w-4" />}
                                     </DropdownMenuItem>
-                                     <DropdownMenuItem onClick={() => setLanguage('اردو')}>
+                                     <DropdownMenuItem onClick={() => setLanguage('Urdu')}>
                                         <span className="flex-1">اردو</span>
-                                        {language === 'اردو' && <Check className="h-4 w-4" />}
+                                        {language === 'Urdu' && <Check className="h-4 w-4" />}
                                     </DropdownMenuItem>
                                 </DropdownMenuContent>
                             </DropdownMenu>
-                            <Button variant="ghost" className="justify-start gap-3 text-base h-12 w-full text-destructive hover:text-destructive">
-                                <LogOut /> Log Out
+                             <Button variant="ghost" className="justify-start gap-3 text-base h-12 w-full text-destructive hover:text-destructive">
+                                <LogOut /> {t('log_out')}
                             </Button>
                         </div>
                       </div>
@@ -210,15 +211,15 @@ export default function Home() {
         case 'dashboard':
             return defaultHeader;
         case 'routines':
-            return centeredHeader("My Routines");
+            return centeredHeader("header_my_routines");
         case 'social':
-             return centeredHeader("Social Hub");
+             return centeredHeader("header_social_hub");
         case 'profile':
-            return centeredHeader("My Profile");
+            return centeredHeader("header_my_profile");
         case 'store':
-             return centeredHeader("Store");
+             return centeredHeader("header_store");
         case 'settings':
-            return centeredHeader("Settings");
+            return centeredHeader("header_settings");
         default:
              return null;
     }
@@ -243,11 +244,11 @@ export default function Home() {
     }
   };
 
-  const NavButton = ({ view, icon: Icon, label, href }: { view?: ActiveView; icon: React.ElementType; label: string, href?: string }) => {
+  const NavButton = ({ view, icon: Icon, labelKey, href }: { view?: ActiveView; icon: React.ElementType; labelKey: string, href?: string }) => {
     const content = (
         <>
             <Icon className="h-6 w-6" />
-            <span>{label}</span>
+            <span>{t(labelKey)}</span>
         </>
     );
 
@@ -282,8 +283,8 @@ export default function Home() {
 
       <footer className="h-20 bg-card border-t shadow-inner">
         <div className="grid grid-cols-5 h-full items-center">
-            <NavButton view="dashboard" icon={HomeIcon} label="Home" />
-            <NavButton view="routines" icon={ClipboardList} label="My Routines" />
+            <NavButton view="dashboard" icon={HomeIcon} labelKey="nav_home" />
+            <NavButton view="routines" icon={ClipboardList} labelKey="nav_my_routines" />
             
             <div className="flex justify-center items-center">
                 <Button 
@@ -298,10 +299,12 @@ export default function Home() {
                 </Button>
             </div>
             
-            <NavButton view="social" icon={Users} label="Social Hub" />
-            <NavButton href="/analytics" icon={LayoutGrid} label="Dashboard" />
+            <NavButton view="social" icon={Users} labelKey="nav_social_hub" />
+            <NavButton href="/analytics" icon={LayoutGrid} labelKey="nav_dashboard" />
         </div>
       </footer>
     </div>
   );
 }
+
+    

@@ -1,0 +1,17 @@
+
+{
+    "header_greeting": "مرحباً",
+    "header_my_routines": "روتيناتي",
+    "header_social_hub": "المركز الاجتماعي",
+    "header_my_profile": "ملفي الشخصي",
+    "header_store": "المتجر",
+    "header_settings": "الإعدادات",
+    "nav_home": "الرئيسية",
+    "nav_my_routines": "روتيناتي",
+    "nav_social_hub": "المجتمع",
+    "nav_dashboard": "اللوحة",
+    "profile": "الملف الشخصي",
+    "store": "المتجر",
+    "account_settings": "إعدادات الحساب",
+    "log_out": "تسجيل الخروج"
+}
