@@ -15,7 +15,6 @@ import {
   SheetContent,
   SheetHeader,
   SheetTitle,
-  SheetPortal,
   SheetTrigger,
 } from "@/components/ui/sheet";
 import {
@@ -31,7 +30,6 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
 import { SettingsView } from '@/components/profile/settings-view';
 import { useTranslation } from '@/hooks/use-translation';
-import type { Language } from '@/context/language-context';
 
 
 type ActiveView = 'dashboard' | 'routines' | 'social' | 'profile' | 'store' | 'settings';
@@ -63,7 +61,6 @@ export default function Home() {
                         <Menu className="h-6 w-6" />
                     </Button>
                 </SheetTrigger>
-                <SheetPortal container={mainContainerRef.current}>
                    <SheetContent side="left" className="p-0">
                       <SheetHeader className="p-4 border-b">
                           <SheetTitle className="font-headline text-primary flex items-center gap-3">
@@ -124,7 +121,6 @@ export default function Home() {
                         </div>
                       </div>
                   </SheetContent>
-                </SheetPortal>
             </Sheet>
         </header>
     );
@@ -141,7 +137,6 @@ export default function Home() {
                         <Menu className="h-6 w-6" />
                     </Button>
                 </SheetTrigger>
-                <SheetPortal container={mainContainerRef.current}>
                   <SheetContent side="left" className="p-0">
                       <SheetHeader className="p-4 border-b">
                           <SheetTitle className="font-headline text-primary flex items-center gap-3">
@@ -202,7 +197,6 @@ export default function Home() {
                         </div>
                       </div>
                   </SheetContent>
-                </SheetPortal>
             </Sheet>
         </header>
     );

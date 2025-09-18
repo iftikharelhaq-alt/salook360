@@ -9,7 +9,6 @@ export type Language = 'English' | 'Arabic' | 'Urdu';
 interface LanguageContextType {
   language: Language;
   setLanguage: (language: Language) => void;
-  translations: Record<string, string>;
   t: (key: string) => string;
 }
 
@@ -23,22 +22,6 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const [language, setLanguageState] = useState<Language>('English');
   const [translations, setTranslations] = useState<Record<string, string>>(englishTranslations);
 
-  const loadTranslations = useCallback(async (lang: Language) => {
-    if (translationsCache[lang]) {
-        setTranslations(translationsCache[lang]!);
-        return;
-    }
-    try {
-        const translationModule = await import(`@/locales/${lang.toLowerCase()}.json`);
-        const loadedTranslations = translationModule.default;
-        translationsCache[lang] = loadedTranslations;
-        setTranslations(loadedTranslations);
-    } catch (error) {
-        console.error(`Could not load translations for ${lang}`, error);
-        setTranslations(englishTranslations); // Fallback to English
-    }
-  }, []);
-
   const setLanguage = useCallback((lang: Language) => {
     setLanguageState(lang);
     if (lang === 'Arabic' || lang === 'Urdu') {
@@ -46,8 +29,26 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     } else {
         document.documentElement.dir = 'ltr';
     }
-    loadTranslations(lang);
-  }, [loadTranslations]);
+
+    const loadTranslations = async () => {
+        if (translationsCache[lang]) {
+            setTranslations(translationsCache[lang]!);
+            return;
+        }
+        try {
+            const translationModule = await import(`@/locales/${lang.toLowerCase()}.json`);
+            const loadedTranslations = translationModule.default;
+            translationsCache[lang] = loadedTranslations;
+            setTranslations(loadedTranslations);
+        } catch (error) {
+            console.error(`Could not load translations for ${lang}`, error);
+            setTranslations(englishTranslations); // Fallback to English
+        }
+    };
+    
+    loadTranslations();
+
+  }, []);
   
 
   useEffect(() => {
@@ -57,18 +58,20 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     } else {
       document.documentElement.dir = 'ltr';
     }
-    // Load initial translations if not English
-    if(language !== 'English'){
-        loadTranslations(language);
-    }
-  }, []);
+  }, [language]);
 
   const t = (key: string): string => {
-    return translations[key] || key;
+    return translations[key] || englishTranslations[key as keyof typeof englishTranslations] || key;
+  };
+
+  const value = {
+    language,
+    setLanguage,
+    t,
   };
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, translations, t }}>
+    <LanguageContext.Provider value={value}>
       {children}
     </LanguageContext.Provider>
   );
