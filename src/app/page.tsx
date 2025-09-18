@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useState, useRef } from 'react';
-import { Home as HomeIcon, Users, User, ShoppingBag, Menu, ClipboardList, LayoutGrid, LogOut, Settings } from 'lucide-react';
+import { Home as HomeIcon, Users, User, ShoppingBag, Menu, ClipboardList, LayoutGrid, LogOut, Settings, Languages, Check } from 'lucide-react';
 import Link from 'next/link';
 import { DashboardView } from '@/components/dashboard/dashboard-view';
 import { SocialHubView } from '@/components/social/social-hub-view';
@@ -18,6 +18,13 @@ import {
   SheetTrigger,
   SheetPortal,
 } from "@/components/ui/sheet";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+
 import Logo from '@/components/logo';
 import { RoutinesView } from '@/components/routines/routines-view';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -25,6 +32,8 @@ import { Separator } from '@/components/ui/separator';
 import { SettingsView } from '@/components/profile/settings-view';
 
 type ActiveView = 'dashboard' | 'routines' | 'social' | 'profile' | 'store' | 'settings';
+type Language = 'English' | 'العربية' | 'اردو';
+
 
 const mockUser = {
   id: 'u5',
@@ -36,6 +45,7 @@ const mockUser = {
 export default function Home() {
   const [activeView, setActiveView] = useState<ActiveView>('dashboard');
   const [isMenuOpen, setMenuOpen] = useState(false);
+  const [language, setLanguage] = useState<Language>('English');
   const mainContainerRef = useRef<HTMLDivElement>(null);
 
 
@@ -84,6 +94,27 @@ export default function Home() {
                              <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('settings'); setMenuOpen(false);}}>
                                 <Settings /> Account Settings
                             </Button>
+                             <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                    <Button variant="ghost" className="justify-start gap-3 text-base h-12">
+                                        <Languages /> {language}
+                                    </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="start">
+                                    <DropdownMenuItem onClick={() => setLanguage('English')}>
+                                        <span className="flex-1">English</span>
+                                        {language === 'English' && <Check className="h-4 w-4" />}
+                                    </DropdownMenuItem>
+                                     <DropdownMenuItem onClick={() => setLanguage('العربية')}>
+                                        <span className="flex-1">العربية</span>
+                                        {language === 'العربية' && <Check className="h-4 w-4" />}
+                                    </DropdownMenuItem>
+                                     <DropdownMenuItem onClick={() => setLanguage('اردو')}>
+                                        <span className="flex-1">اردو</span>
+                                        {language === 'اردو' && <Check className="h-4 w-4" />}
+                                    </DropdownMenuItem>
+                                </DropdownMenuContent>
+                            </DropdownMenu>
                         </nav>
                         <div className="mt-auto p-4 border-t">
                             <Button variant="ghost" className="justify-start gap-3 text-base h-12 w-full text-destructive hover:text-destructive">
@@ -141,6 +172,27 @@ export default function Home() {
                              <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('settings'); setMenuOpen(false);}}>
                                 <Settings /> Account Settings
                             </Button>
+                            <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                    <Button variant="ghost" className="justify-start gap-3 text-base h-12">
+                                        <Languages /> {language}
+                                    </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="start">
+                                    <DropdownMenuItem onClick={() => setLanguage('English')}>
+                                        <span className="flex-1">English</span>
+                                        {language === 'English' && <Check className="h-4 w-4" />}
+                                    </DropdownMenuItem>
+                                     <DropdownMenuItem onClick={() => setLanguage('العربية')}>
+                                        <span className="flex-1">العربية</span>
+                                        {language === 'العربية' && <Check className="h-4 w-4" />}
+                                    </DropdownMenuItem>
+                                     <DropdownMenuItem onClick={() => setLanguage('اردو')}>
+                                        <span className="flex-1">اردو</span>
+                                        {language === 'اردو' && <Check className="h-4 w-4" />}
+                                    </DropdownMenuItem>
+                                </DropdownMenuContent>
+                            </DropdownMenu>
                         </nav>
                         <div className="mt-auto p-4 border-t">
                             <Button variant="ghost" className="justify-start gap-3 text-base h-12 w-full text-destructive hover:text-destructive">
