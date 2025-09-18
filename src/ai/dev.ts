@@ -9,4 +9,5 @@ import '@/ai/flows/generate-milestones.ts';
 import '@/ai/flows/generate-diary-tip.ts';
 import '@/ai/flows/chat.ts';
 import '@/ai/flows/generate-routine-steps.ts';
+import '@/ai/flows/generate-dashboard-tip.ts';
 

@@ -7,6 +7,7 @@ import { generateRoutineFromPrompt } from "@/ai/flows/generate-routine-from-prom
 import { generateMilestones } from "@/ai/flows/generate-milestones";
 import { generateDiaryTip } from "@/ai/flows/generate-diary-tip";
 import { generateRoutineSteps } from "@/ai/flows/generate-routine-steps";
+import { generateDashboardTip, type GenerateDashboardTipInput } from "@/ai/flows/generate-dashboard-tip";
 import { chat as chatFlow } from "@/ai/flows/chat";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
@@ -45,6 +46,16 @@ export async function getDiaryTip() {
     console.error(error);
     return { tip: "Could not fetch a diary tip at this time. Please try again." };
   }
+}
+
+export async function getDashboardTip(input: GenerateDashboardTipInput) {
+    try {
+        const { tip } = await generateDashboardTip(input);
+        return { tip, error: null };
+    } catch (error) {
+        console.error(error);
+        return { tip: "Could not fetch a performance tip. Please try again later.", error: "AI Error" };
+    }
 }
 
 export async function createRoutine(prevState: any, formData: FormData) {
