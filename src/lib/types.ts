@@ -1,5 +1,4 @@
 
-
 export type Pillar = 'Faith' | 'Fitness' | 'Focus';
 
 export type Step = {
@@ -69,3 +68,5 @@ export type BuddyRequest = {
     from: User;
     status: 'pending' | 'accepted' | 'declined';
 }
+
+export type Language = 'English' | 'Arabic' | 'Urdu';

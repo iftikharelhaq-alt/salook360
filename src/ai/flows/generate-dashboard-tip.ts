@@ -18,6 +18,7 @@ const GenerateDashboardTipInputSchema = z.object({
     focus: z.number().describe("The user's performance score for the 'Focus' pillar (0-100)."),
     streak: z.number().describe("The user's current daily streak in days."),
     completionRate: z.number().describe("The user's overall routine completion rate (0-100)."),
+    language: z.string().describe('The language to generate the tip in (e.g., "English", "Arabic", "Urdu").'),
 });
 export type GenerateDashboardTipInput = z.infer<typeof GenerateDashboardTipInputSchema>;
 
@@ -51,6 +52,8 @@ const prompt = ai.definePrompt({
   - Routine Completion Rate: {{{completionRate}}}%
 
   Example: If Focus is the lowest score, suggest a specific 'Focus' routine. If the streak is high, give encouragement to maintain it.
+
+  VERY IMPORTANT: Generate the response in the following language: {{{language}}}.
 
   Your insightful tip:`,
 });

@@ -11,27 +11,29 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { getDiaryTip } from '@/lib/actions';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
+import { useTranslation } from '@/hooks/use-translation';
 
 
 function DiaryTip() {
+  const { language } = useTranslation();
   const [tip, setTip] = useState("");
   const [isPending, startTransition] = useTransition();
   const [isLoadingInitial, setIsLoadingInitial] = useState(true);
 
   const fetchTip = () => {
     startTransition(async () => {
-      const result = await getDiaryTip();
+      const result = await getDiaryTip({ language });
       setTip(result.tip);
     });
   };
 
   useEffect(() => {
     startTransition(async () => {
-      const result = await getDiaryTip();
+      const result = await getDiaryTip({ language });
       setTip(result.tip);
       setIsLoadingInitial(false);
     });
-  }, []);
+  }, [language]);
 
   return (
     <Card className="bg-gradient-to-br from-accent/80 to-amber-600 text-accent-foreground border-none shadow-lg">

@@ -14,6 +14,7 @@ import {z} from 'genkit';
 
 const GenerateGoalTipInputSchema = z.object({
     goal: z.string().describe("The user's current monthly goal."),
+    language: z.string().describe('The language to generate the tip in (e.g., "English", "Arabic", "Urdu").'),
 });
 export type GenerateGoalTipInput = z.infer<typeof GenerateGoalTipInputSchema>;
 
@@ -38,6 +39,8 @@ const prompt = ai.definePrompt({
   The tip should be no more than two sentences. It should be directly related to their stated goal.
 
   User's Goal: {{{goal}}}
+
+  VERY IMPORTANT: Generate the response in the following language: {{{language}}}.
 
   Motivational Tip:`,
   config: {

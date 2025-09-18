@@ -1,3 +1,4 @@
+
 // src/ai/flows/generate-sunnah-tip.ts
 'use server';
 
@@ -12,7 +13,9 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-const GenerateSunnahTipInputSchema = z.object({});
+const GenerateSunnahTipInputSchema = z.object({
+    language: z.string().describe('The language to generate the tip in (e.g., "English", "Arabic", "Urdu").'),
+});
 export type GenerateSunnahTipInput = z.infer<typeof GenerateSunnahTipInputSchema>;
 
 const GenerateSunnahTipOutputSchema = z.object({
@@ -37,6 +40,8 @@ const prompt = ai.definePrompt({
   Focus on actions and teachings from the Sunnah (the practices and traditions of the Prophet Muhammad, peace be upon him).
   For example, focus on kindness to neighbors, the importance of prayer, or the value of honesty.
   The user's current focus is: {{focusPreference}}.
+
+  VERY IMPORTANT: Generate the response in the following language: {{{language}}}.
 
   Tip:`,config: {
     safetySettings: [
