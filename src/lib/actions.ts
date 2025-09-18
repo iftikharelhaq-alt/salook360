@@ -48,7 +48,7 @@ export async function getDiaryTip({ language }: { language: Language }) {
   }
 }
 
-export async function getDashboardTip(input: GenerateDashboardTipInput & { language: Language }) {
+export async function getDashboardTip(input: GenerateDashboardTipInput) {
     try {
         const { tip } = await generateDashboardTip(input);
         return { tip, error: null };
