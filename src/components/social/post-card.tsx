@@ -19,8 +19,8 @@ export function PostCard({ post }: { post: Post }) {
 
   const handleSupport = () => {
     toast({
-      title: "Support Shown!",
-      description: `You've shown your support for ${post.user.name}.`,
+      title: t('post_card_support_toast_title'),
+      description: t('post_card_support_toast_desc').replace('{name}', post.user.name),
     });
   }
 
@@ -28,13 +28,13 @@ export function PostCard({ post }: { post: Post }) {
     setIsBookmarked(!isBookmarked);
     if (!isBookmarked) {
         toast({
-            title: "Saved to Journal",
-            description: "This post has been saved to your daily diary for reflection.",
+            title: t('post_card_saved_toast_title'),
+            description: t('post_card_saved_toast_desc'),
         });
     } else {
          toast({
-            title: "Removed from Journal",
-            description: "This post has been removed from your diary.",
+            title: t('post_card_unsaved_toast_title'),
+            description: t('post_card_unsaved_toast_desc'),
         });
     }
   }

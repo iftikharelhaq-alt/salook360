@@ -49,7 +49,8 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
       setTranslations(loadedTranslations);
     } catch (error) {
       console.error(`Could not load translations for ${lang}`, error);
-      setLanguageState('English'); // Fallback to English
+      // Fallback to English if loading fails
+      setLanguageState('English'); 
       setTranslations(englishTranslations);
     }
   }, [language]);

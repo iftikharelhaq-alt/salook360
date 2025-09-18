@@ -22,8 +22,8 @@ export function BuddyRequests({ requests: initialRequests }: { requests: BuddyRe
         setRequests(prev => prev.filter(r => r.id !== requestId));
         
         toast({
-            title: accepted ? "Buddy Request Accepted!" : "Buddy Request Declined",
-            description: accepted ? `You are now buddies with ${request.from.name}.` : `You have declined the buddy request from ${request.from.name}.`,
+            title: accepted ? t('my_buddies_request_accepted_title') : t('my_buddies_request_declined_title'),
+            description: accepted ? t('my_buddies_request_accepted_desc').replace('{name}', request.from.name) : t('my_buddies_request_declined_desc').replace('{name}', request.from.name),
         });
     }
 
