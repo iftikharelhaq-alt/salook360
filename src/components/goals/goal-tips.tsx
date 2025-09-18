@@ -7,33 +7,35 @@ import { Button } from "@/components/ui/button";
 import { Lightbulb, RefreshCw } from "lucide-react";
 import { getGoalTip } from "@/lib/actions";
 import { Skeleton } from '../ui/skeleton';
+import { useTranslation } from '@/hooks/use-translation';
 
 export function GoalTips({ goal }: { goal: string }) {
+  const { language, t } = useTranslation();
   const [tip, setTip] = useState("");
   const [isPending, startTransition] = useTransition();
   const [isLoadingInitial, setIsLoadingInitial] = useState(true);
 
   const fetchTip = () => {
     startTransition(async () => {
-      const result = await getGoalTip({ goal });
+      const result = await getGoalTip({ goal, language });
       setTip(result.tip);
     });
   };
 
   useEffect(() => {
     startTransition(async () => {
-      const result = await getGoalTip({ goal });
+      const result = await getGoalTip({ goal, language });
       setTip(result.tip);
       setIsLoadingInitial(false);
     });
-  }, [goal]);
+  }, [goal, language]);
 
   return (
     <Card className="bg-gradient-to-br from-primary to-green-800 text-primary-foreground border-none shadow-lg">
       <CardHeader className="flex flex-row items-center justify-between pb-2">
         <CardTitle className="text-xl font-headline flex items-center gap-2">
           <Lightbulb className="text-accent" />
-          AI-Powered Tip
+          {t('aiPoweredTip')}
         </CardTitle>
         <Button 
             variant="ghost" 
@@ -53,7 +55,7 @@ export function GoalTips({ goal }: { goal: string }) {
           </div>
         ) : (
           <p className="text-lg font-body">
-            {tip || "Loading your motivational tip..."}
+            {tip || t('loadingMotivationalTip')}
           </p>
         )}
       </CardContent>

@@ -7,33 +7,39 @@ import { Button } from "@/components/ui/button";
 import { Lightbulb, RefreshCw } from "lucide-react";
 import { getDashboardTip, type GenerateDashboardTipInput } from "@/lib/actions";
 import { Skeleton } from '../ui/skeleton';
+import { useTranslation } from '@/hooks/use-translation';
 
-export function DashboardTip({ analyticsData }: { analyticsData: GenerateDashboardTipInput }) {
+type DashboardTipProps = {
+    analyticsData: Omit<GenerateDashboardTipInput, "language">
+}
+
+export function DashboardTip({ analyticsData }: DashboardTipProps) {
+  const { language, t } = useTranslation();
   const [tip, setTip] = useState("");
   const [isPending, startTransition] = useTransition();
   const [isLoadingInitial, setIsLoadingInitial] = useState(true);
 
   const fetchTip = () => {
     startTransition(async () => {
-      const result = await getDashboardTip(analyticsData);
+      const result = await getDashboardTip({...analyticsData, language});
       setTip(result.tip);
     });
   };
 
   useEffect(() => {
     startTransition(async () => {
-      const result = await getDashboardTip(analyticsData);
+      const result = await getDashboardTip({...analyticsData, language});
       setTip(result.tip);
       setIsLoadingInitial(false);
     });
-  }, [analyticsData]);
+  }, [analyticsData, language]);
 
   return (
     <Card className="bg-gradient-to-br from-primary to-green-800 text-primary-foreground border-none shadow-lg">
       <CardHeader className="flex flex-row items-center justify-between pb-2">
         <CardTitle className="text-xl font-headline flex items-center gap-2">
           <Lightbulb className="text-accent" />
-          Your AI Coach's Insight
+          {t('aiCoachInsight')}
         </CardTitle>
         <Button 
             variant="ghost" 
@@ -53,7 +59,7 @@ export function DashboardTip({ analyticsData }: { analyticsData: GenerateDashboa
           </div>
         ) : (
           <p className="text-lg font-body">
-            {tip || "Loading your personalized insight..."}
+            {tip || t('loadingInsight')}
           </p>
         )}
       </CardContent>

@@ -18,6 +18,7 @@ const GenerateDashboardTipInputSchema = z.object({
     focus: z.number().describe("The user's performance score for the 'Focus' pillar (0-100)."),
     streak: z.number().describe("The user's current daily streak in days."),
     completionRate: z.number().describe("The user's overall routine completion rate (0-100)."),
+    language: z.string().describe('The language for the generated tip (e.g., "English", "Arabic", "Urdu").'),
 });
 export type GenerateDashboardTipInput = z.infer<typeof GenerateDashboardTipInputSchema>;
 
@@ -42,6 +43,8 @@ const prompt = ai.definePrompt({
   Generate a single, concise, and highly actionable tip to help them.
   The tip should be motivational and directly address the data.
   Keep it under 30 words.
+  
+  VERY IMPORTANT: Generate the response in the following language: {{{language}}}
 
   User Performance Data:
   - Faith Score: {{{faith}}}%

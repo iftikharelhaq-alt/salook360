@@ -11,34 +11,36 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { getDiaryTip } from '@/lib/actions';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
+import { useTranslation } from '@/hooks/use-translation';
 
 
 function DiaryTip() {
   const [tip, setTip] = useState("");
   const [isPending, startTransition] = useTransition();
   const [isLoadingInitial, setIsLoadingInitial] = useState(true);
+  const { language, t } = useTranslation();
 
   const fetchTip = () => {
     startTransition(async () => {
-      const result = await getDiaryTip();
+      const result = await getDiaryTip({ language });
       setTip(result.tip);
     });
   };
 
   useEffect(() => {
     startTransition(async () => {
-      const result = await getDiaryTip();
+      const result = await getDiaryTip({ language });
       setTip(result.tip);
       setIsLoadingInitial(false);
     });
-  }, []);
+  }, [language]);
 
   return (
     <Card className="bg-gradient-to-br from-accent/80 to-amber-600 text-accent-foreground border-none shadow-lg">
       <CardHeader className="flex flex-row items-center justify-between pb-2">
         <CardTitle className="text-xl font-headline flex items-center gap-2">
           <Lightbulb />
-          Writer's Nudge
+          {t('writersNudge')}
         </CardTitle>
         <Button 
             variant="ghost" 
@@ -58,7 +60,7 @@ function DiaryTip() {
           </div>
         ) : (
           <p className="text-lg font-body">
-            {tip || "Loading your daily inspiration..."}
+            {tip || t('loadingInspiration')}
           </p>
         )}
       </CardContent>
@@ -68,14 +70,15 @@ function DiaryTip() {
 
 
 export default function DiaryPage() {
+    const { t } = useTranslation();
     const { toast } = useToast();
     const [entry, setEntry] = useState('');
 
     const handleSave = () => {
         // In a real app, this would save to a database.
         toast({
-            title: "Entry Saved!",
-            description: "Your thoughts have been recorded for today.",
+            title: t('entrySaved'),
+            description: t('entrySavedDesc'),
         });
     }
 
@@ -88,7 +91,7 @@ export default function DiaryPage() {
           </Link>
         </Button>
         <h1 className="text-xl font-headline font-bold text-primary text-center flex-1">
-          Daily Diary
+          {t('dailyDiary')}
         </h1>
          <Button variant="ghost" size="icon" className="opacity-0 cursor-default">
             <ChevronLeft className="h-6 w-6" />
@@ -102,20 +105,20 @@ export default function DiaryPage() {
             <CardHeader>
                 <div className="flex items-center gap-2">
                     <Edit className="h-6 w-6 text-primary" />
-                    <CardTitle className="font-headline text-2xl">Today's Entry</CardTitle>
+                    <CardTitle className="font-headline text-2xl">{t('todaysEntry')}</CardTitle>
                 </div>
-                <CardDescription>What's on your mind today? Consider your achievements, reflections, or feelings.</CardDescription>
+                <CardDescription>{t('todaysEntryDesc')}</CardDescription>
             </CardHeader>
             <CardContent>
                 <Textarea 
-                    placeholder="Start writing..." 
+                    placeholder={t('startWritingPlaceholder')}
                     rows={8}
                     value={entry}
                     onChange={(e) => setEntry(e.target.value)}
                 />
             </CardContent>
             <CardContent>
-                 <Button className="w-full" onClick={handleSave} disabled={!entry}>Save Entry</Button>
+                 <Button className="w-full" onClick={handleSave} disabled={!entry}>{t('saveEntry')}</Button>
             </CardContent>
           </Card>
 
@@ -123,12 +126,12 @@ export default function DiaryPage() {
             <CardHeader>
                 <div className="flex items-center gap-2">
                     <Calendar className="h-6 w-6 text-primary" />
-                    <CardTitle className="font-headline text-2xl">Journal Archive</CardTitle>
+                    <CardTitle className="font-headline text-2xl">{t('journalArchive')}</CardTitle>
                 </div>
-                <CardDescription>Review your past entries and reflect on your journey.</CardDescription>
+                <CardDescription>{t('journalArchiveDesc')}</CardDescription>
             </CardHeader>
             <CardContent>
-               <p className="text-muted-foreground text-center py-4">Your saved diary entries will appear here soon.</p>
+               <p className="text-muted-foreground text-center py-4">{t('journalArchiveComingSoon')}</p>
             </CardContent>
           </Card>
 

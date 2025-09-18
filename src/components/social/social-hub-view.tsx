@@ -13,10 +13,12 @@ import Link from "next/link";
 import { CreateChallengeDialog } from "../challenges/create-challenge-dialog";
 import { BuddyRequests } from "./buddy-requests";
 import { MyBuddies } from "./my-buddy";
+import { useTranslation } from "@/hooks/use-translation";
 
 const currentUserId = 'u5';
 
 export function SocialHubView({ header }: { header: React.ReactNode }) {
+  const { t } = useTranslation();
   const currentUser = mockUsers.find(u => u.id === currentUserId);
 
   return (
@@ -26,13 +28,13 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
         <Tabs defaultValue="feed" className="w-full flex flex-col h-full">
             <TabsList className="grid w-full grid-cols-3 sticky top-0 bg-background z-10 rounded-none">
                 <TabsTrigger value="feed">
-                    <Users className="mr-2" /> Feed
+                    <Users className="mr-2" /> {t('feed')}
                 </TabsTrigger>
                 <TabsTrigger value="buddy">
-                    <Shield className="mr-2" /> Buddy
+                    <Shield className="mr-2" /> {t('buddy')}
                 </TabsTrigger>
                 <TabsTrigger value="challenges">
-                    <Trophy className="mr-2" /> Challenges
+                    <Trophy className="mr-2" /> {t('challenges')}
                 </TabsTrigger>
             </TabsList>
             <TabsContent value="feed" className="flex-1">
@@ -40,7 +42,7 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
                     <Card>
                         <CardContent className="p-4">
                             <div className="flex gap-4">
-                                <Textarea placeholder="Share your thoughts..." className="flex-1 bg-input border-0 focus-visible:ring-accent" />
+                                <Textarea placeholder={t('shareYourThoughts')} className="flex-1 bg-input border-0 focus-visible:ring-accent" />
                                 <Button size="icon" className="h-auto aspect-square bg-primary hover:bg-primary/90">
                                     <Send className="h-5 w-5"/>
                                 </Button>
@@ -66,12 +68,12 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
                     <CreateChallengeDialog>
                         <Button variant="default" className="w-full">
                             <PlusCircle className="mr-2 h-4 w-4" />
-                            Create a Challenge
+                            {t('createAChallenge')}
                         </Button>
                     </CreateChallengeDialog>
 
                     <div>
-                        <h2 className="text-2xl font-headline text-primary text-center my-4">Join a Challenge</h2>
+                        <h2 className="text-2xl font-headline text-primary text-center my-4">{t('joinAChallenge')}</h2>
                         <div className="space-y-4">
                         {challengeCategories.map((category) => {
                            const Icon = category.icon;
@@ -81,8 +83,8 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
                                     <CardHeader className="flex flex-row items-center gap-4">
                                         <Icon className="h-8 w-8 text-primary"/>
                                         <div>
-                                            <CardTitle className="font-headline text-xl">{category.title}</CardTitle>
-                                            <CardDescription>{category.description}</CardDescription>
+                                            <CardTitle className="font-headline text-xl">{t(category.title.toLowerCase().replace(' ', ''))}</CardTitle>
+                                            <CardDescription>{t(category.title.toLowerCase().replace(' ', '') + 'Desc')}</CardDescription>
                                         </div>
                                     </CardHeader>
                                 </Card>

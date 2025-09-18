@@ -14,6 +14,7 @@ import {z} from 'genkit';
 
 const GenerateRoutineFromPromptInputSchema = z.object({
   prompt: z.string().describe('A prompt describing the desired routine.'),
+  language: z.string().describe('The language for the generated routine (e.g., "English", "Arabic", "Urdu").'),
 });
 export type GenerateRoutineFromPromptInput = z.infer<
   typeof GenerateRoutineFromPromptInputSchema
@@ -49,6 +50,9 @@ const prompt = ai.definePrompt({
   User's Prompt: {{{prompt}}}
 
   The routine should have a clear title and a list of actionable, concise steps. The tone should be encouraging, wise, and motivational.
+  
+  VERY IMPORTANT: Generate the routine's title and steps in the following language: {{{language}}}. The 'pillar' value must always be one of "Faith", "Fitness", or "Focus" in English.
+
   Return the output as a JSON object with a 'pillar' (either "Faith", "Fitness", or "Focus"), a 'title' string, and a 'steps' array of strings.
   `,
 });

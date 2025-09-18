@@ -10,15 +10,17 @@ import { ThumbsUp, Bookmark } from "lucide-react";
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
+import { useTranslation } from '@/hooks/use-translation';
 
 export function PostCard({ post }: { post: Post }) {
   const { toast } = useToast();
+  const { t } = useTranslation();
   const [isBookmarked, setIsBookmarked] = useState(false);
 
   const handleSupport = () => {
     toast({
-      title: "Support Shown!",
-      description: `You've shown your support for ${post.user.name}.`,
+      title: t('supportShown'),
+      description: t('supportShownDesc', { name: post.user.name }),
     });
   }
 
@@ -26,13 +28,13 @@ export function PostCard({ post }: { post: Post }) {
     setIsBookmarked(!isBookmarked);
     if (!isBookmarked) {
         toast({
-            title: "Saved to Journal",
-            description: "This post has been saved to your daily diary for reflection.",
+            title: t('savedToJournal'),
+            description: t('savedToJournalDesc'),
         });
     } else {
          toast({
-            title: "Removed from Journal",
-            description: "This post has been removed from your diary.",
+            title: t('removedFromJournal'),
+            description: t('removedFromJournalDesc'),
         });
     }
   }
@@ -57,11 +59,11 @@ export function PostCard({ post }: { post: Post }) {
       <CardFooter className="p-2 bg-card border-t grid grid-cols-2 gap-1">
         <Button variant="ghost" size="sm" onClick={handleSupport} className="flex-1 flex items-center gap-2 text-muted-foreground hover:text-primary">
           <ThumbsUp className="h-5 w-5" />
-          <span>Support</span>
+          <span>{t('support')}</span>
         </Button>
         <Button variant="ghost" size="sm" onClick={handleSaveToJournal} className="flex-1 flex items-center gap-2 text-muted-foreground hover:text-accent">
           <Bookmark className={cn("h-5 w-5", isBookmarked && "fill-accent text-accent")} />
-          <span>{isBookmarked ? "Saved" : "Save"}</span>
+          <span>{isBookmarked ? t('saved') : t('save')}</span>
         </Button>
       </CardFooter>
     </Card>
