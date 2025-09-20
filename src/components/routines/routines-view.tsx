@@ -10,8 +10,10 @@ import Link from 'next/link';
 import { Card } from '../ui/card';
 import { mockTemplates } from '@/lib/mock-data';
 import { CreateRoutineDialog } from './create-routine-dialog';
+import { useTranslation } from '@/hooks/use-translation';
 
 export function RoutinesView({ header }: { header: React.ReactNode }) {
+    const { t } = useTranslation();
     const [customRoutines, setCustomRoutines] = useState<Routine[]>([]);
     const [isCreateOpen, setCreateOpen] = useState(false);
 
@@ -35,22 +37,22 @@ export function RoutinesView({ header }: { header: React.ReactNode }) {
                 >
                     <Button variant="outline" className="w-full border-dashed border-2 text-lg py-8 flex-col h-auto">
                         <Wand2 className="h-8 w-8 mb-2 text-accent" />
-                        <span className="font-headline">Create Routine with AI</span>
+                        <span className="font-headline">{t('createRoutineWithAI')}</span>
                     </Button>
                 </CreateRoutineDialog>
                 
                 {customRoutines.length > 0 ? (
                     <div className="space-y-4">
-                        <h2 className="text-xl font-headline text-primary">Your Custom Routines</h2>
+                        <h2 className="text-xl font-headline text-primary">{t('yourCustomRoutines')}</h2>
                         {customRoutines.map((routine) => (
                            <Routines key={routine.id} routines={[routine]} pillar={routine.pillar} />
                         ))}
                     </div>
                 ) : (
                      <div className="text-center py-10 px-4 border-2 border-dashed rounded-lg">
-                        <h3 className="text-lg font-semibold text-foreground">No Custom Routines Yet</h3>
+                        <h3 className="text-lg font-semibold text-foreground">{t('noCustomRoutines')}</h3>
                         <p className="text-sm text-muted-foreground mt-2">
-                           Click the button above to create your first personalized routine with AI.
+                           {t('noCustomRoutinesDesc')}
                         </p>
                     </div>
                 )}
@@ -61,8 +63,8 @@ export function RoutinesView({ header }: { header: React.ReactNode }) {
                         <div className="p-3 bg-accent rounded-full mb-3">
                             <Search className="h-8 w-8 text-accent-foreground" />
                         </div>
-                        <h2 className="text-xl font-headline text-accent-foreground">Discover Templates</h2>
-                        <p className="text-sm text-muted-foreground">Browse our library of expert-curated routines.</p>
+                        <h2 className="text-xl font-headline text-accent-foreground">{t('discoverTemplates')}</h2>
+                        <p className="text-sm text-muted-foreground">{t('discoverTemplatesDesc')}</p>
                     </Card>
                   </Link>
                 </div>

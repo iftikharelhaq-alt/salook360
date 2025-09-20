@@ -22,6 +22,7 @@ import type { Routine, Step, Pillar } from '@/lib/types';
 import { ScrollArea } from '../ui/scroll-area';
 import { RadioGroup, RadioGroupItem } from '../ui/radio-group';
 import { BookCopy, Dumbbell, Hand } from 'lucide-react';
+import { useTranslation } from '@/hooks/use-translation';
 
 interface CreateRoutineDialogProps {
   children: React.ReactNode;
@@ -30,13 +31,14 @@ interface CreateRoutineDialogProps {
   onRoutineSet: (routine: Routine) => void;
 }
 
-const pillarOptions: {value: Pillar, label: string, icon: React.ElementType}[] = [
-    { value: 'Faith', label: 'Faith', icon: Hand },
-    { value: 'Fitness', label: 'Fitness', icon: Dumbbell },
-    { value: 'Focus', label: 'Focus', icon: BookCopy },
+const pillarOptions: {value: Pillar, labelKey: string, icon: React.ElementType}[] = [
+    { value: 'Faith', labelKey: 'faith', icon: Hand },
+    { value: 'Fitness', labelKey: 'fitness', icon: Dumbbell },
+    { value: 'Focus', labelKey: 'focus', icon: BookCopy },
 ];
 
 export function CreateRoutineDialog({ children, open, onOpenChange, onRoutineSet }: CreateRoutineDialogProps) {
+  const { t } = useTranslation();
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [pillar, setPillar] = useState<Pillar>('Focus');
@@ -55,16 +57,16 @@ export function CreateRoutineDialog({ children, open, onOpenChange, onRoutineSet
 
   const handleGenerateSteps = () => {
     if (!title) {
-      toast({ variant: 'destructive', description: 'Please enter a routine title first.' });
+      toast({ variant: 'destructive', description: t('enterTitleFirst') });
       return;
     }
     startTransition(async () => {
       const { steps: generated, error } = await getRoutineStepsForGoal({ title, description });
       if (error) {
-        toast({ variant: 'destructive', title: 'Error', description: error });
+        toast({ variant: 'destructive', title: t('error'), description: error });
       } else {
         setSteps(generated.map((text) => ({ text, completed: false })));
-        toast({ title: 'Steps Generated!', description: 'AI has suggested some steps for your routine.' });
+        toast({ title: t('stepsGenerated'), description: t('stepsGeneratedDesc') });
       }
     });
   };
@@ -85,7 +87,7 @@ export function CreateRoutineDialog({ children, open, onOpenChange, onRoutineSet
 
   const handleSave = () => {
     if (!title || !description || !pillar) {
-        toast({ variant: 'destructive', description: 'Please fill out all fields.' });
+        toast({ variant: 'destructive', description: t('fillAllFields') });
         return;
     }
     const newRoutineId = `${title.replace(/\s+/g, '-')}-${Date.now()}-${Math.random()}`;
@@ -109,33 +111,33 @@ export function CreateRoutineDialog({ children, open, onOpenChange, onRoutineSet
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Create New Routine</DialogTitle>
+          <DialogTitle>{t('createRoutineTitle')}</DialogTitle>
           <DialogDescription>
-            Define your routine and use AI to generate the steps.
+            {t('createRoutineDesc')}
           </DialogDescription>
         </DialogHeader>
         <div className="grid gap-4 py-4">
             <div className="space-y-2">
-                <Label htmlFor="routine-title">Title</Label>
+                <Label htmlFor="routine-title">{t('title')}</Label>
                 <Input
                     id="routine-title"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    placeholder="e.g., Daily Digital Detox"
+                    placeholder={t('titlePlaceholder')}
                 />
             </div>
             <div className="space-y-2">
-                <Label htmlFor="routine-description">Description</Label>
+                <Label htmlFor="routine-description">{t('description')}</Label>
                 <Textarea
                     id="routine-description"
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    placeholder="e.g., A routine to reduce screen time and improve focus."
+                    placeholder={t('descriptionPlaceholder')}
                     rows={2}
                 />
             </div>
              <div className='space-y-2'>
-                <Label>Pillar</Label>
+                <Label>{t('pillar')}</Label>
                 <RadioGroup 
                     value={pillar} 
                     onValueChange={(value: Pillar) => setPillar(value)}
@@ -151,7 +153,7 @@ export function CreateRoutineDialog({ children, open, onOpenChange, onRoutineSet
                     >
                         <RadioGroupItem value={opt.value} id={opt.value} className="sr-only" />
                         <Icon className="h-4 w-4" />
-                        <span className="text-sm font-medium">{opt.label}</span>
+                        <span className="text-sm font-medium">{t(opt.labelKey)}</span>
                     </Label>
                     )
                 })}
@@ -159,9 +161,9 @@ export function CreateRoutineDialog({ children, open, onOpenChange, onRoutineSet
           </div>
           <div className='space-y-2'>
             <div className='flex justify-between items-center'>
-                 <Label>Steps</Label>
+                 <Label>{t('steps')}</Label>
                  <Button variant="outline" size="sm" onClick={handleGenerateSteps} disabled={isPending}>
-                    {isPending ? "Generating..." : "Generate with AI"} <Wand2 className="ml-2 h-4 w-4" />
+                    {isPending ? t('generating') : t('generateWithAI')} <Wand2 className="ml-2 h-4 w-4" />
                  </Button>
             </div>
             <ScrollArea className='h-32 w-full rounded-md border p-2'>
@@ -171,7 +173,7 @@ export function CreateRoutineDialog({ children, open, onOpenChange, onRoutineSet
                          <Input 
                             value={step.text}
                             onChange={(e) => handleStepChange(index, e.target.value)}
-                            placeholder={`Step ${index + 1}`}
+                            placeholder={`${t('step')} ${index + 1}`}
                          />
                          <Button variant="ghost" size="icon" onClick={() => removeStep(index)}>
                              <Trash2 className='h-4 w-4 text-destructive' />
@@ -181,12 +183,12 @@ export function CreateRoutineDialog({ children, open, onOpenChange, onRoutineSet
                 </div>
             </ScrollArea>
              <Button variant="secondary" onClick={addStep} className='w-full'>
-                Add Step
+                {t('addStep')}
             </Button>
           </div>
         </div>
         <DialogFooter>
-          <Button onClick={handleSave}>Save Routine</Button>
+          <Button onClick={handleSave}>{t('saveRoutine')}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

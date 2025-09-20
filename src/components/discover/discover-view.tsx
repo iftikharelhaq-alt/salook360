@@ -7,8 +7,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui
 import { BookCopy, CheckCircle2, Dumbbell, Hand } from "lucide-react";
 import type { Pillar, Routine } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+import { useTranslation } from "@/hooks/use-translation";
 
 export function DiscoverView({ newTemplates = [] }: { newTemplates?: Routine[] }) {
+    const { t } = useTranslation();
     const pillarIcons: Record<Pillar, React.ElementType> = {
         Faith: Hand,
         Fitness: Dumbbell,
@@ -20,7 +22,7 @@ export function DiscoverView({ newTemplates = [] }: { newTemplates?: Routine[] }
     return (
         <div className="p-4 md:p-6 space-y-6">
             <div className="relative">
-                <h2 className="text-2xl font-headline text-primary mb-4">All Templates</h2>
+                <h2 className="text-2xl font-headline text-primary mb-4">{t('allTemplates')}</h2>
                 <div className="space-y-4">
                 {allTemplates.map((template) => {
                     const Icon = pillarIcons[template.pillar];
@@ -39,7 +41,7 @@ export function DiscoverView({ newTemplates = [] }: { newTemplates?: Routine[] }
                                                         <AvatarImage src={creator.avatarUrl} alt={creator.name} />
                                                         <AvatarFallback>{creator.name.charAt(0)}</AvatarFallback>
                                                     </Avatar>
-                                                    <span className="text-xs text-muted-foreground">Created by {creator.name}</span>
+                                                    <span className="text-xs text-muted-foreground">{t('createdBy')} {creator.name}</span>
                                                 </div>
                                             )}
                                         </div>
