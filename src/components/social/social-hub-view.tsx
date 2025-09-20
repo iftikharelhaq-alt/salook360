@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { mockFeed, challengeCategories, mockBuddyRequests, mockUsers } from "@/lib/mock-data";

@@ -1,13 +1,13 @@
 
 "use server";
 
-import { generateSunnahTip, type GenerateSunnahTipInput } from "@/ai/flows/generate-sunnah-tip";
-import { generateGoalTip, type GenerateGoalTipInput } from "@/ai/flows/generate-goal-tip";
+import { generateSunnahTip } from "@/ai/flows/generate-sunnah-tip";
+import { generateGoalTip } from "@/ai/flows/generate-goal-tip";
 import { generateRoutineFromPrompt, type GenerateRoutineFromPromptInput } from "@/ai/flows/generate-routine-from-prompt";
 import { generateMilestones } from "@/ai/flows/generate-milestones";
-import { generateDiaryTip, type GenerateDiaryTipInput } from "@/ai/flows/generate-diary-tip";
+import { generateDiaryTip } from "@/ai/flows/generate-diary-tip";
 import { generateRoutineSteps } from "@/ai/flows/generate-routine-steps";
-import { generateDashboardTip, type GenerateDashboardTipInput } from "@/ai/flows/generate-dashboard-tip";
+import { generateDashboardTip } from "@/ai/flows/generate-dashboard-tip";
 import { chat as chatFlow } from "@/ai/flows/chat";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
@@ -18,7 +18,7 @@ const routineSchema = z.object({
   prompt: z.string().min(10, "Please provide a more detailed prompt."),
 });
 
-export async function getSunnahTip(input: GenerateSunnahTipInput) {
+export async function getSunnahTip(input: any) {
   try {
     const { tip } = await generateSunnahTip(input);
     return { tip };
@@ -28,7 +28,7 @@ export async function getSunnahTip(input: GenerateSunnahTipInput) {
   }
 }
 
-export async function getGoalTip(input: GenerateGoalTipInput) {
+export async function getGoalTip(input: any) {
   try {
     const { tip } = await generateGoalTip(input);
     return { tip };
@@ -38,7 +38,7 @@ export async function getGoalTip(input: GenerateGoalTipInput) {
   }
 }
 
-export async function getDiaryTip(input: GenerateDiaryTipInput) {
+export async function getDiaryTip(input: any) {
   try {
     const { tip } = await generateDiaryTip(input);
     return { tip };
@@ -48,7 +48,7 @@ export async function getDiaryTip(input: GenerateDiaryTipInput) {
   }
 }
 
-export async function getDashboardTip(input: GenerateDashboardTipInput) {
+export async function getDashboardTip(input: any) {
     try {
         const { tip } = await generateDashboardTip(input);
         return { tip, error: null };
