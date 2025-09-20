@@ -7,8 +7,10 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Droplet } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '../ui/button';
+import { useTranslation } from '@/hooks/use-translation';
 
 export function WaterIntakeCard({ routine: initialRoutine }: { routine: Routine }) {
+    const { t } = useTranslation();
     const [routine, setRoutine] = useState(initialRoutine);
 
     const handleStepToggle = (stepId: string) => {
@@ -28,10 +30,10 @@ export function WaterIntakeCard({ routine: initialRoutine }: { routine: Routine 
             <CardHeader>
                 <CardTitle className="font-headline text-lg flex items-center gap-2">
                    <Droplet className="h-5 w-5 text-blue-500" />
-                   Water Intake
+                   {t('waterIntake')}
                 </CardTitle>
                 <CardDescription>
-                    Tap a droplet for each glass of water you drink.
+                    {t('waterIntakeDesc')}
                 </CardDescription>
             </CardHeader>
             <CardContent>
@@ -58,7 +60,7 @@ export function WaterIntakeCard({ routine: initialRoutine }: { routine: Routine 
             </CardContent>
             <CardFooter>
                  <p className="text-sm font-medium text-muted-foreground w-full text-center">
-                    {completedSteps} of {totalSteps} glasses completed
+                    {t('waterIntakeCompleted', { completed: completedSteps, total: totalSteps })}
                 </p>
             </CardFooter>
         </Card>
