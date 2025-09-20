@@ -1,4 +1,3 @@
-
 'use client';
 
 import { mockFeed, challengeCategories, mockBuddyRequests, mockUsers } from "@/lib/mock-data";
@@ -6,19 +5,22 @@ import { PostCard } from "./post-card";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card";
 import { Textarea } from "../ui/textarea";
 import { Button } from "../ui/button";
-import { Send, Users, Shield, Trophy, PlusCircle } from "lucide-react";
+import { Send, Users, Shield, Trophy, PlusCircle, User, UserCheck } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Link from "next/link";
 import { CreateChallengeDialog } from "../challenges/create-challenge-dialog";
 import { BuddyRequests } from "./buddy-requests";
-import { MyBuddies } from "./my-buddy";
+import { MyBuddies, SharedRoutines } from "./my-buddy";
 import { useTranslation } from "@/hooks/use-translation";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "../ui/sheet";
+import { Badge } from "../ui/badge";
 
 const currentUserId = 'u5';
 
 export function SocialHubView({ header }: { header: React.ReactNode }) {
   const { t } = useTranslation();
   const currentUser = mockUsers.find(u => u.id === currentUserId);
+  const pendingRequestsCount = mockBuddyRequests.filter(r => r.status === 'pending').length;
 
   return (
     <div className="bg-background flex-1 flex flex-col">
@@ -58,8 +60,41 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
             </TabsContent>
             <TabsContent value="buddy" className="flex-1 bg-muted/20">
                  <div className="p-4 md:p-6 space-y-6">
-                    <MyBuddies buddies={currentUser?.buddies} />
-                    <BuddyRequests requests={mockBuddyRequests} />
+                    <div className="grid grid-cols-2 gap-4">
+                        <Sheet>
+                            <SheetTrigger asChild>
+                                <Button variant="outline" className="h-20 flex-col gap-1 border-dashed border-2">
+                                    <UserCheck className="h-6 w-6 text-primary"/>
+                                    <span className="font-semibold">{t('myBuddies')}</span>
+                                </Button>
+                            </SheetTrigger>
+                            <SheetContent>
+                                <SheetHeader>
+                                    <SheetTitle className="font-headline text-primary text-2xl">{t('myBuddies')}</SheetTitle>
+                                </SheetHeader>
+                                <MyBuddies buddies={currentUser?.buddies} />
+                            </SheetContent>
+                        </Sheet>
+                         <Sheet>
+                            <SheetTrigger asChild>
+                                <Button variant="outline" className="h-20 flex-col gap-1 relative border-dashed border-2">
+                                     {pendingRequestsCount > 0 && (
+                                        <Badge className="absolute -top-2 -right-2">{pendingRequestsCount}</Badge>
+                                    )}
+                                    <UserPlus className="h-6 w-6 text-primary"/>
+                                    <span className="font-semibold">{t('buddyRequests')}</span>
+                                </Button>
+                            </SheetTrigger>
+                            <SheetContent>
+                                <SheetHeader>
+                                    <SheetTitle className="font-headline text-primary text-2xl">{t('buddyRequests')}</SheetTitle>
+                                    <CardDescription>{t('buddyRequestsDesc')}</CardDescription>
+                                </SheetHeader>
+                                <BuddyRequests requests={mockBuddyRequests} />
+                            </SheetContent>
+                        </Sheet>
+                    </div>
+                    <SharedRoutines buddies={currentUser?.buddies} />
                 </div>
             </TabsContent>
             <TabsContent value="challenges" className="flex-1">

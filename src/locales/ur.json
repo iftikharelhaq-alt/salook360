@@ -256,5 +256,8 @@
   "enterGoalTitleFirst": "براہ کرم پہلے ایک مقصد کا عنوان درج کریں۔",
   "milestonesGenerated": "سنگ میل تیار ہو گئے!",
   "milestonesGeneratedDesc": "AI نے آپ کے مقصد کے لیے کچھ سنگ میل تجویز کیے ہیں۔",
-  "goalTitleCannotBeEmpty": "مقصد کا عنوان خالی نہیں ہو سکتا۔"
+  "goalTitleCannotBeEmpty": "مقصد کا عنوان خالی نہیں ہو سکتا۔",
+  "sharedRoutines": "مشترکہ معمولات",
+  "sharedWith": "کے ساتھ اشتراک کیا گیا۔",
+  "yourProgress": "آپ کی پیش رفت"
 }

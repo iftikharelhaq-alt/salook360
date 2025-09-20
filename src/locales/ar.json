@@ -256,5 +256,8 @@
   "enterGoalTitleFirst": "يرجى إدخال عنوان الهدف أولاً.",
   "milestonesGenerated": "تم إنشاء المعالم!",
   "milestonesGeneratedDesc": "لقد اقترح الذكاء الاصطناعي بعض المعالم لهدفك.",
-  "goalTitleCannotBeEmpty": "عنوان الهدف لا يمكن أن يكون فارغًا."
+  "goalTitleCannotBeEmpty": "عنوان الهدف لا يمكن أن يكون فارغًا.",
+  "sharedRoutines": "الروتينات المشتركة",
+  "sharedWith": "مشتركة مع",
+  "yourProgress": "تقدمك"
 }

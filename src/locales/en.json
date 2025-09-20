@@ -256,5 +256,8 @@
   "enterGoalTitleFirst": "Please enter a goal title first.",
   "milestonesGenerated": "Milestones Generated!",
   "milestonesGeneratedDesc": "AI has suggested some milestones for your goal.",
-  "goalTitleCannotBeEmpty": "Goal title cannot be empty."
+  "goalTitleCannotBeEmpty": "Goal title cannot be empty.",
+  "sharedRoutines": "Shared Routines",
+  "sharedWith": "Shared with",
+  "yourProgress": "Your Progress"
 }
