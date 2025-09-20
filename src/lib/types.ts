@@ -5,11 +5,13 @@ export type Step = {
   id: string;
   text: string;
   completed: boolean;
+  textKey?: string;
 };
 
 export type Routine = {
   id: string;
-  title: string;
+  title?: string;
+  titleKey?: string;
   pillar: Pillar;
   steps: Step[];
   isTemplate?: boolean;

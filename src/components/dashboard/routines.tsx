@@ -2,7 +2,6 @@
 "use client";
 
 import { useState } from 'react';
-import { mockRoutines } from '@/lib/mock-data';
 import type { Routine, Step, Pillar } from '@/lib/types';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -17,6 +16,7 @@ import {
   DropdownMenuTrigger,
   DropdownMenuSeparator
 } from "@/components/ui/dropdown-menu"
+import { useTranslation } from '@/hooks/use-translation';
 
 const pillarIcons: Record<Pillar, React.ElementType> = {
   Faith: Hand,
@@ -26,6 +26,7 @@ const pillarIcons: Record<Pillar, React.ElementType> = {
 
 export function RoutineCard({ routine: initialRoutine, isNew = false }: { routine: Routine; isNew?: boolean }) {
     const [routine, setRoutine] = useState(initialRoutine);
+    const { t } = useTranslation();
 
     const handleStepToggle = (stepId: string) => {
         setRoutine(prevRoutine => {
@@ -42,12 +43,16 @@ export function RoutineCard({ routine: initialRoutine, isNew = false }: { routin
     
     const PillarIcon = pillarIcons[routine.pillar];
 
+    const routineTitle = routine.titleKey ? t(routine.titleKey) : routine.title;
+    const routineSteps = routine.steps.map(step => ({...step, text: step.textKey ? t(step.textKey) : step.text}))
+
+
     return (
         <Card className={cn("transition-all", isNew && "border-accent ring-2 ring-accent/50")}>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
                 <CardTitle className="text-lg font-headline flex items-center gap-2">
                     <PillarIcon className="h-5 w-5 text-primary" />
-                    {routine.title}
+                    {routineTitle}
                 </CardTitle>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
@@ -70,7 +75,7 @@ export function RoutineCard({ routine: initialRoutine, isNew = false }: { routin
             </CardHeader>
             <CardContent>
                 <ul className="space-y-3">
-                    {routine.steps.map((step) => (
+                    {routineSteps.map((step) => (
                         <li key={step.id} className="flex items-center gap-3">
                             <Checkbox
                                 id={step.id}
@@ -99,12 +104,13 @@ export function RoutineCard({ routine: initialRoutine, isNew = false }: { routin
 
 
 export function Routines({routines, pillar}: {routines: Routine[], pillar: Pillar}) {
+  const { t } = useTranslation();
   if(routines.length === 0){
     return (
         <div className="text-center py-10 px-4 border-2 border-dashed rounded-lg">
-            <h3 className="text-lg font-semibold text-foreground">No {pillar} Routines Yet</h3>
+            <h3 className="text-lg font-semibold text-foreground">{t('noPillarRoutines', { pillar })}</h3>
             <p className="text-sm text-muted-foreground mt-2">
-                Create a new routine or add one from the templates below.
+                {t('noPillarRoutinesDesc')}
             </p>
         </div>
     )
