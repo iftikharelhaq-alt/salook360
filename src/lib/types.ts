@@ -3,7 +3,7 @@ export type Pillar = 'Faith' | 'Fitness' | 'Focus';
 
 export type Step = {
   id: string;
-  text: string;
+  text?: string;
   completed: boolean;
   textKey?: string;
 };
@@ -52,8 +52,8 @@ export type ChallengeCategory = 'Good Deeds' | 'Social Impact' | 'Community Well
 
 export type Challenge = {
   id: string;
-  title: string;
-  description: string;
+  titleKey: string;
+  descriptionKey: string;
   category: ChallengeCategory;
   goal: number;
   unit: string;

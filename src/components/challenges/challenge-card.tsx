@@ -9,9 +9,11 @@ import { Share2, Plus, Minus, CheckCircle, Award } from 'lucide-react';
 import type { Challenge } from '@/lib/types';
 import { handleAddProgress, handleJoin, handleShare, handleSubtractProgress } from '@/lib/challenge-actions';
 import { challengeIcons } from '@/lib/mock-data';
+import { useTranslation } from '@/hooks/use-translation';
 
 
 export function ChallengeCard({ challenge }: { challenge: Challenge }) {
+  const { t } = useTranslation();
   const [progress, setProgress] = useState(0);
   const [joined, setJoined] = useState(false);
 
@@ -46,8 +48,8 @@ export function ChallengeCard({ challenge }: { challenge: Challenge }) {
             <Icon className="h-6 w-6 text-primary" />
         </div>
         <div>
-          <CardTitle className="font-headline text-lg">{challenge.title}</CardTitle>
-          <CardDescription>{challenge.description}</CardDescription>
+          <CardTitle className="font-headline text-lg">{t(challenge.titleKey)}</CardTitle>
+          <CardDescription>{t(challenge.descriptionKey)}</CardDescription>
         </div>
       </CardHeader>
 
@@ -56,7 +58,7 @@ export function ChallengeCard({ challenge }: { challenge: Challenge }) {
             <CardContent>
                 <div className="space-y-2">
                     <div className="flex justify-between items-center text-sm font-medium">
-                        <span className="text-muted-foreground">Progress</span>
+                        <span className="text-muted-foreground">{t('progress')}</span>
                         <span>{progress} / {challenge.goal} {challenge.unit}</span>
                     </div>
                     <Progress value={progressPercentage} className="h-3" />
@@ -72,7 +74,7 @@ export function ChallengeCard({ challenge }: { challenge: Challenge }) {
                         </form>
                         <form action={onAddProgress} className="flex-1">
                           <Button variant="outline" className="w-full">
-                              <Plus className="mr-2 h-4 w-4" /> Add Progress
+                              <Plus className="mr-2 h-4 w-4" /> {t('addProgress')}
                           </Button>
                         </form>
                     </>
@@ -80,7 +82,7 @@ export function ChallengeCard({ challenge }: { challenge: Challenge }) {
                     <div className="w-full flex items-center gap-2">
                         <div className="flex items-center gap-2 text-accent font-semibold p-2 bg-accent/10 rounded-md w-full">
                             <Award className="h-5 w-5" />
-                            <span>Challenge Complete!</span>
+                            <span>{t('challengeComplete')}</span>
                         </div>
                         <form action={handleShare}>
                           <Button size="icon" variant="ghost">
@@ -97,7 +99,7 @@ export function ChallengeCard({ challenge }: { challenge: Challenge }) {
         <CardFooter>
           <form action={onJoin} className="w-full">
             <Button className="w-full">
-                <CheckCircle className="mr-2 h-4 w-4" /> Join Challenge
+                <CheckCircle className="mr-2 h-4 w-4" /> {t('joinChallenge')}
             </Button>
           </form>
         </CardFooter>
