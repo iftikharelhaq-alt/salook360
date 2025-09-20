@@ -1,4 +1,6 @@
 
+'use client';
+
 import { Button } from '@/components/ui/button';
 import { ChevronLeft } from 'lucide-react';
 import Link from 'next/link';
@@ -7,9 +9,11 @@ import { mockChallenges, challengeCategories } from '@/lib/mock-data';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { notFound } from 'next/navigation';
 import type { ChallengeCategory } from '@/lib/types';
+import { useTranslation } from '@/hooks/use-translation';
 
 
 export default function ChallengeCategoryPage({ params: { category: categorySlug } }: { params: { category: string } }) {
+    const { t } = useTranslation();
     const categoryInfo = challengeCategories.find(c => c.href === `/challenges/${categorySlug}`);
     
     if (!categoryInfo) {
@@ -27,7 +31,7 @@ export default function ChallengeCategoryPage({ params: { category: categorySlug
                     </Link>
                 </Button>
                 <h1 className="text-xl font-headline font-bold text-primary text-center flex-1">
-                    {categoryInfo.title}
+                    {t(categoryInfo.title.toLowerCase().replace(' ', ''))}
                 </h1>
                 <Button variant="ghost" size="icon" className="opacity-0 cursor-default">
                     <ChevronLeft className="h-6 w-6" />
@@ -41,9 +45,9 @@ export default function ChallengeCategoryPage({ params: { category: categorySlug
                         ))
                     ) : (
                         <div className="text-center py-10 px-4 border-2 border-dashed rounded-lg">
-                            <h3 className="text-lg font-semibold text-foreground">No Challenges Yet</h3>
+                            <h3 className="text-lg font-semibold text-foreground">{t('noChallengesYet')}</h3>
                             <p className="text-sm text-muted-foreground mt-2">
-                                Challenges for this category are coming soon.
+                                {t('noChallengesYetDesc')}
                             </p>
                         </div>
                     )}

@@ -1,11 +1,15 @@
 
+'use client';
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ChevronLeft, BookHeart, CalendarDays, UtensilsCrossed } from 'lucide-react';
 import Link from 'next/link';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { useTranslation } from '@/hooks/use-translation';
 
 export default function DietPage() {
+  const { t } = useTranslation();
   return (
     <div className="bg-background flex flex-col h-full">
        <header className="sticky top-0 bg-background/80 backdrop-blur-sm z-10 p-4 border-b flex items-center gap-4">
@@ -15,7 +19,7 @@ export default function DietPage() {
             </Link>
         </Button>
         <h1 className="text-xl font-headline font-bold text-primary text-center">
-            Healthy Diet
+            {t('healthyDiet')}
         </h1>
       </header>
       <ScrollArea className="flex-1">
@@ -24,42 +28,42 @@ export default function DietPage() {
                 <CardHeader>
                     <div className="flex items-center gap-4">
                         <BookHeart className="h-6 w-6 text-primary" />
-                        <CardTitle className="font-headline text-2xl">Sunnah-Inspired Diet</CardTitle>
+                        <CardTitle className="font-headline text-2xl">{t('sunnahInspiredDiet')}</CardTitle>
                     </div>
                     <CardDescription>
-                        Embrace a healthier lifestyle with Prophetic guidance.
+                        {t('sunnahInspiredDietDesc')}
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <p className="text-muted-foreground">Tips and information on Sunnah foods and eating habits coming soon.</p>
+                    <p className="text-muted-foreground">{t('sunnahDietComingSoon')}</p>
                 </CardContent>
             </Card>
             <Card>
                 <CardHeader>
                     <div className="flex items-center gap-4">
                         <CalendarDays className="h-6 w-6 text-primary" />
-                        <CardTitle className="font-headline text-2xl">Meal Plans</CardTitle>
+                        <CardTitle className="font-headline text-2xl">{t('mealPlans')}</CardTitle>
                     </div>
                     <CardDescription>
-                        Structured meal plans for different dietary goals.
+                        {t('mealPlansDesc')}
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <p className="text-muted-foreground">Customizable and curated meal plans are coming soon.</p>
+                    <p className="text-muted-foreground">{t('mealPlansComingSoon')}</p>
                 </CardContent>
             </Card>
             <Card>
                 <CardHeader>
                     <div className="flex items-center gap-4">
                         <UtensilsCrossed className="h-6 w-6 text-primary" />
-                        <CardTitle className="font-headline text-2xl">Recipe Finder</CardTitle>
+                        <CardTitle className="font-headline text-2xl">{t('recipeFinder')}</CardTitle>
                     </div>
                     <CardDescription>
-                        Discover healthy and delicious recipes.
+                        {t('recipeFinderDesc')}
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <p className="text-muted-foreground">A searchable database of healthy recipes will be available here soon.</p>
+                    <p className="text-muted-foreground">{t('recipeFinderComingSoon')}</p>
                 </CardContent>
             </Card>
         </div>

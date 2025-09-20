@@ -20,6 +20,7 @@ import { getMilestonesForGoal } from '@/lib/actions';
 import { useToast } from '@/hooks/use-toast';
 import type { Goal, Milestone } from '@/lib/types';
 import { ScrollArea } from '../ui/scroll-area';
+import { useTranslation } from '@/hooks/use-translation';
 
 interface SetGoalDialogProps {
   children: React.ReactNode;
@@ -30,6 +31,7 @@ interface SetGoalDialogProps {
 }
 
 export function SetGoalDialog({ children, open, onOpenChange, onGoalSet, currentGoal }: SetGoalDialogProps) {
+  const { t } = useTranslation();
   const [goalTitle, setGoalTitle] = useState(currentGoal.title);
   const [milestones, setMilestones] = useState<Milestone[]>(currentGoal.milestones);
   const [isPending, startTransition] = useTransition();
@@ -44,16 +46,16 @@ export function SetGoalDialog({ children, open, onOpenChange, onGoalSet, current
 
   const handleGenerateMilestones = () => {
     if (!goalTitle) {
-      toast({ variant: 'destructive', description: 'Please enter a goal title first.' });
+      toast({ variant: 'destructive', description: t('enterGoalTitleFirst') });
       return;
     }
     startTransition(async () => {
       const { milestones: generated, error } = await getMilestonesForGoal({ goal: goalTitle });
       if (error) {
-        toast({ variant: 'destructive', title: 'Error', description: error });
+        toast({ variant: 'destructive', title: t('error'), description: error });
       } else {
         setMilestones(generated.map((text, i) => ({ id: `${Date.now()}-${i}`, text, completed: false })));
-        toast({ title: 'Milestones Generated!', description: 'AI has suggested some milestones for your goal.' });
+        toast({ title: t('milestonesGenerated'), description: t('milestonesGeneratedDesc') });
       }
     });
   };
@@ -74,7 +76,7 @@ export function SetGoalDialog({ children, open, onOpenChange, onGoalSet, current
 
   const handleSave = () => {
     if (!goalTitle) {
-        toast({ variant: 'destructive', description: 'Goal title cannot be empty.' });
+        toast({ variant: 'destructive', description: t('goalTitleCannotBeEmpty') });
         return;
     }
     const newGoal: Goal = {
@@ -90,29 +92,29 @@ export function SetGoalDialog({ children, open, onOpenChange, onGoalSet, current
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle>Set Your Monthly Goal</DialogTitle>
+          <DialogTitle>{t('setYourMonthlyGoal')}</DialogTitle>
           <DialogDescription>
-            Define your goal and break it down into smaller milestones. You can also use AI to help you.
+            {t('setYourMonthlyGoalDesc')}
           </DialogDescription>
         </DialogHeader>
         <div className="grid gap-4 py-4">
           <div className="grid grid-cols-4 items-center gap-4">
             <Label htmlFor="goal-title" className="text-right">
-              Goal
+              {t('goal')}
             </Label>
             <Input
               id="goal-title"
               value={goalTitle}
               onChange={(e) => setGoalTitle(e.target.value)}
               className="col-span-3"
-              placeholder="e.g., Read a book on Islamic history"
+              placeholder={t('goalPlaceholder')}
             />
           </div>
           <div className='space-y-2'>
             <div className='flex justify-between items-center'>
-                 <Label>Milestones</Label>
+                 <Label>{t('milestones')}</Label>
                  <Button variant="outline" size="sm" onClick={handleGenerateMilestones} disabled={isPending}>
-                    {isPending ? "Generating..." : "Generate with AI"} <Wand2 className="ml-2 h-4 w-4" />
+                    {isPending ? t('generating') : t('generateWithAI')} <Wand2 className="ml-2 h-4 w-4" />
                  </Button>
             </div>
             <ScrollArea className='h-48 w-full rounded-md border p-2'>
@@ -122,7 +124,7 @@ export function SetGoalDialog({ children, open, onOpenChange, onGoalSet, current
                          <Input 
                             value={milestone.text}
                             onChange={(e) => handleMilestoneChange(index, e.target.value)}
-                            placeholder={`Milestone ${index + 1}`}
+                            placeholder={`${t('milestone')} ${index + 1}`}
                          />
                          <Button variant="ghost" size="icon" onClick={() => removeMilestone(index)}>
                              <Trash2 className='h-4 w-4 text-destructive' />
@@ -132,12 +134,12 @@ export function SetGoalDialog({ children, open, onOpenChange, onGoalSet, current
                 </div>
             </ScrollArea>
              <Button variant="secondary" onClick={addMilestone} className='w-full'>
-                Add Milestone
+                {t('addMilestone')}
             </Button>
           </div>
         </div>
         <DialogFooter>
-          <Button onClick={handleSave}>Save Goal</Button>
+          <Button onClick={handleSave}>{t('saveGoal')}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

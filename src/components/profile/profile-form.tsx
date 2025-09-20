@@ -18,6 +18,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "@/hooks/use-translation";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Camera } from "lucide-react";
 import { Card, CardContent } from "../ui/card";
@@ -43,6 +44,7 @@ const defaultUser = {
 };
 
 export function ProfileForm({ user = defaultUser, onSave }: { user?: Partial<ProfileFormValues & { avatarUrl: string }>, onSave?: () => void }) {
+  const { t } = useTranslation();
   const { toast } = useToast();
   const form = useForm<ProfileFormValues>({
     resolver: zodResolver(profileFormSchema),
@@ -56,8 +58,8 @@ export function ProfileForm({ user = defaultUser, onSave }: { user?: Partial<Pro
 
   function onSubmit(data: ProfileFormValues) {
     toast({
-      title: "Profile Updated",
-      description: "Your changes have been saved successfully.",
+      title: t('profileUpdated'),
+      description: t('profileUpdatedDesc'),
     });
     console.log(data);
     if (onSave) {
@@ -73,12 +75,12 @@ export function ProfileForm({ user = defaultUser, onSave }: { user?: Partial<Pro
           name="userName"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>User Name</FormLabel>
+              <FormLabel>{t('userName')}</FormLabel>
               <FormControl>
-                <Input placeholder="Your public user name" {...field} />
+                <Input placeholder={t('userNamePlaceholder')} {...field} />
               </FormControl>
               <FormDescription>
-                This name will be displayed on your Social Hub profile.
+                {t('userNameDesc')}
               </FormDescription>
               <FormMessage />
             </FormItem>
@@ -89,10 +91,10 @@ export function ProfileForm({ user = defaultUser, onSave }: { user?: Partial<Pro
           name="bio"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Bio</FormLabel>
+              <FormLabel>{t('bio')}</FormLabel>
               <FormControl>
                 <Textarea
-                  placeholder="Tell the community a little bit about yourself"
+                  placeholder={t('bioPlaceholder')}
                   className="resize-none"
                   {...field}
                 />
@@ -106,18 +108,18 @@ export function ProfileForm({ user = defaultUser, onSave }: { user?: Partial<Pro
           name="focusPreference"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>My Focus</FormLabel>
+              <FormLabel>{t('myFocus')}</FormLabel>
               <FormControl>
-                <Input placeholder="e.g., Spiritual growth, productivity, wellness" {...field} />
+                <Input placeholder={t('myFocusPlaceholder')} {...field} />
               </FormControl>
                <FormDescription>
-                This helps us tailor AI-generated tips for you.
+                {t('myFocusDesc')}
               </FormDescription>
               <FormMessage />
             </FormItem>
           )}
         />
-        <Button type="submit" className="w-full">Update Profile</Button>
+        <Button type="submit" className="w-full">{t('updateProfile')}</Button>
       </form>
     </Form>
   );

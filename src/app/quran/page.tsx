@@ -1,10 +1,14 @@
 
+'use client';
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ChevronLeft, Mic, BookOpen, Waves, Book } from 'lucide-react';
 import Link from 'next/link';
+import { useTranslation } from '@/hooks/use-translation';
 
 export default function QuranPage() {
+  const { t } = useTranslation();
   return (
     <div className="bg-background flex-1 flex flex-col">
        <header className="sticky top-0 bg-background/80 backdrop-blur-sm z-10 p-4 border-b flex items-center gap-4">
@@ -14,7 +18,7 @@ export default function QuranPage() {
             </Link>
         </Button>
         <h1 className="text-xl font-headline font-bold text-primary text-center">
-            Quran Recitation
+            {t('quranRecitation')}
         </h1>
       </header>
       <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6">
@@ -22,42 +26,42 @@ export default function QuranPage() {
             <CardHeader>
                  <div className="flex items-center gap-4">
                     <Book className="h-6 w-6 text-primary" />
-                    <CardTitle className="font-headline text-2xl">Iqra</CardTitle>
+                    <CardTitle className="font-headline text-2xl">{t('iqra')}</CardTitle>
                 </div>
                 <CardDescription>
-                    Learn Qaeda and Quran reading from scratch.
+                    {t('iqraDesc')}
                 </CardDescription>
             </CardHeader>
             <CardContent>
-                <p className="text-muted-foreground">Interactive lessons for beginners will be available here.</p>
+                <p className="text-muted-foreground">{t('iqraComingSoon')}</p>
             </CardContent>
         </Card>
         <Card>
             <CardHeader>
                 <div className="flex items-center gap-4">
                     <Mic className="h-6 w-6 text-primary" />
-                    <CardTitle className="font-headline text-2xl">Tarteel</CardTitle>
+                    <CardTitle className="font-headline text-2xl">{t('tarteel')}</CardTitle>
                 </div>
                 <CardDescription>
-                    Practice your recitation with different Qaris.
+                    {t('tarteelDesc')}
                 </CardDescription>
             </CardHeader>
             <CardContent>
-                <p className="text-muted-foreground">Reciter options and player will be available here.</p>
+                <p className="text-muted-foreground">{t('tarteelComingSoon')}</p>
             </CardContent>
         </Card>
          <Card>
             <CardHeader>
                  <div className="flex items-center gap-4">
                     <Waves className="h-6 w-6 text-primary" />
-                    <CardTitle className="font-headline text-2xl">SOUL FOOD</CardTitle>
+                    <CardTitle className="font-headline text-2xl">{t('soulFood')}</CardTitle>
                 </div>
                 <CardDescription>
-                    Immerse yourself in the words of Allah.
+                   {t('soulFoodDesc')}
                 </CardDescription>
             </CardHeader>
             <CardContent>
-                <p className="text-muted-foreground">A curated selection of powerful recitations for listening will be available here.</p>
+                <p className="text-muted-foreground">{t('soulFoodComingSoon')}</p>
             </CardContent>
         </Card>
       </div>

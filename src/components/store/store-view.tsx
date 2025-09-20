@@ -6,17 +6,19 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "@/hooks/use-translation";
 import { Gift } from "lucide-react";
 
 export function StoreView({ header }: { header: React.ReactNode }) {
+    const { t } = useTranslation();
     const { toast } = useToast();
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         // In a real app, you'd handle form submission to a backend here.
         toast({
-            title: "Thank You!",
-            description: "Your suggestion has been submitted. We'll keep you updated!",
+            title: t('thankYou'),
+            description: t('suggestionSubmitted'),
         });
         (event.target as HTMLFormElement).reset();
     };
@@ -30,23 +32,23 @@ export function StoreView({ header }: { header: React.ReactNode }) {
                     <Gift className="h-16 w-16 text-accent" />
                 </div>
                 
-                <h2 className="text-3xl font-headline text-foreground">Coming Soon!</h2>
+                <h2 className="text-3xl font-headline text-foreground">{t('comingSoon')}</h2>
                 <p className="max-w-md text-muted-foreground">
-                    We're working on a curated store with products to complement your journey. What would you like to see?
+                    {t('storeComingSoonDesc')}
                 </p>
 
                 <Card className="w-full max-w-md mt-4">
                     <CardHeader>
-                        <CardTitle>Request Early Access</CardTitle>
+                        <CardTitle>{t('requestEarlyAccess')}</CardTitle>
                         <CardDescription>
-                            Share your ideas and be the first to know when we launch.
+                            {t('requestEarlyAccessDesc')}
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
                         <form onSubmit={handleSubmit} className="space-y-4">
                              <Textarea
                                 name="suggestion"
-                                placeholder="e.g., Prayer mats, wellness journals, halal supplements..."
+                                placeholder={t('suggestionPlaceholder')}
                                 required
                                 rows={3}
                                 className="bg-input"
@@ -54,12 +56,12 @@ export function StoreView({ header }: { header: React.ReactNode }) {
                             <Input 
                                 type="email"
                                 name="email"
-                                placeholder="Your email address"
+                                placeholder={t('yourEmail')}
                                 required
                                 className="bg-input"
                             />
                             <Button type="submit" className="w-full">
-                                Submit Request
+                                {t('submitRequest')}
                             </Button>
                         </form>
                     </CardContent>

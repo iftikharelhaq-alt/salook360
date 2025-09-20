@@ -12,6 +12,7 @@ import { GoalTips } from '@/components/goals/goal-tips';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { SetGoalDialog } from '@/components/goals/set-goal-dialog';
 import type { Goal } from '@/lib/types';
+import { useTranslation } from '@/hooks/use-translation';
 
 
 const initialGoal: Goal = {
@@ -28,6 +29,7 @@ const initialGoal: Goal = {
 
 
 export default function MonthlyGoalPage() {
+  const { t } = useTranslation();
   const [goal, setGoal] = useState<Goal>(initialGoal);
   const [isDialogOpen, setDialogOpen] = useState(false);
 
@@ -59,7 +61,7 @@ export default function MonthlyGoalPage() {
             </Link>
         </Button>
         <h1 className="text-xl font-headline font-bold text-primary text-center flex-1">
-            Monthly Goal
+            {t('monthlyGoal')}
         </h1>
         <SetGoalDialog 
           open={isDialogOpen}
@@ -81,7 +83,7 @@ export default function MonthlyGoalPage() {
               <CardHeader>
                   <div className='flex items-center gap-2'>
                       <Target className="h-6 w-6 text-primary" />
-                      <CardTitle className="font-headline text-2xl">Current Goal</CardTitle>
+                      <CardTitle className="font-headline text-2xl">{t('currentGoal')}</CardTitle>
                   </div>
                   <CardDescription className="text-lg pt-2">{goal.title}</CardDescription>
               </CardHeader>
@@ -89,8 +91,8 @@ export default function MonthlyGoalPage() {
                   <div className="space-y-4">
                       <div>
                           <div className="flex justify-between items-center mb-2">
-                              <h3 className="text-md font-semibold flex items-center gap-2"><Trophy className='h-5 w-5' /> Progress</h3>
-                              <Badge variant="secondary">{Math.round(goal.progress)}% Complete</Badge>
+                              <h3 className="text-md font-semibold flex items-center gap-2"><Trophy className='h-5 w-5' /> {t('progress')}</h3>
+                              <Badge variant="secondary">{Math.round(goal.progress)}% {t('complete')}</Badge>
                           </div>
                           <Progress value={goal.progress} className="h-3" />
                       </div>
@@ -102,10 +104,10 @@ export default function MonthlyGoalPage() {
               <CardHeader>
                   <div className='flex items-center gap-2'>
                       <Flag className="h-6 w-6 text-primary" />
-                      <CardTitle className="font-headline text-2xl">Milestones</CardTitle>
+                      <CardTitle className="font-headline text-2xl">{t('milestones')}</CardTitle>
                   </div>
                   <CardDescription>
-                      {completedMilestones} of {totalMilestones} completed
+                      {t('milestonesCompleted', { completed: completedMilestones, total: totalMilestones })}
                   </CardDescription>
               </CardHeader>
               <CardContent>
