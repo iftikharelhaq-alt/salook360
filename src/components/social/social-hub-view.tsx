@@ -1,7 +1,7 @@
 
 'use client';
 
-import { mockFeed, challengeCategories, mockBuddyRequests, mockUsers, mockSharedRoutines } from "@/lib/mock-data";
+import { mockFeed, challengeCategories, mockBuddyRequests, mockUsers } from "@/lib/mock-data";
 import { PostCard } from "./post-card";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card";
 import { Textarea } from "../ui/textarea";
@@ -11,7 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Link from "next/link";
 import { CreateChallengeDialog } from "../challenges/create-challenge-dialog";
 import { BuddyRequests } from "./buddy-requests";
-import { MyBuddies } from "./my-buddy";
+import { MyBuddies, SentProposals } from "./my-buddy";
 import { useTranslation } from "@/hooks/use-translation";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "../ui/sheet";
 import { Badge } from "../ui/badge";
@@ -120,6 +120,21 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
                             <span className="font-headline">{t('proposeRoutineToBuddy')}</span>
                         </Button>
                     </ProposeRoutineDialog>
+
+                    <Sheet>
+                        <SheetTrigger asChild>
+                            <Button variant="outline" className="w-full">
+                                <Send className="mr-2" />
+                                {t('sentProposals')}
+                            </Button>
+                        </SheetTrigger>
+                        <SheetContent>
+                            <SheetHeader>
+                                <SheetTitle className="font-headline text-primary text-2xl">{t('sentProposals')}</SheetTitle>
+                            </SheetHeader>
+                            <SentProposals />
+                        </SheetContent>
+                    </Sheet>
                 </div>
             </TabsContent>
             <TabsContent value="challenges" className="flex-1">

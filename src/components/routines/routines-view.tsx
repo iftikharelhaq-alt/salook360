@@ -2,17 +2,16 @@
 'use client';
 
 import { useState } from 'react';
-import { Routines } from "@/components/dashboard/routines";
+import { RoutineCard } from "@/components/dashboard/routines";
 import { Button } from '@/components/ui/button';
 import type { Routine, User } from '@/lib/types';
-import { BookCheck, Search, Shield, Wand2 } from 'lucide-react';
+import { Search, Wand2 } from 'lucide-react';
 import Link from 'next/link';
 import { Card } from '../ui/card';
 import { mockTemplates, mockUsers } from '@/lib/mock-data';
 import { CreateRoutineDialog } from './create-routine-dialog';
 import { useTranslation } from '@/hooks/use-translation';
 import { SharedRoutines } from '../social/my-buddy';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '../ui/sheet';
 
 const currentUserId = 'u5';
 
@@ -47,17 +46,19 @@ export function RoutinesView({ header }: { header: React.ReactNode }) {
                 </CreateRoutineDialog>
                 
                 {customRoutines.length > 0 && (
-                    <div className="space-y-4">
-                        <h2 className="text-xl font-headline text-primary">{t('yourCustomRoutines')}</h2>
-                        {customRoutines.map((routine) => (
-                           <Routines key={routine.id} routines={[routine]} pillar={routine.pillar} />
-                        ))}
+                    <div>
+                        <h2 className="text-xl font-headline text-primary mb-4">{t('yourCustomRoutines')}</h2>
+                        <div className="space-y-4">
+                            {customRoutines.map((routine) => (
+                            <RoutineCard key={routine.id} routine={routine} />
+                            ))}
+                        </div>
                     </div>
                 )}
                 
                 <div className="space-y-6 pt-6 border-t">
                      <h2 className="text-2xl font-headline text-primary text-center">{t('sharedRoutines')}</h2>
-                     <SharedRoutines buddies={currentUser?.buddies} />
+                     <SharedRoutines />
                 </div>
                 
                 <div className="relative pt-6">
