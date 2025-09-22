@@ -150,7 +150,7 @@
   "reviewYesterdaysAccomplishments": "کل کی کامیابیوں کا جائزہ لیں۔",
   "tidyWorkspace": "اپنے کام کی جگہ کو 5 منٹ کے لیے صاف کریں۔",
   "createRoutineWithAI": "AI کے ساتھ روٹین بنائیں",
-  "yourCustomRoutines": "آپ کے مخصوص معمولات",
+  "yourCustomRoutines": "میرے مخصوص معمولات",
   "discoverTemplates": "ٹیمپلیٹس دریافت کریں",
   "discoverTemplatesDesc": "ماہرین کے تیار کردہ معمولات کی ہماری لائبریری کو براؤز کریں۔",
   "allChallenges": "تمام چیلنجز",
@@ -331,3 +331,5 @@
   "noSharedRoutines": "کوئی فعال مشترکہ معمولات نہیں",
   "noSharedRoutinesDesc": "ایک تجویز قبول کریں یا کسی دوست کو ایک معمول تجویز کریں تاکہ آپ اپنی پیشرفت کو ایک ساتھ ٹریک کرنا شروع کر سکیں۔"
 }
+
+    

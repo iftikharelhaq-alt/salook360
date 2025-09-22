@@ -150,7 +150,7 @@
   "reviewYesterdaysAccomplishments": "راجع إنجازات الأمس",
   "tidyWorkspace": "رتب مساحة عملك لمدة 5 دقائق",
   "createRoutineWithAI": "أنشئ روتيناً بالذكاء الاصطناعي",
-  "yourCustomRoutines": "روتيناتك المخصصة",
+  "yourCustomRoutines": "روتيناتي المخصصة",
   "discoverTemplates": "اكتشف القوالب",
   "discoverTemplatesDesc": "تصفح مكتبتنا من الروتينات التي أعدها الخبراء.",
   "allTemplates": "جميع القوالب",
@@ -331,3 +331,5 @@
   "noSharedRoutines": "لا توجد روتينات مشتركة نشطة",
   "noSharedRoutinesDesc": "اقبل اقتراحًا أو اقترح روتينًا على صديق لبدء تتبع تقدمكما معًا."
 }
+
+    

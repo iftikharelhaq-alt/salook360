@@ -150,7 +150,7 @@
   "reviewYesterdaysAccomplishments": "Review yesterday's accomplishments",
   "tidyWorkspace": "Tidy up your workspace for 5 minutes",
   "createRoutineWithAI": "Create Routine with AI",
-  "yourCustomRoutines": "Your Custom Routines",
+  "yourCustomRoutines": "My Custom Routines",
   "discoverTemplates": "Discover Templates",
   "discoverTemplatesDesc": "Browse our library of expert-curated routines.",
   "allTemplates": "All Templates",
@@ -331,3 +331,5 @@
   "noSharedRoutines": "No Active Shared Routines",
   "noSharedRoutinesDesc": "Accept a proposal or propose a routine to a buddy to start tracking your progress together."
 }
+
+    
