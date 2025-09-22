@@ -12,7 +12,7 @@ import { chat as chatFlow } from "@/ai/flows/chat";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import type { Routine, Message, SharedRoutine, Step } from '@/lib/types';
-import { mockRoutines, mockSharedRoutines, mockTemplates, mockSharedRoutine } from "./mock-data";
+import { mockRoutines, mockSharedRoutines, mockTemplates } from "./mock-data";
 
 const routineSchema = z.object({
   prompt: z.string().min(10, "Please provide a more detailed prompt."),
@@ -148,11 +148,7 @@ export async function proposeRoutineToBuddy(routineData: Omit<Routine, 'id'>, pr
     
     // In a real app, this would be saved to a persistent 'routines' collection.
     // For now, we add it to our in-memory mock data.
-    // We add it to both `mockRoutines` and `mockSharedRoutine` to ensure it can be found.
     mockRoutines.push(newRoutine);
-    if (mockSharedRoutine.id !== newRoutine.id) {
-      mockRoutines.push(mockSharedRoutine)
-    }
 
 
     // Create the shared routine object with a 'pending' status
@@ -187,7 +183,7 @@ export async function declineRoutineProposal(sharedRoutineId: string) {
     if (routine) {
         routine.status = 'declined';
     }
-    revalidatePath('/');
+revalidatePath('/');
 }
 
 export async function updateSharedRoutineProgress(sharedRoutineId: string, userSteps: Omit<Step, 'text' | 'textKey'>[]) {
