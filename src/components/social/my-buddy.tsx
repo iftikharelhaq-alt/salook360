@@ -172,10 +172,18 @@ function CompletedRoutineCard({ sharedRoutine }: { sharedRoutine: SharedRoutineT
 
 export function SharedRoutines() {
     const { t } = useTranslation();
-    const activeRoutines = mockSharedRoutines.filter(r => r.status === 'active' && (r.proposeeId === currentUserId || r.proposerId === currentUserId));
-    const completedRoutines = mockSharedRoutines.filter(r => r.status === 'completed' && (r.proposeeId === currentUserId || r.proposerId === currentUserId));
+    const [routines, setRoutines] = useState(mockSharedRoutines);
 
-    if (activeRoutines.length === 0) {
+    const handleAction = () => {
+        setRoutines([...mockSharedRoutines]);
+    };
+
+    const activeRoutines = routines.filter(r => r.status === 'active' && (r.proposeeId === currentUserId || r.proposerId === currentUserId));
+    const completedRoutines = routines.filter(r => r.status === 'completed' && (r.proposeeId === currentUserId || r.proposerId === currentUserId));
+
+    const pendingForUser = routines.filter(r => r.proposeeId === currentUserId && r.status === 'pending');
+
+    if (activeRoutines.length === 0 && pendingForUser.length === 0) {
         return (
              <div className="text-center py-10 px-4 mt-4 border-2 border-dashed rounded-lg">
                 <Users className="mx-auto h-12 w-12 text-muted-foreground" />
@@ -190,6 +198,14 @@ export function SharedRoutines() {
 
     return (
         <div className="space-y-6">
+            {pendingForUser.length > 0 && (
+                <div>
+                    <h2 className="text-xl font-headline text-primary mb-2">{t('pendingProposals')}</h2>
+                    <div className="space-y-4">
+                        {pendingForUser.map(r => <PendingRoutineCard key={r.id} sharedRoutine={r} onAction={handleAction} />)}
+                    </div>
+                </div>
+            )}
             {activeRoutines.length > 0 && (
                  <div>
                     <h2 className="text-xl font-headline text-primary mb-2">{t('activeRoutines')}</h2>
