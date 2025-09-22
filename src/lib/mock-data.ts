@@ -51,23 +51,6 @@ export const mockTemplates: Routine[] = [
       { id: 't2-5', text: 'Avoid overeating' },
     ],
   },
-  {
-    id: 't3',
-    titleKey: 'quranHabitChallengeTitle',
-    description: 'Build a consistent relationship with the Quran.',
-    pillar: 'Faith',
-    isTemplate: true,
-    creatorId: 'u3',
-    steps: [
-      { id: 't3-1', textKey: 'quranHabitDay1' },
-      { id: 't3-2', textKey: 'quranHabitDay2' },
-      { id: 't3-3', textKey: 'quranHabitDay3' },
-      { id: 't3-4', textKey: 'quranHabitDay4' },
-      { id: 't3-5', textKey: 'quranHabitDay5' },
-      { id: 't3-6', textKey: 'quranHabitDay6' },
-      { id: 't3-7', textKey: 'quranHabitDay7' },
-    ],
-  },
    {
     id: 't4',
     title: 'Digital Detox',
