@@ -4,18 +4,23 @@
 import { useState } from 'react';
 import { Routines } from "@/components/dashboard/routines";
 import { Button } from '@/components/ui/button';
-import type { Routine } from '@/lib/types';
-import { Search, Wand2 } from 'lucide-react';
+import type { Routine, User } from '@/lib/types';
+import { BookCheck, Search, Shield, Wand2 } from 'lucide-react';
 import Link from 'next/link';
 import { Card } from '../ui/card';
-import { mockTemplates } from '@/lib/mock-data';
+import { mockTemplates, mockUsers } from '@/lib/mock-data';
 import { CreateRoutineDialog } from './create-routine-dialog';
 import { useTranslation } from '@/hooks/use-translation';
+import { SharedRoutines } from '../social/my-buddy';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '../ui/sheet';
+
+const currentUserId = 'u5';
 
 export function RoutinesView({ header }: { header: React.ReactNode }) {
     const { t } = useTranslation();
     const [customRoutines, setCustomRoutines] = useState<Routine[]>([]);
     const [isCreateOpen, setCreateOpen] = useState(false);
+    const currentUser = mockUsers.find(u => u.id === currentUserId);
 
     const handleRoutineCreated = (newRoutine: Routine) => {
         setCustomRoutines(prev => [...prev, newRoutine]);
@@ -41,21 +46,19 @@ export function RoutinesView({ header }: { header: React.ReactNode }) {
                     </Button>
                 </CreateRoutineDialog>
                 
-                {customRoutines.length > 0 ? (
+                {customRoutines.length > 0 && (
                     <div className="space-y-4">
                         <h2 className="text-xl font-headline text-primary">{t('yourCustomRoutines')}</h2>
                         {customRoutines.map((routine) => (
                            <Routines key={routine.id} routines={[routine]} pillar={routine.pillar} />
                         ))}
                     </div>
-                ) : (
-                     <div className="text-center py-10 px-4 border-2 border-dashed rounded-lg">
-                        <h3 className="text-lg font-semibold text-foreground">{t('noCustomRoutines')}</h3>
-                        <p className="text-sm text-muted-foreground mt-2">
-                           {t('noCustomRoutinesDesc')}
-                        </p>
-                    </div>
                 )}
+                
+                <div className="space-y-6 pt-6 border-t">
+                     <h2 className="text-2xl font-headline text-primary text-center">{t('sharedRoutines')}</h2>
+                     <SharedRoutines buddies={currentUser?.buddies} />
+                </div>
                 
                 <div className="relative pt-6">
                   <Link href="/discover">

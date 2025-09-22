@@ -8,7 +8,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Button } from "../ui/button";
 import Link from 'next/link';
 import { Checkbox } from '../ui/checkbox';
-import { ArrowRight, Bell, Check, CheckCircle, Flame, Send, Shield, Target, ThumbsUp, Users, X, Clock, XCircle } from "lucide-react";
+import { ArrowRight, Bell, BookCheck, Check, CheckCircle, Flame, Send, Shield, Target, ThumbsUp, Users, X, Clock, XCircle } from "lucide-react";
 import { Progress } from "../ui/progress";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "../ui/carousel";
 import { mockSharedRoutine, mockRoutines, mockUsers, mockSharedRoutines } from "@/lib/mock-data";
@@ -19,6 +19,7 @@ import { ScrollArea } from '../ui/scroll-area';
 import { acceptRoutineProposal, declineRoutineProposal, updateSharedRoutineProgress } from '@/lib/actions';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '../ui/badge';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '../ui/sheet';
 
 const currentUserId = 'u5';
 
@@ -156,7 +157,7 @@ function ActiveRoutineCard({ sharedRoutine }: { sharedRoutine: SharedRoutineType
                  <div className="space-y-3">
                     <div>
                         <div className="flex justify-between items-center mb-1 text-sm font-medium">
-                            <span className="text-muted-foreground">{t('buddysProgress', { name: buddy.name })}</span>
+                            <span className="text-muted-foreground">{t('buddysProgress', {name: buddy.name})}</span>
                             <span className="text-primary">{Math.round(buddyProgress)}%</span>
                         </div>
                         <Progress value={buddyProgress} className="h-2" />
@@ -221,7 +222,15 @@ export function SharedRoutines({ buddies }: { buddies?: User[] }) {
     }
 
      if (!buddies || buddies.length === 0) {
-        return null;
+        return (
+             <div className="text-center py-10 px-4 mt-4 border-2 border-dashed rounded-lg">
+                <Shield className="mx-auto h-12 w-12 text-muted-foreground" />
+                <h3 className="mt-4 text-lg font-semibold text-foreground">{t('noSharedRoutines')}</h3>
+                <p className="text-sm text-muted-foreground mt-2">
+                    {t('noSharedRoutinesDesc')}
+                </p>
+            </div>
+        );
     }
 
     const pendingRoutines = routines.filter(r => r.proposeeId === currentUserId && r.status === 'pending');
@@ -258,13 +267,25 @@ export function SharedRoutines({ buddies }: { buddies?: User[] }) {
                 </div>
             )}
             
-            {completedRoutines.length > 0 && (
-                 <div>
-                    <h2 className="text-xl font-headline text-muted-foreground mb-2">{t('completedRoutines')}</h2>
-                    <div className="space-y-4">
-                        {completedRoutines.map(r => <CompletedRoutineCard key={r.id} sharedRoutine={r} />)}
-                    </div>
-                </div>
+            {(completedRoutines.length > 0) && (
+                 <Sheet>
+                    <SheetTrigger asChild>
+                        <Button variant="outline" className="w-full">
+                            <BookCheck className="mr-2" />
+                            {t('completedRoutines')}
+                        </Button>
+                    </SheetTrigger>
+                    <SheetContent>
+                        <SheetHeader>
+                            <SheetTitle className="font-headline text-primary text-2xl">{t('completedRoutines')}</SheetTitle>
+                        </SheetHeader>
+                        <ScrollArea className="h-[calc(100vh-80px)] -mx-6 px-6">
+                            <div className="space-y-4 pt-4">
+                                {completedRoutines.map(r => <CompletedRoutineCard key={r.id} sharedRoutine={r} />)}
+                            </div>
+                        </ScrollArea>
+                    </SheetContent>
+                </Sheet>
             )}
 
             {pendingRoutines.length === 0 && activeRoutines.length === 0 && sentProposals.length === 0 && (

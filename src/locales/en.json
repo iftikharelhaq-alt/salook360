@@ -325,5 +325,8 @@
   "sentProposals": "Sent Proposals",
   "proposedTo": "Proposed to {name}",
   "pending": "Pending",
-  "declined": "Declined"
+  "declined": "Declined",
+  "sharedRoutines": "Shared Routines",
+  "manageConnections": "Manage Connections",
+  "manageConnectionsDesc": "View your buddies and manage pending requests."
 }

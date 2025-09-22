@@ -155,6 +155,7 @@
   "noCustomRoutinesDesc": "AI کے ساتھ اپنا پہلا ذاتی معمول بنانے کے لیے اوپر والے بٹن پر کلک کریں۔",
   "discoverTemplates": "ٹیمپلیٹس دریافت کریں",
   "discoverTemplatesDesc": "ماہرین کے تیار کردہ معمولات کی ہماری لائبریری کو براؤز کریں۔",
+  "allChallenges": "تمام چیلنجز",
   "allTemplates": "تمام ٹیمپلیٹس",
   "createdBy": "تخلیق کار",
   "createRoutineTitle": "نیا معمول بنائیں",
@@ -276,7 +277,6 @@
   "bookClubChallengeDesc": "دوست یا خاندان کے رکن کے ساتھ ایک بک کلب شروع کریں۔",
   "cleanupChallengeTitle": "کمیونٹی کی صفائی",
   "cleanupChallengeDesc": "مقامی صفائی مہم کا اہتمام کریں یا اس میں شامل ہوں۔",
-  "allChallenges": "تمام چیلنجز",
   "templateDetails": "ٹیمپلیٹ کی تفصیلات",
   "stepsInThisRoutine": "اس معمول میں شامل اقدامات:",
   "addToMyRoutines": "میرے معمولات میں شامل کریں",
@@ -323,7 +323,10 @@
   "quranHabitDay7": "جو کچھ آپ نے سیکھا ہے اسے دوست یا خاندان کے رکن کے ساتھ شیئر کریں",
   "waterGlass": "گلاس",
   "sentProposals": "بھیجی گئی تجاویز",
-  "proposedTo": "{name} کو تجویز کیا گیا",
+  "proposedTo": "کو تجویز کیا گیا {name}",
   "pending": "زیر التواء",
-  "declined": "مسترد کر دیا گیا"
+  "declined": "مسترد کر دیا گیا",
+  "sharedRoutines": "مشترکہ معمولات",
+  "manageConnections": "رابطوں کا نظم کریں",
+  "manageConnectionsDesc": "اپنے دوستوں کو دیکھیں اور زیر التواء درخواستوں کا نظم کریں۔"
 }

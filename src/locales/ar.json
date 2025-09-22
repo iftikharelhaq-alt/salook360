@@ -325,5 +325,8 @@
   "sentProposals": "الاقتراحات المرسلة",
   "proposedTo": "مقترح إلى {name}",
   "pending": "قيد الانتظار",
-  "declined": "مرفوض"
+  "declined": "مرفوض",
+  "sharedRoutines": "الروتينات المشتركة",
+  "manageConnections": "إدارة الاتصالات",
+  "manageConnectionsDesc": "عرض رفاقك وإدارة الطلبات المعلقة."
 }
