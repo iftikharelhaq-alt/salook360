@@ -185,7 +185,7 @@
   "adhkarAndSupplications": "اذکار اور دعائیں",
   "adhkarComingSoonDesc": "صبح، شام اور بعد از نماز کی یاد کے لیے ایک وقف جگہ تیار کی جا رہی ہے۔ دیکھتے رہنا!",
   "aiChatComingSoonTitle": "ترقی کا مستقبل جلد آرہا ہے",
-  "aiChatComingSoonDesc": "ہمارا انقلابی AI لائف کوچ آپ کو آپ کے سفر پر بے مثال رہنمائی فراہم کرنے کے لیے ٹھیک کیا جا रहा ہے۔ عادات بنانے کے ایک ہوشیار طریقے کے لیے تیار ہو جائیں۔",
+  "aiChatComingSoonDesc": "ہمارا انقلابی AI لائف کوچ آپ کو آپ کے سفر پر بے مثال رہنمائی فراہم کرنے کے لیے ٹھیک کیا جا رہا ہے۔ عادات بنانے کے ایک ہوشیار طریقے کے لیے تیار ہو جائیں۔",
   "whatToExpect": "کیا توقع کی جائے؟",
   "personalizedCoaching": "ذاتی نوعیت کی کوچنگ",
   "personalizedCoachingDesc": "ایمان، تندرستی، اور توجہ پر صرف آپ کے لیے تیار کردہ رہنمائی حاصل کریں۔",
@@ -286,5 +286,20 @@
   "routineAddedToastTitle": "معمول شامل ہو گیا!",
   "routineAddedToastDesc": "\"{title}\" آپ کے معمولات میں شامل کر دیا گیا ہے۔",
   "sharedToCommunityToastTitle": "کمیونٹی کے ساتھ شیئر کیا گیا!",
-  "sharedToCommunityToastDesc": "آپ نے \"{title}\" کو کمیونٹی کے ساتھ شیئر کیا ہے۔"
+  "sharedToCommunityToastDesc": "آپ نے \"{title}\" کو کمیونٹی کے ساتھ شیئر کیا ہے۔",
+  "noPillarRoutines": "ابھی تک کوئی {pillar} معمولات نہیں ہیں۔",
+  "noPillarRoutinesDesc": "نیا معمول بنانے کے لیے 'میرے معمولات' ٹیب کا استعمال کریں۔",
+  "stepsCompleted": "{total} میں سے {completed} اقدامات مکمل ہوئے",
+  "buddysProgress": "{name} کی پیش رفت",
+  "quranHabitChallengeTitle": "7 دن کا قرآن کی عادت کا چیلنج",
+  "quranHabitDay1": "دن 1: سورۃ الفاتحہ ترجمہ کے ساتھ پڑھیں",
+  "quranHabitDay2": "دن 2: سورۃ البقرہ کی پہلی 5 آیات پڑھیں",
+  "quranHabitDay3": "دن 3: اپنی پسند کے کسی پارے سے ایک صفحہ پڑھیں",
+  "quranHabitDay4": "دن 4: ایک مختصر قرآنی تلاوت سنیں",
+  "quranHabitDay5": "دن 5: ایک ایسی آیت پر غور کریں جو آپ کو متاثر کر گئی",
+  "quranHabitDay6": "دن 6: قرآن سے ایک نیا عربی لفظ کا معنی سیکھیں",
+  "quranHabitDay7": "جو کچھ آپ نے سیکھا ہے اسے دوست یا خاندان کے رکن کے ساتھ شیئر کریں",
+  "tasksCompleted": "{total} میں سے {completed} کام"
 }
+
+    

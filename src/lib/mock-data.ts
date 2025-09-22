@@ -1,5 +1,4 @@
 
-
 import type { Routine, Post, User, Pillar, Challenge, ChallengeCategory, BuddyRequest } from './types';
 import { HandHeart, Smile, BookOpen, Users, Droplets, Bird, Briefcase } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -302,16 +301,16 @@ export const mockBuddyRequests: BuddyRequest[] = [
 
 export const mockSharedRoutine: Routine = {
     id: 'sr1',
-    title: '7-Day Quran Habit',
+    titleKey: 'quranHabitChallengeTitle',
     pillar: 'Faith',
     creatorId: 'u3',
     steps: [
-      { id: 'sr1-1', text: 'Day 1: Read Surah Al-Fatihah with translation', completed: true },
-      { id: 'sr1-2', text: 'Day 2: Read first 5 verses of Surah Al-Baqarah', completed: true },
-      { id: 'sr1-3', text: 'Read a page from a Juz you enjoy', completed: true },
-      { id: 'sr1-4', text: 'Listen to a short Quran recitation', completed: false },
-      { id: 'sr1-5', text: 'Reflect on one verse that stood out to you', completed: false },
-      { id: 'sr1-6', text: 'Learn the meaning of a new Arabic word from the Quran', completed: false },
-      { id: 'sr1-7', text: 'Share what you learned with a friend or family member', completed: false },
+      { id: 'sr1-1', textKey: 'quranHabitDay1', completed: true },
+      { id: 'sr1-2', textKey: 'quranHabitDay2', completed: true },
+      { id: 'sr1-3', textKey: 'quranHabitDay3', completed: true },
+      { id: 'sr1-4', textKey: 'quranHabitDay4', completed: false },
+      { id: 'sr1-5', textKey: 'quranHabitDay5', completed: false },
+      { id: 'sr1-6', textKey: 'quranHabitDay6', completed: false },
+      { id: 'sr1-7', textKey: 'quranHabitDay7', completed: false },
     ],
 }

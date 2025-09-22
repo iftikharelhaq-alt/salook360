@@ -95,7 +95,7 @@ export function RoutineCard({ routine: initialRoutine, isNew = false }: { routin
                 </ul>
             </CardContent>
             <CardFooter className="flex-col items-start gap-2">
-                <div className="text-xs text-muted-foreground">{completedSteps} of {totalSteps} completed</div>
+                <div className="text-xs text-muted-foreground">{t('stepsCompleted', { completed: completedSteps, total: totalSteps })}</div>
                 <Progress value={progress} className="h-2" />
             </CardFooter>
         </Card>

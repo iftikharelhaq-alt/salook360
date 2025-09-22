@@ -134,7 +134,7 @@
   "tahajjud": "تهجد (اختیاری)",
   "waterIntake": "شرب الماء",
   "waterIntakeDesc": "اضغط على قطرة لكل كوب ماء تشربه.",
-  "waterIntakeCompleted": "تم إكمال {completed} من {total} أكواب",
+  "waterIntakeCompleted": "{completed} من {total} أكواب مكتملة",
   "dailyStepsGoal": "هدف الخطوات اليومي",
   "morningWalk": "مشي صباحي (15 دقيقة)",
   "lunchBreakWalk": "مشي في استراحة الغداء (10 دقائق)",
@@ -286,5 +286,18 @@
   "routineAddedToastTitle": "تمت إضافة الروتين!",
   "routineAddedToastDesc": "تمت إضافة \"{title}\" إلى روتيناتك.",
   "sharedToCommunityToastTitle": "تمت المشاركة مع المجتمع!",
-  "sharedToCommunityToastDesc": "لقد شاركت \"{title}\" مع المجتمع."
+  "sharedToCommunityToastDesc": "لقد شاركت \"{title}\" مع المجتمع.",
+  "noPillarRoutines": "لا توجد روتينات {pillar} بعد.",
+  "noPillarRoutinesDesc": "استخدم علامة التبويب 'روتيناتي' لإنشاء روتين جديد.",
+  "stepsCompleted": "{completed} من {total} خطوات مكتملة",
+  "buddysProgress": "تقدم {name}",
+  "quranHabitChallengeTitle": "تحدي القرآن لمدة 7 أيام",
+  "quranHabitDay1": "اليوم 1: قراءة سورة الفاتحة مع الترجمة",
+  "quranHabitDay2": "اليوم 2: قراءة أول 5 آيات من سورة البقرة",
+  "quranHabitDay3": "اليوم 3: قراءة صفحة من جزء تستمتع به",
+  "quranHabitDay4": "اليوم 4: الاستماع إلى تلاوة قصيرة للقرآن",
+  "quranHabitDay5": "اليوم 5: التأمل في آية واحدة لفتت انتباهك",
+  "quranHabitDay6": "اليوم 6: تعلم معنى كلمة عربية جديدة من القرآن",
+  "quranHabitDay7": "اليوم 7: مشاركة ما تعلمته مع صديق أو فرد من العائلة",
+  "tasksCompleted": "{completed}/{total} مهام"
 }

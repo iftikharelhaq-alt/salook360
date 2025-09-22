@@ -286,5 +286,18 @@
   "routineAddedToastTitle": "Routine Added!",
   "routineAddedToastDesc": "\"{title}\" has been added to your routines.",
   "sharedToCommunityToastTitle": "Shared to Community!",
-  "sharedToCommunityToastDesc": "You've shared \"{title}\" with the community."
+  "sharedToCommunityToastDesc": "You've shared \"{title}\" with the community.",
+  "noPillarRoutines": "No {pillar} routines yet.",
+  "noPillarRoutinesDesc": "Use the 'My Routines' tab to create a new routine.",
+  "stepsCompleted": "{completed} of {total} steps completed",
+  "buddysProgress": "{name}'s Progress",
+  "quranHabitChallengeTitle": "7-Day Quran Habit",
+  "quranHabitDay1": "Day 1: Read Surah Al-Fatihah with translation",
+  "quranHabitDay2": "Day 2: Read first 5 verses of Surah Al-Baqarah",
+  "quranHabitDay3": "Day 3: Read a page from a Juz you enjoy",
+  "quranHabitDay4": "Day 4: Listen to a short Quran recitation",
+  "quranHabitDay5": "Day 5: Reflect on one verse that stood out to you",
+  "quranHabitDay6": "Day 6: Learn the meaning of a new Arabic word from the Quran",
+  "quranHabitDay7": "Day 7: Share what you learned with a friend or family member",
+  "tasksCompleted": "{completed}/{total} tasks"
 }

@@ -22,6 +22,8 @@ function SharedRoutineProgressCard({ buddy, routine: initialRoutine }: { buddy: 
     const [routine, setRoutine] = useState(initialRoutine);
     const [userProgress, setUserProgress] = useState(0);
 
+    const routineTitle = routine.titleKey ? t(routine.titleKey) : routine.title;
+
     const handleStepToggle = (stepId: string) => {
         const newSteps = routine.steps.map(s => s.id === stepId ? {...s, completed: !s.completed} : s);
         const newCompletedCount = newSteps.filter(s => s.completed).length;
@@ -35,14 +37,14 @@ function SharedRoutineProgressCard({ buddy, routine: initialRoutine }: { buddy: 
     return (
         <Card className="overflow-hidden shadow-lg border-primary/10 transform hover:shadow-xl transition-shadow duration-300 w-full">
             <CardHeader className="p-4">
-                 <CardTitle className="font-headline text-lg">{routine.title}</CardTitle>
+                 <CardTitle className="font-headline text-lg">{routineTitle}</CardTitle>
                  <CardDescription>{t('sharedWith')} {buddy.name}</CardDescription>
             </CardHeader>
             <CardContent className="p-4 space-y-4">
                  <div className="space-y-3">
                     <div>
                         <div className="flex justify-between items-center mb-1 text-sm font-medium">
-                            <span className="text-muted-foreground">{buddy.name}'s {t('progress')}</span>
+                            <span className="text-muted-foreground">{t('buddysProgress', { name: buddy.name })}</span>
                             <span className="text-primary">{Math.round(buddyProgressPercentage)}%</span>
                         </div>
                         <Progress value={buddyProgressPercentage} className="h-2" />
@@ -60,7 +62,7 @@ function SharedRoutineProgressCard({ buddy, routine: initialRoutine }: { buddy: 
                      {routine.steps.map((step) => (
                         <div key={step.id} className="flex items-center gap-3">
                             <Checkbox id={`user-${step.id}`} onCheckedChange={() => handleStepToggle(step.id)} />
-                            <label htmlFor={`user-${step.id}`} className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">{step.text}</label>
+                            <label htmlFor={`user-${step.id}`} className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">{step.textKey ? t(step.textKey) : step.text}</label>
                         </div>
                     ))}
                 </div>

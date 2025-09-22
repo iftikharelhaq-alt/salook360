@@ -150,7 +150,7 @@ export default function AnalyticsPage() {
                             <div className="flex-1 flex items-center gap-2">
                                 <Progress value={(item.tasks / item.total) * 100} className="h-3" />
                             </div>
-                             <span className="text-sm font-medium text-muted-foreground">{item.tasks}/{item.total}</span>
+                             <span className="text-sm font-medium text-muted-foreground">{t('tasksCompleted', { completed: item.tasks, total: item.total })}</span>
                         </div>
                     ))}
                 </CardContent>
