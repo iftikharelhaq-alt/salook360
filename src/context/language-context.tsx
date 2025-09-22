@@ -6,12 +6,14 @@ import enTranslations from '@/locales/en.json';
 
 type Language = 'en' | 'ar' | 'ur';
 type Translations = Record<string, string>;
+type InterpolationValues = Record<string, string | number>;
+
 
 interface LanguageContextType {
   language: Language;
   translations: Translations;
   setLanguage: (language: Language) => void;
-  t: (key: string) => string;
+  t: (key: string, values?: InterpolationValues) => string;
 }
 
 export const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -53,8 +55,14 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     setLanguageState(lang);
   }, [language]);
 
-  const t = useCallback((key: string): string => {
-    return translations[key] || enTranslations[key] || key;
+  const t = useCallback((key: string, values?: InterpolationValues): string => {
+    const template = translations[key] || enTranslations[key] || key;
+    if (!values) {
+        return template;
+    }
+    return template.replace(/\{(\w+)\}/g, (placeholder, placeholderKey) => {
+        return String(values[placeholderKey] !== undefined ? values[placeholderKey] : placeholder);
+    });
   }, [translations]);
 
   const value = {
