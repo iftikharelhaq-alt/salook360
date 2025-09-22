@@ -328,5 +328,7 @@
   "stepsCompleted": "{completed} of {total} steps completed",
   "tasksCompleted": "{completed}/{total} tasks",
   "noSentProposals": "No Sent Proposals",
-  "noSentProposalsDesc": "Propose a routine to a buddy to get started!"
+  "noSentProposalsDesc": "Propose a routine to a buddy to get started!",
+  "noPendingProposals": "No Pending Proposals",
+  "noPendingProposalsDesc": "Routine proposals from your buddies will appear here."
 }

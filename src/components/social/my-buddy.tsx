@@ -172,17 +172,10 @@ function CompletedRoutineCard({ sharedRoutine }: { sharedRoutine: SharedRoutineT
 
 export function SharedRoutines() {
     const { t } = useTranslation();
-    const [routines, setRoutines] = useState(mockSharedRoutines);
+    const activeRoutines = mockSharedRoutines.filter(r => r.status === 'active' && (r.proposeeId === currentUserId || r.proposerId === currentUserId));
+    const completedRoutines = mockSharedRoutines.filter(r => r.status === 'completed' && (r.proposeeId === currentUserId || r.proposerId === currentUserId));
 
-    const handleAction = () => {
-        setRoutines([...mockSharedRoutines]);
-    }
-
-    const pendingRoutines = routines.filter(r => r.proposeeId === currentUserId && r.status === 'pending');
-    const activeRoutines = routines.filter(r => r.status === 'active' && (r.proposeeId === currentUserId || r.proposerId === currentUserId));
-    const completedRoutines = routines.filter(r => r.status === 'completed' && (r.proposeeId === currentUserId || r.proposerId === currentUserId));
-
-    if (pendingRoutines.length === 0 && activeRoutines.length === 0) {
+    if (activeRoutines.length === 0) {
         return (
              <div className="text-center py-10 px-4 mt-4 border-2 border-dashed rounded-lg">
                 <Users className="mx-auto h-12 w-12 text-muted-foreground" />
@@ -197,15 +190,6 @@ export function SharedRoutines() {
 
     return (
         <div className="space-y-6">
-            {pendingRoutines.length > 0 && (
-                <div>
-                    <h2 className="text-xl font-headline text-primary mb-2">{t('pendingProposals')}</h2>
-                    <div className="space-y-4">
-                        {pendingRoutines.map(r => <PendingRoutineCard key={r.id} sharedRoutine={r} onAction={handleAction} />)}
-                    </div>
-                </div>
-            )}
-            
             {activeRoutines.length > 0 && (
                  <div>
                     <h2 className="text-xl font-headline text-primary mb-2">{t('activeRoutines')}</h2>
@@ -214,7 +198,6 @@ export function SharedRoutines() {
                     </div>
                 </div>
             )}
-
             
             {(completedRoutines.length > 0) && (
                  <Sheet>
@@ -345,4 +328,35 @@ function SentProposalCard({ sharedRoutine }: { sharedRoutine: SharedRoutineType 
     )
 }
     
+export function PendingProposals() {
+    const { t } = useTranslation();
+    const [routines, setRoutines] = useState(mockSharedRoutines);
 
+    const handleAction = () => {
+        // This is a dummy function to trigger re-render in a real app.
+        // For now, we'll just re-filter the initial mock data.
+        setRoutines([...mockSharedRoutines]);
+    }
+
+    const pendingRoutines = routines.filter(r => r.proposeeId === currentUserId && r.status === 'pending');
+
+     if (pendingRoutines.length === 0) {
+        return (
+             <div className="text-center py-10 px-4 mt-4">
+                <Users className="mx-auto h-12 w-12 text-muted-foreground" />
+                <h3 className="mt-4 text-lg font-semibold text-foreground">{t('noPendingProposals')}</h3>
+                <p className="text-sm text-muted-foreground mt-2">
+                    {t('noPendingProposalsDesc')}
+                </p>
+            </div>
+        );
+    }
+    
+    return (
+         <ScrollArea className="h-[calc(100vh-80px)]">
+            <div className="space-y-4 p-4">
+                {pendingRoutines.map(r => <PendingRoutineCard key={r.id} sharedRoutine={r} onAction={handleAction} />)}
+            </div>
+        </ScrollArea>
+    )
+}

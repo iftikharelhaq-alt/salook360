@@ -328,5 +328,7 @@
   "stepsCompleted": "{completed} من {total} خطوات مكتملة",
   "tasksCompleted": "{completed}/{total} مهام",
   "noSentProposals": "لا توجد اقتراحات مرسلة",
-  "noSentProposalsDesc": "اقترح روتيناً على صديق للبدء!"
+  "noSentProposalsDesc": "اقترح روتيناً على صديق للبدء!",
+  "noPendingProposals": "لا توجد اقتراحات معلقة",
+  "noPendingProposalsDesc": "ستظهر هنا اقتراحات الروتين من أصدقائك."
 }

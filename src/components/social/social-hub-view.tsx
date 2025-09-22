@@ -1,17 +1,17 @@
 
 'use client';
 
-import { mockFeed, challengeCategories, mockBuddyRequests, mockUsers } from "@/lib/mock-data";
+import { mockFeed, challengeCategories, mockBuddyRequests, mockUsers, mockSharedRoutines } from "@/lib/mock-data";
 import { PostCard } from "./post-card";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card";
 import { Textarea } from "../ui/textarea";
 import { Button } from "../ui/button";
-import { Send, Users, Shield, Trophy, PlusCircle, UserCheck, UserPlus, Wand2 } from "lucide-react";
+import { Send, Users, Shield, Trophy, PlusCircle, UserCheck, UserPlus, Wand2, Mail } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Link from "next/link";
 import { CreateChallengeDialog } from "../challenges/create-challenge-dialog";
 import { BuddyRequests } from "./buddy-requests";
-import { MyBuddies, SentProposals } from "./my-buddy";
+import { MyBuddies, SentProposals, PendingProposals } from "./my-buddy";
 import { useTranslation } from "@/hooks/use-translation";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "../ui/sheet";
 import { Badge } from "../ui/badge";
@@ -25,6 +25,7 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
   const [isProposeOpen, setProposeOpen] = useState(false);
   const currentUser = mockUsers.find(u => u.id === currentUserId);
   const pendingRequestsCount = mockBuddyRequests.filter(r => r.status === 'pending').length;
+  const pendingProposalsCount = mockSharedRoutines.filter(r => r.proposeeId === currentUserId && r.status === 'pending').length;
 
   const handleRoutineProposed = () => {
     // In a real app, this would re-fetch data. For now, we just close the dialog.
@@ -135,6 +136,25 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
                             <SentProposals />
                         </SheetContent>
                     </Sheet>
+                    
+                    <Sheet>
+                        <SheetTrigger asChild>
+                            <Button variant="outline" className="w-full relative">
+                                {pendingProposalsCount > 0 && (
+                                    <Badge className="absolute top-0 right-0 -mt-2 -mr-2">{pendingProposalsCount}</Badge>
+                                )}
+                                <Mail className="mr-2" />
+                                {t('pendingProposals')}
+                            </Button>
+                        </SheetTrigger>
+                        <SheetContent>
+                            <SheetHeader>
+                                <SheetTitle className="font-headline text-primary text-2xl">{t('pendingProposals')}</SheetTitle>
+                            </SheetHeader>
+                            <PendingProposals />
+                        </SheetContent>
+                    </Sheet>
+
                 </div>
             </TabsContent>
             <TabsContent value="challenges" className="flex-1">

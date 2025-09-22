@@ -328,5 +328,7 @@
   "stepsCompleted": "{total} میں سے {completed} اقدامات مکمل ہوئے",
   "tasksCompleted": "{completed}/{total} کام",
   "noSentProposals": "کوئی بھیجی گئی تجاویز نہیں ہیں",
-  "noSentProposalsDesc": "شروع کرنے کے لیے کسی دوست کو روٹین تجویز کریں!"
+  "noSentProposalsDesc": "شروع کرنے کے لیے کسی دوست کو روٹین تجویز کریں!",
+  "noPendingProposals": "کوئی زیر التواء تجاویز نہیں ہیں",
+  "noPendingProposalsDesc": "آپ کے دوستوں سے روٹین کی تجاویز یہاں ظاہر ہوں گی۔"
 }
