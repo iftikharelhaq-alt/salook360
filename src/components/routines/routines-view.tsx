@@ -55,11 +55,6 @@ export function RoutinesView({ header }: { header: React.ReactNode }) {
                         </div>
                     </div>
                 )}
-
-                 <div className="space-y-6 pt-6 border-t">
-                     <h2 className="text-2xl font-headline text-primary text-center">{t('sharedRoutines')}</h2>
-                     <SharedRoutines />
-                </div>
                 
                 <div className="relative pt-6">
                   <Link href="/discover">
