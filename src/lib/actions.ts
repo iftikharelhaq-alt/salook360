@@ -183,9 +183,9 @@ export async function acceptRoutineProposal(sharedRoutineId: string) {
 }
 
 export async function declineRoutineProposal(sharedRoutineId: string) {
-    const index = mockSharedRoutines.findIndex(r => r.id === sharedRoutineId);
-    if (index > -1) {
-        mockSharedRoutines.splice(index, 1);
+    const routine = mockSharedRoutines.find(r => r.id === sharedRoutineId);
+    if (routine) {
+        routine.status = 'declined';
     }
     revalidatePath('/');
 }

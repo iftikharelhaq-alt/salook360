@@ -8,7 +8,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Button } from "../ui/button";
 import Link from 'next/link';
 import { Checkbox } from '../ui/checkbox';
-import { ArrowRight, Bell, Check, CheckCircle, Flame, Send, Shield, Target, ThumbsUp, Users, X } from "lucide-react";
+import { ArrowRight, Bell, Check, CheckCircle, Flame, Send, Shield, Target, ThumbsUp, Users, X, Clock, XCircle } from "lucide-react";
 import { Progress } from "../ui/progress";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "../ui/carousel";
 import { mockSharedRoutine, mockRoutines, mockUsers, mockSharedRoutines } from "@/lib/mock-data";
@@ -42,7 +42,7 @@ function PendingRoutineCard({ sharedRoutine, onAction }: { sharedRoutine: Shared
 
     const handleAccept = async () => {
         await acceptRoutineProposal(sharedRoutine.id);
-        toast({ title: t('proposalAccepted'), description: t('proposalAcceptedDesc', { routine: routineTitle, name: proposer.name }) });
+        toast({ title: t('proposalAccepted'), description: t('proposalAcceptedDesc', { routine: routineTitle || '', name: proposer.name }) });
         onAction();
     }
     
@@ -64,6 +64,48 @@ function PendingRoutineCard({ sharedRoutine, onAction }: { sharedRoutine: Shared
             <CardFooter className="flex gap-2">
                 <Button className="w-full" onClick={handleAccept}><Check className="mr-2 h-4 w-4" /> {t('accept')}</Button>
                 <Button variant="ghost" className="w-full" onClick={handleDecline}><X className="mr-2 h-4 w-4" /> {t('decline')}</Button>
+            </CardFooter>
+        </Card>
+    )
+}
+
+function SentProposalCard({ sharedRoutine }: { sharedRoutine: SharedRoutineType }) {
+    const { t } = useTranslation();
+    const routine = mockRoutines.concat(mockSharedRoutine).find(r => r.id === sharedRoutine.routineId);
+    const proposee = mockUsers.find(u => u.id === sharedRoutine.proposeeId);
+
+    if (!routine || !proposee) return null;
+
+    const routineTitle = routine.titleKey ? t(routine.titleKey) : routine.title;
+
+    const statusMap = {
+        pending: {
+            text: 'pending',
+            icon: Clock,
+            className: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400',
+        },
+        declined: {
+            text: 'declined',
+            icon: XCircle,
+            className: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400',
+        },
+    }
+
+    const statusInfo = statusMap[sharedRoutine.status as keyof typeof statusMap];
+
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle className="font-headline text-lg">{routineTitle}</CardTitle>
+                <CardDescription>{t('proposedTo', { name: proposee.name })}</CardDescription>
+            </CardHeader>
+            <CardFooter className="flex justify-end">
+                {statusInfo && (
+                    <Badge variant="outline" className={`gap-2 ${statusInfo.className}`}>
+                        <statusInfo.icon className="h-4 w-4" />
+                        {t(statusInfo.text)}
+                    </Badge>
+                )}
             </CardFooter>
         </Card>
     )
@@ -170,8 +212,6 @@ export function SharedRoutines({ buddies }: { buddies?: User[] }) {
     const [routines, setRoutines] = useState(mockSharedRoutines);
 
     const handleAction = () => {
-        // This is a dummy function to trigger a re-render.
-        // In a real app, you would fetch the latest state from your server.
         setRoutines([...mockSharedRoutines]);
     }
 
@@ -180,6 +220,7 @@ export function SharedRoutines({ buddies }: { buddies?: User[] }) {
     }
 
     const pendingRoutines = routines.filter(r => r.proposeeId === currentUserId && r.status === 'pending');
+    const sentProposals = routines.filter(r => r.proposerId === currentUserId && (r.status === 'pending' || r.status === 'declined'));
     const activeRoutines = routines.filter(r => r.status === 'active' && (r.proposeeId === currentUserId || r.proposerId === currentUserId));
     const completedRoutines = routines.filter(r => r.status === 'completed' && (r.proposeeId === currentUserId || r.proposerId === currentUserId));
 
@@ -202,6 +243,15 @@ export function SharedRoutines({ buddies }: { buddies?: User[] }) {
                     </div>
                 </div>
             )}
+
+            {sentProposals.length > 0 && (
+                 <div>
+                    <h2 className="text-xl font-headline text-primary mb-2">{t('sentProposals')}</h2>
+                    <div className="space-y-4">
+                        {sentProposals.map(r => <SentProposalCard key={r.id} sharedRoutine={r} />)}
+                    </div>
+                </div>
+            )}
             
             {completedRoutines.length > 0 && (
                  <div>
@@ -212,7 +262,7 @@ export function SharedRoutines({ buddies }: { buddies?: User[] }) {
                 </div>
             )}
 
-            {pendingRoutines.length === 0 && activeRoutines.length === 0 && (
+            {pendingRoutines.length === 0 && activeRoutines.length === 0 && sentProposals.length === 0 && (
                  <div className="text-center py-10 px-4 mt-4 border-2 border-dashed rounded-lg">
                     <Shield className="mx-auto h-12 w-12 text-muted-foreground" />
                     <h3 className="mt-4 text-lg font-semibold text-foreground">{t('noSharedRoutines')}</h3>

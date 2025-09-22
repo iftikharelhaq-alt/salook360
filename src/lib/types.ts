@@ -78,7 +78,7 @@ export type SharedRoutine = {
     routineId: string;
     proposerId: string;
     proposeeId: string;
-    status: 'pending' | 'active' | 'completed';
+    status: 'pending' | 'active' | 'completed' | 'declined';
     progress: {
         [userId: string]: Omit<Step, 'text' | 'textKey'>[];
     };

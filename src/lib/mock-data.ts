@@ -15,6 +15,7 @@ export const mockUsers: User[] = [
       buddies: [
         { id: 'u2', name: 'Bilal Khan', avatarUrl: 'https://picsum.photos/seed/avatar2/100/100' },
         { id: 'u1', name: 'Aisha Ahmed', avatarUrl: 'https://picsum.photos/seed/avatar1/100/100' },
+         { id: 'u4', name: 'Yusuf Ali', avatarUrl: 'https://picsum.photos/seed/avatar4/100/100' },
       ]
     },
 ];
@@ -52,19 +53,19 @@ export const mockTemplates: Routine[] = [
   },
   {
     id: 't3',
-    title: '7-Day Quran Habit',
+    titleKey: 'quranHabitChallengeTitle',
     description: 'Build a consistent relationship with the Quran.',
     pillar: 'Faith',
     isTemplate: true,
     creatorId: 'u3',
     steps: [
-      { id: 't3-1', text: 'Day 1: Read Surah Al-Fatihah with translation' },
-      { id: 't3-2', text: 'Day 2: Read first 5 verses of Surah Al-Baqarah' },
-      { id: 't3-3', text: 'Read a page from a Juz you enjoy' },
-      { id: 't3-4', text: 'Listen to a short Quran recitation' },
-      { id: 't3-5', text: 'Reflect on one verse that stood out to you' },
-      { id: 't3-6', text: 'Learn the meaning of a new Arabic word from the Quran' },
-      { id: 't3-7', text: 'Share what you learned with a friend or family member' },
+      { id: 't3-1', textKey: 'quranHabitDay1' },
+      { id: 't3-2', textKey: 'quranHabitDay2' },
+      { id: 't3-3', textKey: 'quranHabitDay3' },
+      { id: 't3-4', textKey: 'quranHabitDay4' },
+      { id: 't3-5', textKey: 'quranHabitDay5' },
+      { id: 't3-6', textKey: 'quranHabitDay6' },
+      { id: 't3-7', textKey: 'quranHabitDay7' },
     ],
   },
    {
@@ -106,14 +107,14 @@ export const mockRoutines: Routine[] = [
     titleKey: 'waterIntake',
     pillar: 'Fitness',
     steps: [
-      { id: '4-1', text: 'Glass 1' },
-      { id: '4-2', text: 'Glass 2' },
-      { id: '4-3', text: 'Glass 3' },
-      { id: '4-4', text: 'Glass 4' },
-      { id: '4-5', text: 'Glass 5' },
-      { id: '4-6', text: 'Glass 6' },
-      { id: '4-7', text: 'Glass 7' },
-      { id: '4-8', text: 'Glass 8' },
+      { id: '4-1', textKey: 'waterGlass' },
+      { id: '4-2', textKey: 'waterGlass' },
+      { id: '4-3', textKey: 'waterGlass' },
+      { id: '4-4', textKey: 'waterGlass' },
+      { id: '4-5', textKey: 'waterGlass' },
+      { id: '4-6', textKey: 'waterGlass' },
+      { id: '4-7', textKey: 'waterGlass' },
+      { id: '4-8', textKey: 'waterGlass' },
     ]
   },
   {
@@ -292,11 +293,6 @@ export const mockBuddyRequests: BuddyRequest[] = [
         id: 'br1',
         from: mockUsers[3],
         status: 'pending'
-    },
-     {
-        id: 'br2',
-        from: mockUsers[0],
-        status: 'pending'
     }
 ]
 
@@ -317,7 +313,10 @@ export const mockSharedRoutine: Routine = {
     ],
 }
 
+mockRoutines.push(mockSharedRoutine);
+
 export const mockSharedRoutines: SharedRoutine[] = [
+    // An active routine with a buddy
     {
         id: 'shr1',
         routineId: 'sr1',
@@ -327,7 +326,7 @@ export const mockSharedRoutines: SharedRoutine[] = [
         progress: {
             'u5': [
                 { id: 'sr1-1', completed: true },
-                { id: 'sr1-2', completed: true },
+                { id: 'sr1-2', completed: false },
                 { id: 'sr1-3', completed: false },
                 { id: 'sr1-4', completed: false },
                 { id: 'sr1-5', completed: false },
@@ -340,33 +339,37 @@ export const mockSharedRoutines: SharedRoutine[] = [
                 { id: 'sr1-3', completed: true },
                 { id: 'sr1-4', completed: true },
                 { id: 'sr1-5', completed: true },
-                { id: 'sr1-6', completed: false },
+                { id: 'sr1-6', a: false },
                 { id: 'sr1-7', completed: false },
             ]
         }
     },
+    // A routine proposed TO the current user, waiting for action
     {
         id: 'shr2',
         routineId: 't2',
         proposerId: 'u1',
         proposeeId: 'u5',
         status: 'pending',
-        progress: {
-            'u5': [
-                { id: 't2-1', completed: false },
-                { id: 't2-2', completed: false },
-                { id: 't2-3', completed: false },
-                { id: 't2-4', completed: false },
-                { id: 't2-5', completed: false },
-            ],
-            'u1': [
-                 { id: 't2-1', completed: false },
-                { id: 't2-2', completed: false },
-                { id: 't2-3', completed: false },
-                { id: 't2-4', completed: false },
-                { id: 't2-5', completed: false },
-            ]
-        }
+        progress: { 'u5': [], 'u1': [] }
+    },
+    // A routine proposed BY the current user that is still pending
+    {
+        id: 'shr3',
+        routineId: 't4',
+        proposerId: 'u5',
+        proposeeId: 'u2',
+        status: 'pending',
+        progress: { 'u5': [], 'u2': [] }
+    },
+     // A routine proposed BY the current user that was declined
+    {
+        id: 'shr4',
+        routineId: 't1',
+        proposerId: 'u5',
+        proposeeId: 'u4',
+        status: 'declined',
+        progress: { 'u5': [], 'u4': [] }
     }
 ];
 
