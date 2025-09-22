@@ -2,7 +2,6 @@
 'use client';
 
 import { useState } from 'react';
-import { RoutineCard } from "@/components/dashboard/routines";
 import { Button } from '@/components/ui/button';
 import type { Routine, User } from '@/lib/types';
 import { Search, Wand2 } from 'lucide-react';
@@ -12,6 +11,7 @@ import { mockTemplates, mockUsers } from '@/lib/mock-data';
 import { CreateRoutineDialog } from './create-routine-dialog';
 import { useTranslation } from '@/hooks/use-translation';
 import { SharedRoutines } from '../social/my-buddy';
+import { RoutineCard } from '../dashboard/routines';
 
 const currentUserId = 'u5';
 
@@ -56,6 +56,8 @@ export function RoutinesView({ header }: { header: React.ReactNode }) {
                     </div>
                 )}
                 
+                <SharedRoutines />
+
                 <div className="relative pt-6">
                   <Link href="/discover">
                     <Card className="flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-accent/20 to-accent/5 border-accent/30 hover:border-accent transition-colors shadow-sm">
