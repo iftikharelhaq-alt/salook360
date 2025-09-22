@@ -45,16 +45,23 @@ export function RoutinesView({ header }: { header: React.ReactNode }) {
                     </Button>
                 </CreateRoutineDialog>
                 
-                {customRoutines.length > 0 && (
-                    <div>
-                        <h2 className="text-xl font-headline text-primary mb-4">{t('yourCustomRoutines')}</h2>
+                <div>
+                    <h2 className="text-xl font-headline text-primary mb-4">{t('yourCustomRoutines')}</h2>
+                     {customRoutines.length > 0 ? (
                         <div className="space-y-4">
                             {customRoutines.map((routine) => (
                             <RoutineCard key={routine.id} routine={routine} />
                             ))}
                         </div>
-                    </div>
-                )}
+                    ) : (
+                        <div className="text-center py-6 px-4 border-2 border-dashed rounded-lg">
+                            <h3 className="text-lg font-semibold text-foreground">No Custom Routines Yet</h3>
+                            <p className="text-sm text-muted-foreground mt-2">
+                                Click the button above to create your first personalized routine with AI.
+                            </p>
+                        </div>
+                    )}
+                </div>
                 
                 <SharedRoutines />
 

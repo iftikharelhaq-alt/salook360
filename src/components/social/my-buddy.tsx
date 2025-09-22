@@ -177,9 +177,7 @@ export function SharedRoutines() {
     const activeRoutines = routines.filter(r => r.status === 'active' && (r.proposeeId === currentUserId || r.proposerId === currentUserId));
     const completedRoutines = routines.filter(r => r.status === 'completed' && (r.proposeeId === currentUserId || r.proposerId === currentUserId));
 
-    const pendingForUser = routines.filter(r => r.proposeeId === currentUserId && r.status === 'pending');
-
-    if (activeRoutines.length === 0 && pendingForUser.length === 0) {
+    if (activeRoutines.length === 0) {
         return (
              <div className="text-center py-10 px-4 mt-4 border-2 border-dashed rounded-lg">
                 <Users className="mx-auto h-12 w-12 text-muted-foreground" />
@@ -196,7 +194,7 @@ export function SharedRoutines() {
         <div className="space-y-6">
             {activeRoutines.length > 0 && (
                  <div>
-                    <h2 className="text-xl font-headline text-primary mb-2">{t('activeRoutines')}</h2>
+                    <h2 className="text-xl font-headline text-primary mb-2">Shared Routine Tracker</h2>
                     <div className="space-y-4">
                         {activeRoutines.map(r => <ActiveRoutineCard key={r.id} sharedRoutine={r} />)}
                     </div>
