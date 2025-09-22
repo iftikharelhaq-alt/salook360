@@ -1,36 +1,21 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useTranslation } from '@/hooks/use-translation';
-import { ChevronLeft, RotateCcw, Landmark } from 'lucide-react';
+import { ChevronLeft, RotateCcw } from 'lucide-react';
 import Link from 'next/link';
-
-const TOTAL_COUNT_STORAGE_KEY = 'salook360_ayatKarimaTotal';
 
 export default function AdhkarPage() {
   const { t } = useTranslation();
   const [count, setCount] = useState(0);
-  const [totalCount, setTotalCount] = useState(0);
   const targetCount = 100;
-
-  useEffect(() => {
-    const storedTotal = localStorage.getItem(TOTAL_COUNT_STORAGE_KEY);
-    if (storedTotal) {
-      setTotalCount(parseInt(storedTotal, 10));
-    }
-  }, []);
 
   const handleIncrement = () => {
     const newCount = count < targetCount ? count + 1 : targetCount;
-    const newTotalCount = totalCount + 1;
-    
     setCount(newCount);
-    setTotalCount(newTotalCount);
-    
-    localStorage.setItem(TOTAL_COUNT_STORAGE_KEY, newTotalCount.toString());
   };
 
   const handleReset = () => {
@@ -69,7 +54,7 @@ export default function AdhkarPage() {
                 <button
                     onClick={handleIncrement}
                     disabled={count >= targetCount}
-                    className="w-40 h-40 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-5xl font-bold
+                    className="w-32 h-32 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-5xl font-bold
                                transition-all duration-300 ease-in-out
                                shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95
                                disabled:bg-muted disabled:text-muted-foreground disabled:scale-100"
@@ -82,19 +67,6 @@ export default function AdhkarPage() {
                     {t('reset')}
                 </Button>
             </CardContent>
-        </Card>
-
-        <Card className="w-full max-w-md shadow-lg bg-gradient-to-br from-accent/80 to-amber-600 border-none text-accent-foreground">
-          <CardHeader className="text-center pb-2">
-            <CardTitle className="font-headline text-xl flex items-center justify-center gap-2">
-              <Landmark />
-              {t('yourAkhiraStock')}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="text-center">
-            <p className="text-sm text-amber-100">{t('totalRecitations')}</p>
-            <p className="text-4xl font-bold">{totalCount.toLocaleString()}</p>
-          </CardContent>
         </Card>
       </div>
     </div>
