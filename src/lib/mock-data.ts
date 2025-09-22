@@ -314,6 +314,8 @@ export const mockSharedRoutine: Routine = {
 }
 
 mockRoutines.push(mockSharedRoutine);
+mockTemplates.push({ ...mockSharedRoutine, isTemplate: true });
+
 
 export const mockSharedRoutines: SharedRoutine[] = [
     // An active routine with a buddy
@@ -339,7 +341,7 @@ export const mockSharedRoutines: SharedRoutine[] = [
                 { id: 'sr1-3', completed: true },
                 { id: 'sr1-4', completed: true },
                 { id: 'sr1-5', completed: true },
-                { id: 'sr1-6', a: false },
+                { id: 'sr1-6', completed: false },
                 { id: 'sr1-7', completed: false },
             ]
         }
