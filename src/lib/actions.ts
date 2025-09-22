@@ -11,8 +11,8 @@ import { generateDashboardTip } from "@/ai/flows/generate-dashboard-tip";
 import { chat as chatFlow } from "@/ai/flows/chat";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
-import type { Routine, Message } from '@/lib/types';
-import { mockTemplates } from "./mock-data";
+import type { Routine, Message, SharedRoutine } from '@/lib/types';
+import { mockRoutines, mockSharedRoutines, mockTemplates } from "./mock-data";
 
 const routineSchema = z.object({
   prompt: z.string().min(10, "Please provide a more detailed prompt."),
@@ -137,4 +137,55 @@ export async function getRoutineStepsForGoal(args: { title: string, description:
 
 export async function chat(input: { messages: Message[] }) {
     return await chatFlow(input);
+}
+
+
+// Buddy Hub Actions
+export async function proposeRoutineToBuddy(routineData: Omit<Routine, 'id'>, proposeeId: string) {
+    const newRoutineId = `routine-${Date.now()}`;
+    const newRoutine: Routine = { ...routineData, id: newRoutineId };
+    
+    // In a real app, you'd save this to a 'routines' collection in Firestore
+    mockRoutines.push(newRoutine);
+
+    const newSharedRoutine: SharedRoutine = {
+        id: `shared-${Date.now()}`,
+        routineId: newRoutineId,
+        proposerId: 'u5', // Mock current user
+        proposeeId: proposeeId,
+        status: 'pending',
+        progress: {
+            ['u5']: newRoutine.steps.map(s => ({...s, completed: false})),
+            [proposeeId]: newRoutine.steps.map(s => ({...s, completed: false})),
+        }
+    };
+    
+    // In a real app, you'd save this to a 'shared_routines' collection
+    mockSharedRoutines.push(newSharedRoutine);
+    
+    revalidatePath('/'); // Revalidate home page to update social hub
+}
+
+export async function acceptRoutineProposal(sharedRoutineId: string) {
+    const routine = mockSharedRoutines.find(r => r.id === sharedRoutineId);
+    if (routine) {
+        routine.status = 'active';
+    }
+    revalidatePath('/');
+}
+
+export async function declineRoutineProposal(sharedRoutineId: string) {
+    const index = mockSharedRoutines.findIndex(r => r.id === sharedRoutineId);
+    if (index > -1) {
+        mockSharedRoutines.splice(index, 1);
+    }
+    revalidatePath('/');
+}
+
+export async function updateSharedRoutineProgress(sharedRoutineId: string, userSteps: any[]) {
+    const routine = mockSharedRoutines.find(r => r.id === sharedRoutineId);
+    if (routine) {
+        routine.progress['u5'] = userSteps; // Mock current user
+    }
+    revalidatePath('/');
 }

@@ -299,7 +299,27 @@
   "quranHabitDay5": "دن 5: ایک ایسی آیت پر غور کریں جو آپ کو متاثر کر گئی",
   "quranHabitDay6": "دن 6: قرآن سے ایک نیا عربی لفظ کا معنی سیکھیں",
   "quranHabitDay7": "جو کچھ آپ نے سیکھا ہے اسے دوست یا خاندان کے رکن کے ساتھ شیئر کریں",
-  "tasksCompleted": "{total} میں سے {completed} کام"
+  "tasksCompleted": "{total} میں سے {completed} کام",
+  "proposeRoutineToBuddy": "دوست کو روٹین تجویز کریں",
+  "proposeRoutine": "روٹین تجویز کریں",
+  "proposeRoutineDesc": "ایک نیا روٹین بنائیں اور اپنے کسی دوست کو اسے اپنے ساتھ مکمل کرنے کا چیلنج دیں۔",
+  "selectBuddy": "ایک دوست منتخب کریں",
+  "selectBuddyPlaceholder": "چیلنج کرنے کے لیے ایک دوست کا انتخاب کریں",
+  "fillAllFieldsForProposal": "براہ کرم ایک دوست منتخب کریں اور روٹین کے تمام فیلڈز کو پُر کریں۔",
+  "proposalSent": "تجویز بھیج دی گئی!",
+  "proposalSentDesc": "آپ کی روٹین کی تجویز بھیج دی گئی ہے۔ قبول ہونے کے بعد یہ 'فعال روٹینز' کے تحت ظاہر ہوگی۔",
+  "pendingProposals": "زیر التواء تجاویز",
+  "activeRoutines": "فعال روٹینز",
+  "completedRoutines": "مکمل شدہ روٹینز",
+  "noSharedRoutines": "ابھی تک کوئی مشترکہ روٹینز نہیں ہیں",
+  "noSharedRoutinesDesc": "اپنے مشترکہ سفر کو شروع کرنے کے لیے کسی دوست کو روٹین تجویز کریں۔",
+  "proposedBy": "{name} کی طرف سے تجویز کردہ",
+  "accept": "قبول کریں",
+  "decline": "مسترد کریں",
+  "proposalAccepted": "تجویز قبول کر لی گئی!",
+  "proposalAcceptedDesc": "آپ نے {name} کی طرف سے '{routine}' روٹین کو قبول کر لیا ہے۔ چلو شروع کریں!",
+  "proposalDeclined": "تجویز مسترد کر دی گئی",
+  "buddyNudged": "دوست کو یاد دہانی کرا دی گئی!",
+  "buddyNudgedDesc": "{name} کو ایک دوستانہ یاد دہانی بھیج دی گئی ہے۔",
+  "completedOn": "مکمل ہوا {date}"
 }
-
-    

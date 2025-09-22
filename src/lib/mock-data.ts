@@ -1,5 +1,5 @@
 
-import type { Routine, Post, User, Pillar, Challenge, ChallengeCategory, BuddyRequest } from './types';
+import type { Routine, Post, User, Pillar, Challenge, ChallengeCategory, BuddyRequest, SharedRoutine } from './types';
 import { HandHeart, Smile, BookOpen, Users, Droplets, Bird, Briefcase } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
@@ -304,13 +304,44 @@ export const mockSharedRoutine: Routine = {
     titleKey: 'quranHabitChallengeTitle',
     pillar: 'Faith',
     creatorId: 'u3',
+    description: 'Build a consistent relationship with the Quran over 7 days with a buddy.',
     steps: [
-      { id: 'sr1-1', textKey: 'quranHabitDay1', completed: true },
-      { id: 'sr1-2', textKey: 'quranHabitDay2', completed: true },
-      { id: 'sr1-3', textKey: 'quranHabitDay3', completed: true },
+      { id: 'sr1-1', textKey: 'quranHabitDay1', completed: false },
+      { id: 'sr1-2', textKey: 'quranHabitDay2', completed: false },
+      { id: 'sr1-3', textKey: 'quranHabitDay3', completed: false },
       { id: 'sr1-4', textKey: 'quranHabitDay4', completed: false },
       { id: 'sr1-5', textKey: 'quranHabitDay5', completed: false },
       { id: 'sr1-6', textKey: 'quranHabitDay6', completed: false },
       { id: 'sr1-7', textKey: 'quranHabitDay7', completed: false },
     ],
 }
+
+export const mockSharedRoutines: SharedRoutine[] = [
+    {
+        id: 'shr1',
+        routineId: 'sr1',
+        proposerId: 'u2',
+        proposeeId: 'u5',
+        status: 'active',
+        progress: {
+            'u5': [
+                { id: 'sr1-1', completed: true },
+                { id: 'sr1-2', completed: true },
+                { id: 'sr1-3', completed: false },
+                { id: 'sr1-4', completed: false },
+                { id: 'sr1-5', completed: false },
+                { id: 'sr1-6', completed: false },
+                { id: 'sr1-7', completed: false },
+            ],
+            'u2': [
+                { id: 'sr1-1', completed: true },
+                { id: 'sr1-2', completed: true },
+                { id: 'sr1-3', completed: true },
+                { id: 'sr1-4', completed: true },
+                { id: 'sr1-5', completed: true },
+                { id: 'sr1-6', completed: false },
+                { id: 'sr1-7', completed: false },
+            ]
+        }
+    }
+];

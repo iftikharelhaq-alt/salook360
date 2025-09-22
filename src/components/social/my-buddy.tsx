@@ -3,36 +3,96 @@
 
 import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../ui/card";
-import type { User, Routine, Step } from "@/lib/types";
+import type { User, Routine, Step, SharedRoutine as SharedRoutineType } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Button } from "../ui/button";
 import Link from 'next/link';
 import { Checkbox } from '../ui/checkbox';
-import { ArrowRight, Bell, CheckCircle, Flame, Send, Target, Users } from "lucide-react";
+import { ArrowRight, Bell, Check, CheckCircle, Flame, Send, Target, ThumbsUp, Users, X } from "lucide-react";
 import { Progress } from "../ui/progress";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "../ui/carousel";
-import { mockSharedRoutine } from "@/lib/mock-data";
+import { mockSharedRoutine, mockRoutines, mockUsers, mockSharedRoutines } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/use-translation";
 import { Separator } from '../ui/separator';
 import { ScrollArea } from '../ui/scroll-area';
+import { acceptRoutineProposal, declineRoutineProposal, updateSharedRoutineProgress } from '@/lib/actions';
+import { useToast } from '@/hooks/use-toast';
+import { Badge } from '../ui/badge';
 
-function SharedRoutineProgressCard({ buddy, routine: initialRoutine }: { buddy: User, routine: Routine }) {
+const currentUserId = 'u5';
+
+
+function calculateProgress(steps: Step[]) {
+  if (!steps || steps.length === 0) return 0;
+  const completedSteps = steps.filter(s => s.completed).length;
+  return (completedSteps / steps.length) * 100;
+}
+
+
+function PendingRoutineCard({ sharedRoutine, onAction }: { sharedRoutine: SharedRoutineType, onAction: () => void }) {
     const { t } = useTranslation();
-    const [routine, setRoutine] = useState(initialRoutine);
-    const [userProgress, setUserProgress] = useState(0);
+    const { toast } = useToast();
+    const routine = mockRoutines.concat(mockSharedRoutine).find(r => r.id === sharedRoutine.routineId);
+    const proposer = mockUsers.find(u => u.id === sharedRoutine.proposerId);
+
+    if (!routine || !proposer) return null;
+
+    const handleAccept = async () => {
+        await acceptRoutineProposal(sharedRoutine.id);
+        toast({ title: t('proposalAccepted'), description: t('proposalAcceptedDesc', { routine: routine.title, name: proposer.name }) });
+        onAction();
+    }
+    
+    const handleDecline = async () => {
+        await declineRoutineProposal(sharedRoutine.id);
+        toast({ title: t('proposalDeclined'), variant: 'destructive' });
+        onAction();
+    }
+    
+    return (
+        <Card className="border-dashed border-accent">
+            <CardHeader>
+                <CardTitle className="font-headline text-lg">{routine.titleKey ? t(routine.titleKey) : routine.title}</CardTitle>
+                <CardDescription>{t('proposedBy', { name: proposer.name })}</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <p className="text-sm text-muted-foreground">{routine.description}</p>
+            </CardContent>
+            <CardFooter className="flex gap-2">
+                <Button className="w-full" onClick={handleAccept}><Check className="mr-2 h-4 w-4" /> {t('accept')}</Button>
+                <Button variant="ghost" className="w-full" onClick={handleDecline}><X className="mr-2 h-4 w-4" /> {t('decline')}</Button>
+            </CardFooter>
+        </Card>
+    )
+}
+
+function ActiveRoutineCard({ sharedRoutine, onAction }: { sharedRoutine: SharedRoutineType, onAction: () => void }) {
+    const { t } = useTranslation();
+    const { toast } = useToast();
+    const routine = mockRoutines.concat(mockSharedRoutine).find(r => r.id === sharedRoutine.routineId);
+    
+    const otherUserId = sharedRoutine.proposerId === currentUserId ? sharedRoutine.proposeeId : sharedRoutine.proposerId;
+    const buddy = mockUsers.find(u => u.id === otherUserId);
+
+    const [userSteps, setUserSteps] = useState(sharedRoutine.progress[currentUserId] || []);
+    
+    if (!routine || !buddy) return null;
 
     const routineTitle = routine.titleKey ? t(routine.titleKey) : routine.title;
+    
+    const buddyProgress = calculateProgress(sharedRoutine.progress[buddy.id]);
+    const userProgress = calculateProgress(userSteps);
 
-    const handleStepToggle = (stepId: string) => {
-        const newSteps = routine.steps.map(s => s.id === stepId ? {...s, completed: !s.completed} : s);
-        const newCompletedCount = newSteps.filter(s => s.completed).length;
-        setUserProgress(newCompletedCount / newSteps.length * 100);
-        // This would typically be a server action to update user's progress
+    const handleStepToggle = async (stepId: string) => {
+        const newSteps = userSteps.map(s => s.id === stepId ? {...s, completed: !s.completed} : s);
+        setUserSteps(newSteps);
+        await updateSharedRoutineProgress(sharedRoutine.id, newSteps);
     }
-
-    const buddyCompletedSteps = Math.floor(Math.random() * (routine.steps.length + 1));
-    const buddyProgressPercentage = (buddyCompletedSteps / routine.steps.length) * 100;
+    
+    const handleNudge = () => {
+        toast({ title: t('buddyNudged'), description: t('buddyNudgedDesc', { name: buddy.name }) });
+    }
 
     return (
         <Card className="overflow-hidden shadow-lg border-primary/10 transform hover:shadow-xl transition-shadow duration-300 w-full">
@@ -45,9 +105,9 @@ function SharedRoutineProgressCard({ buddy, routine: initialRoutine }: { buddy: 
                     <div>
                         <div className="flex justify-between items-center mb-1 text-sm font-medium">
                             <span className="text-muted-foreground">{t('buddysProgress', { name: buddy.name })}</span>
-                            <span className="text-primary">{Math.round(buddyProgressPercentage)}%</span>
+                            <span className="text-primary">{Math.round(buddyProgress)}%</span>
                         </div>
-                        <Progress value={buddyProgressPercentage} className="h-2" />
+                        <Progress value={buddyProgress} className="h-2" />
                     </div>
                     <div>
                         <div className="flex justify-between items-center mb-1 text-sm font-medium">
@@ -58,17 +118,20 @@ function SharedRoutineProgressCard({ buddy, routine: initialRoutine }: { buddy: 
                     </div>
                 </div>
                  <Separator />
-                <div className="space-y-3">
-                     {routine.steps.map((step) => (
-                        <div key={step.id} className="flex items-center gap-3">
-                            <Checkbox id={`user-${step.id}`} onCheckedChange={() => handleStepToggle(step.id)} />
-                            <label htmlFor={`user-${step.id}`} className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">{step.textKey ? t(step.textKey) : step.text}</label>
-                        </div>
-                    ))}
+                <div className="space-y-3 max-h-32 overflow-y-auto pr-2">
+                     {userSteps.map((step) => {
+                        const stepText = routine.steps.find(s => s.id === step.id)?.textKey;
+                        return (
+                            <div key={step.id} className="flex items-center gap-3">
+                                <Checkbox id={`user-${step.id}`} checked={step.completed} onCheckedChange={() => handleStepToggle(step.id)} />
+                                <label htmlFor={`user-${step.id}`} className={cn("text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70", step.completed && "line-through text-muted-foreground")}>{stepText ? t(stepText) : step.text}</label>
+                            </div>
+                        )
+                    })}
                 </div>
             </CardContent>
             <CardFooter className="bg-card p-2 border-t">
-                 <Button variant="ghost" className="w-full h-11 shadow-sm hover:bg-accent/10 hover:border-accent">
+                 <Button variant="ghost" className="w-full h-11 shadow-sm hover:bg-accent/10 hover:border-accent" onClick={handleNudge}>
                      <Send className="mr-2 text-primary"/>
                     {t('nudgeBuddy')}
                 </Button>
@@ -77,19 +140,84 @@ function SharedRoutineProgressCard({ buddy, routine: initialRoutine }: { buddy: 
     );
 }
 
+function CompletedRoutineCard({ sharedRoutine }: { sharedRoutine: SharedRoutineType }) {
+    const { t } = useTranslation();
+    const routine = mockRoutines.concat(mockSharedRoutine).find(r => r.id === sharedRoutine.routineId);
+    if (!routine) return null;
+
+    const routineTitle = routine.titleKey ? t(routine.titleKey) : routine.title;
+    
+    return (
+        <Card className="bg-green-50 dark:bg-green-900/20 border-green-500">
+            <CardHeader className="flex-row items-center gap-4">
+                <div className="p-2 bg-green-100 dark:bg-green-900 rounded-full">
+                    <ThumbsUp className="h-6 w-6 text-green-600" />
+                </div>
+                <div>
+                    <CardTitle className="font-headline text-green-700 dark:text-green-400">{routineTitle}</CardTitle>
+                    <CardDescription className="text-green-600 dark:text-green-500">{t('completedOn', { date: 'a week ago' })}</CardDescription>
+                </div>
+            </CardHeader>
+        </Card>
+    )
+}
+
 export function SharedRoutines({ buddies }: { buddies?: User[] }) {
     const { t } = useTranslation();
-     if (!buddies || buddies.length === 0) {
-        return null; // Don't render anything if no buddies
+    const [routines, setRoutines] = useState(mockSharedRoutines);
+
+    const handleAction = () => {
+        // This is a dummy function to trigger a re-render.
+        // In a real app, you would fetch the latest state from your server.
+        setRoutines([...mockSharedRoutines]);
     }
+
+     if (!buddies || buddies.length === 0) {
+        return null;
+    }
+
+    const pendingRoutines = routines.filter(r => r.proposeeId === currentUserId && r.status === 'pending');
+    const activeRoutines = routines.filter(r => r.status === 'active' && (r.proposeeId === currentUserId || r.proposerId === currentUserId));
+    const completedRoutines = routines.filter(r => r.status === 'completed' && (r.proposeeId === currentUserId || r.proposerId === currentUserId));
+
     return (
-        <div>
-            <h2 className="text-2xl font-headline text-primary mb-4">{t('sharedRoutines')}</h2>
-            <div className="space-y-4">
-                {buddies.map(buddy => (
-                    <SharedRoutineProgressCard key={buddy.id} buddy={buddy} routine={mockSharedRoutine} />
-                ))}
-            </div>
+        <div className="space-y-6">
+            {pendingRoutines.length > 0 && (
+                <div>
+                    <h2 className="text-xl font-headline text-primary mb-2">{t('pendingProposals')}</h2>
+                    <div className="space-y-4">
+                        {pendingRoutines.map(r => <PendingRoutineCard key={r.id} sharedRoutine={r} onAction={handleAction} />)}
+                    </div>
+                </div>
+            )}
+            
+            {activeRoutines.length > 0 && (
+                 <div>
+                    <h2 className="text-xl font-headline text-primary mb-2">{t('activeRoutines')}</h2>
+                    <div className="space-y-4">
+                        {activeRoutines.map(r => <ActiveRoutineCard key={r.id} sharedRoutine={r} onAction={handleAction} />)}
+                    </div>
+                </div>
+            )}
+            
+            {completedRoutines.length > 0 && (
+                 <div>
+                    <h2 className="text-xl font-headline text-muted-foreground mb-2">{t('completedRoutines')}</h2>
+                    <div className="space-y-4">
+                        {completedRoutines.map(r => <CompletedRoutineCard key={r.id} sharedRoutine={r} />)}
+                    </div>
+                </div>
+            )}
+
+            {pendingRoutines.length === 0 && activeRoutines.length === 0 && (
+                 <div className="text-center py-10 px-4 mt-4 border-2 border-dashed rounded-lg">
+                    <Shield className="mx-auto h-12 w-12 text-muted-foreground" />
+                    <h3 className="mt-4 text-lg font-semibold text-foreground">{t('noSharedRoutines')}</h3>
+                    <p className="text-sm text-muted-foreground mt-2">
+                        {t('noSharedRoutinesDesc')}
+                    </p>
+                </div>
+            )}
         </div>
     )
 }

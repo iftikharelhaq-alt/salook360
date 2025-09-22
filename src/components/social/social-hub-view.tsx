@@ -1,11 +1,12 @@
+
 'use client';
 
-import { mockFeed, challengeCategories, mockBuddyRequests, mockUsers } from "@/lib/mock-data";
+import { mockFeed, challengeCategories, mockBuddyRequests, mockUsers, mockSharedRoutines } from "@/lib/mock-data";
 import { PostCard } from "./post-card";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card";
 import { Textarea } from "../ui/textarea";
 import { Button } from "../ui/button";
-import { Send, Users, Shield, Trophy, PlusCircle, User, UserCheck, UserPlus } from "lucide-react";
+import { Send, Users, Shield, Trophy, PlusCircle, UserCheck, UserPlus, Wand2 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Link from "next/link";
 import { CreateChallengeDialog } from "../challenges/create-challenge-dialog";
@@ -14,13 +15,21 @@ import { MyBuddies, SharedRoutines } from "./my-buddy";
 import { useTranslation } from "@/hooks/use-translation";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "../ui/sheet";
 import { Badge } from "../ui/badge";
+import { ProposeRoutineDialog } from "./propose-routine-dialog";
+import { useState } from "react";
 
 const currentUserId = 'u5';
 
 export function SocialHubView({ header }: { header: React.ReactNode }) {
   const { t } = useTranslation();
+  const [isProposeOpen, setProposeOpen] = useState(false);
   const currentUser = mockUsers.find(u => u.id === currentUserId);
   const pendingRequestsCount = mockBuddyRequests.filter(r => r.status === 'pending').length;
+
+  const handleRoutineProposed = () => {
+    // In a real app, this would re-fetch data. For now, we just close the dialog.
+    setProposeOpen(false);
+  }
 
   return (
     <div className="bg-background flex-1 flex flex-col">
@@ -60,10 +69,22 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
             </TabsContent>
             <TabsContent value="buddy" className="flex-1 bg-muted/20">
                  <div className="p-4 md:p-6 space-y-6">
+                    <ProposeRoutineDialog 
+                        open={isProposeOpen}
+                        onOpenChange={setProposeOpen}
+                        onRoutineProposed={handleRoutineProposed}
+                        buddies={currentUser?.buddies || []}
+                    >
+                         <Button variant="outline" className="w-full border-dashed border-2 text-lg py-8 flex-col h-auto">
+                            <Wand2 className="h-8 w-8 mb-2 text-accent" />
+                            <span className="font-headline">{t('proposeRoutineToBuddy')}</span>
+                        </Button>
+                    </ProposeRoutineDialog>
+
                     <div className="grid grid-cols-2 gap-4">
                         <Sheet>
                             <SheetTrigger asChild>
-                                <Button variant="outline" className="h-20 flex-col gap-1 border-dashed border-2">
+                                <Button variant="outline" className="h-20 flex-col gap-1">
                                     <UserCheck className="h-6 w-6 text-primary"/>
                                     <span className="font-semibold">{t('myBuddies')}</span>
                                 </Button>
@@ -77,7 +98,7 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
                         </Sheet>
                          <Sheet>
                             <SheetTrigger asChild>
-                                <Button variant="outline" className="h-20 flex-col gap-1 relative border-dashed border-2">
+                                <Button variant="outline" className="h-20 flex-col gap-1 relative">
                                      {pendingRequestsCount > 0 && (
                                         <Badge className="absolute -top-2 -right-2">{pendingRequestsCount}</Badge>
                                     )}

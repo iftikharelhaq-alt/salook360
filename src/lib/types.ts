@@ -72,3 +72,14 @@ export type BuddyRequest = {
 }
 
 export type Language = 'English' | 'Arabic' | 'Urdu';
+
+export type SharedRoutine = {
+    id: string;
+    routineId: string;
+    proposerId: string;
+    proposeeId: string;
+    status: 'pending' | 'active' | 'completed';
+    progress: {
+        [userId: string]: Step[];
+    };
+};
