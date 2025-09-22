@@ -278,5 +278,13 @@
   "bookClubChallengeTitle": "ایک ساتھ کتاب پڑھیں",
   "bookClubChallengeDesc": "دوست یا خاندان کے رکن کے ساتھ ایک بک کلب شروع کریں۔",
   "cleanupChallengeTitle": "کمیونٹی کی صفائی",
-  "cleanupChallengeDesc": "مقامی صفائی مہم کا اہتمام کریں یا اس میں شامل ہوں۔"
+  "cleanupChallengeDesc": "مقامی صفائی مہم کا اہتمام کریں یا اس میں شامل ہوں۔",
+  "allChallenges": "تمام چیلنجز",
+  "templateDetails": "ٹیمپلیٹ کی تفصیلات",
+  "stepsInThisRoutine": "اس معمول میں شامل اقدامات:",
+  "addToMyRoutines": "میرے معمولات میں شامل کریں",
+  "routineAddedToastTitle": "معمول شامل ہو گیا!",
+  "routineAddedToastDesc": "\"{title}\" آپ کے معمولات میں شامل کر دیا گیا ہے۔",
+  "sharedToCommunityToastTitle": "کمیونٹی کے ساتھ شیئر کیا گیا!",
+  "sharedToCommunityToastDesc": "آپ نے \"{title}\" کو کمیونٹی کے ساتھ شیئر کیا ہے۔"
 }

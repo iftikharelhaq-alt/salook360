@@ -131,8 +131,8 @@
   "maghrib": "مغرب",
   "awabeen": "صلاة الأوابين (اختياري)",
   "isha": "عشاء",
-  "tahajjud": "تهجد (اختياري)",
-  "waterIntake": "كمية الماء",
+  "tahajjud": "تهجد (اختیاری)",
+  "waterIntake": "شرب الماء",
   "waterIntakeDesc": "اضغط على قطرة لكل كوب ماء تشربه.",
   "waterIntakeCompleted": "تم إكمال {completed} من {total} أكواب",
   "dailyStepsGoal": "هدف الخطوات اليومي",
@@ -278,5 +278,13 @@
   "bookClubChallengeTitle": "اقرأ كتابًا معًا",
   "bookClubChallengeDesc": "ابدأ نادي كتاب مع صديق أو فرد من العائلة.",
   "cleanupChallengeTitle": "تنظيف المجتمع",
-  "cleanupChallengeDesc": "نظم أو انضم إلى حدث تنظيف محلي."
+  "cleanupChallengeDesc": "نظم أو انضم إلى حدث تنظيف محلي.",
+  "allChallenges": "كل التحديات",
+  "templateDetails": "تفاصيل القالب",
+  "stepsInThisRoutine": "الخطوات في هذا الروتين:",
+  "addToMyRoutines": "إضافة إلى روتيناتي",
+  "routineAddedToastTitle": "تمت إضافة الروتين!",
+  "routineAddedToastDesc": "تمت إضافة \"{title}\" إلى روتيناتك.",
+  "sharedToCommunityToastTitle": "تمت المشاركة مع المجتمع!",
+  "sharedToCommunityToastDesc": "لقد شاركت \"{title}\" مع المجتمع."
 }

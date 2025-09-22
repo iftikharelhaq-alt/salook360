@@ -278,5 +278,13 @@
   "bookClubChallengeTitle": "Read a Book Together",
   "bookClubChallengeDesc": "Start a book club with a friend or family member.",
   "cleanupChallengeTitle": "Community Cleanup",
-  "cleanupChallengeDesc": "Organize or join a local cleanup event."
+  "cleanupChallengeDesc": "Organize or join a local cleanup event.",
+  "allChallenges": "All Challenges",
+  "templateDetails": "Template Details",
+  "stepsInThisRoutine": "Steps in this routine:",
+  "addToMyRoutines": "Add to My Routines",
+  "routineAddedToastTitle": "Routine Added!",
+  "routineAddedToastDesc": "\"{title}\" has been added to your routines.",
+  "sharedToCommunityToastTitle": "Shared to Community!",
+  "sharedToCommunityToastDesc": "You've shared \"{title}\" with the community."
 }

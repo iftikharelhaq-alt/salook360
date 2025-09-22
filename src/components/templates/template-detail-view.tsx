@@ -9,6 +9,7 @@ import type { Pillar } from '@/lib/types';
 import { Button } from '../ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { useTranslation } from '@/hooks/use-translation';
 
 const pillarIcons: Record<Pillar, React.ElementType> = {
   Faith: Hand,
@@ -17,6 +18,7 @@ const pillarIcons: Record<Pillar, React.ElementType> = {
 };
 
 export function TemplateDetailView({ templateId }: { templateId: string }) {
+  const { t } = useTranslation();
   const { toast } = useToast();
   const template = mockTemplates.find((t) => t.id === templateId);
 
@@ -31,18 +33,21 @@ export function TemplateDetailView({ templateId }: { templateId: string }) {
     // Here you would typically perform a server action to add the routine
     // For now, we'll just show a toast notification
     toast({
-        title: "Routine Added!",
-        description: `"${template.title}" has been added to your routines.`,
+        title: t('routineAddedToastTitle'),
+        description: t('routineAddedToastDesc', { title: template.title }),
     });
   }
 
   const handleShare = () => {
     // Here you would typically open a share dialog or create a post
     toast({
-        title: "Shared to Community!",
-        description: `You've shared "${template.title}" with the community.`,
+        title: t('sharedToCommunityToastTitle'),
+        description: t('sharedToCommunityToastDesc', { title: template.title }),
     });
   }
+
+  const stepsToShow = template.steps.slice(0, 2);
+  const remainingSteps = template.steps.length - stepsToShow.length;
 
   return (
     <div className="p-4 md:p-6">
@@ -64,14 +69,14 @@ export function TemplateDetailView({ templateId }: { templateId: string }) {
                   <AvatarFallback>{creator.name.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <div>
-                  <p className="text-sm font-semibold text-foreground">Created by</p>
+                  <p className="text-sm font-semibold text-foreground">{t('createdBy')}</p>
                   <p className="text-sm text-muted-foreground">{creator.name}</p>
                 </div>
               </div>
             )}
         </CardHeader>
         <CardContent>
-            <h3 className="mb-4 text-lg font-semibold text-foreground">Steps in this routine:</h3>
+            <h3 className="mb-4 text-lg font-semibold text-foreground">{t('stepsInThisRoutine')}</h3>
             <ul className="space-y-4">
                 {template.steps.map(step => (
                     <li key={step.id} className="flex items-start gap-3 text-base text-muted-foreground">
@@ -83,7 +88,7 @@ export function TemplateDetailView({ templateId }: { templateId: string }) {
         </CardContent>
         <CardFooter className="flex items-center gap-2 p-4 border-t">
             <Button onClick={handleAddToRoutines} className="flex-1 bg-primary/90 hover:bg-primary text-primary-foreground">
-                <PlusCircle className="mr-2 h-4 w-4" /> Add to My Routines
+                <PlusCircle className="mr-2 h-4 w-4" /> {t('addToMyRoutines')}
             </Button>
             <Button onClick={handleShare} variant="outline" size="icon">
                 <Share2 className="h-4 w-4" />

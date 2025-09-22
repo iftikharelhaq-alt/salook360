@@ -5,8 +5,10 @@ import Link from 'next/link';
 import { ChallengeCard } from '@/components/challenges/challenge-card';
 import { mockChallenges } from '@/lib/mock-data';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { useTranslation } from '@/hooks/use-translation';
 
 export default function ChallengesPage() {
+    const { t } = useTranslation();
     return (
         <div className="bg-background flex flex-col h-full">
             <header className="sticky top-0 bg-background/80 backdrop-blur-sm z-10 p-4 border-b flex items-center gap-4">
@@ -16,7 +18,7 @@ export default function ChallengesPage() {
                     </Link>
                 </Button>
                 <h1 className="text-xl font-headline font-bold text-primary text-center flex-1">
-                    All Challenges
+                    {t('allChallenges')}
                 </h1>
                 <Button variant="ghost" size="icon" className="opacity-0 cursor-default">
                     <ChevronLeft className="h-6 w-6" />

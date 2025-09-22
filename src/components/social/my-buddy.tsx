@@ -42,7 +42,7 @@ function SharedRoutineProgressCard({ buddy, routine: initialRoutine }: { buddy: 
                  <div className="space-y-3">
                     <div>
                         <div className="flex justify-between items-center mb-1 text-sm font-medium">
-                            <span className="text-muted-foreground">{buddy.name}'s Progress</span>
+                            <span className="text-muted-foreground">{buddy.name}'s {t('progress')}</span>
                             <span className="text-primary">{Math.round(buddyProgressPercentage)}%</span>
                         </div>
                         <Progress value={buddyProgressPercentage} className="h-2" />
