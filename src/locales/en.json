@@ -329,7 +329,8 @@
   "noPendingProposals": "No Pending Proposals",
   "noPendingProposalsDesc": "Routine proposals from your buddies will appear here.",
   "noSharedRoutines": "No Active Shared Routines",
-  "noSharedRoutinesDesc": "Accept a proposal or propose a routine to a buddy to start tracking your progress together."
+  "noSharedRoutinesDesc": "Propose or accept a routine with a buddy to start tracking progress together.",
+  "ayatKarima": "Ayat-e-Karima",
+  "recitations": "Recitations",
+  "reset": "Reset"
 }
-
-    
