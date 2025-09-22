@@ -172,11 +172,7 @@ function CompletedRoutineCard({ sharedRoutine }: { sharedRoutine: SharedRoutineT
 
 export function SharedRoutines() {
     const { t } = useTranslation();
-    const [routines, setRoutines] = useState(mockSharedRoutines);
-
-    const handleAction = () => {
-        setRoutines([...mockSharedRoutines]);
-    };
+    const [routines] = useState(mockSharedRoutines);
 
     const activeRoutines = routines.filter(r => r.status === 'active' && (r.proposeeId === currentUserId || r.proposerId === currentUserId));
     const completedRoutines = routines.filter(r => r.status === 'completed' && (r.proposeeId === currentUserId || r.proposerId === currentUserId));
@@ -198,14 +194,6 @@ export function SharedRoutines() {
 
     return (
         <div className="space-y-6">
-            {pendingForUser.length > 0 && (
-                <div>
-                    <h2 className="text-xl font-headline text-primary mb-2">{t('pendingProposals')}</h2>
-                    <div className="space-y-4">
-                        {pendingForUser.map(r => <PendingRoutineCard key={r.id} sharedRoutine={r} onAction={handleAction} />)}
-                    </div>
-                </div>
-            )}
             {activeRoutines.length > 0 && (
                  <div>
                     <h2 className="text-xl font-headline text-primary mb-2">{t('activeRoutines')}</h2>
