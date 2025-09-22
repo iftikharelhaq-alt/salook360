@@ -332,5 +332,7 @@
   "noSharedRoutinesDesc": "Propose or accept a routine with a buddy to start tracking progress together.",
   "ayatKarima": "Ayat-e-Karima",
   "recitations": "Recitations",
-  "reset": "Reset"
+  "reset": "Reset",
+  "yourAkhiraStock": "Your Akhira Stock",
+  "totalRecitations": "Total Recitations"
 }
