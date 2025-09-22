@@ -313,66 +313,95 @@ export const mockSharedRoutine: Routine = {
     ],
 }
 
+// Add the shared routine to the main routines list so it can be found by ID
 mockRoutines.push(mockSharedRoutine);
+// Also make it available as a template
 mockTemplates.push({ ...mockSharedRoutine, isTemplate: true });
 
 
 export const mockSharedRoutines: SharedRoutine[] = [
+    // A routine proposed TO the current user ('u5'), waiting for action
+    {
+        id: 'shr-pending-for-me',
+        routineId: 't2', // Prophetic Diet Basics
+        proposerId: 'u1', // Proposed by Aisha
+        proposeeId: 'u5', // Proposed to me
+        status: 'pending',
+        progress: {
+            'u5': [],
+            'u1': []
+        }
+    },
     // An active routine with a buddy
     {
-        id: 'shr1',
-        routineId: 'sr1',
-        proposerId: 'u2',
-        proposeeId: 'u5',
+        id: 'shr-active',
+        routineId: 'sr1', // 7-Day Quran Habit
+        proposerId: 'u2', // Proposed by Bilal
+        proposeeId: 'u5', // Proposed to me (and I accepted)
         status: 'active',
         progress: {
-            'u5': [
+            'u5': [ // My progress
                 { id: 'sr1-1', completed: true },
-                { id: 'sr1-2', completed: false },
+                { id: 'sr1-2', completed: true },
                 { id: 'sr1-3', completed: false },
                 { id: 'sr1-4', completed: false },
                 { id: 'sr1-5', completed: false },
                 { id: 'sr1-6', completed: false },
                 { id: 'sr1-7', completed: false },
             ],
-            'u2': [
+            'u2': [ // Bilal's progress
                 { id: 'sr1-1', completed: true },
                 { id: 'sr1-2', completed: true },
                 { id: 'sr1-3', completed: true },
                 { id: 'sr1-4', completed: true },
-                { id: 'sr1-5', completed: true },
+                { id: 'sr1-5', completed: false },
                 { id: 'sr1-6', completed: false },
                 { id: 'sr1-7', completed: false },
             ]
         }
     },
-    // A routine proposed TO the current user, waiting for action
+    // A routine proposed BY the current user ('u5') that is still pending
     {
-        id: 'shr2',
-        routineId: 't2',
-        proposerId: 'u1',
-        proposeeId: 'u5',
+        id: 'shr-sent-pending',
+        routineId: 't4', // Digital Detox
+        proposerId: 'u5', // Proposed by me
+        proposeeId: 'u2', // Proposed to Bilal
         status: 'pending',
-        progress: { 'u5': [], 'u1': [] }
+        progress: {
+            'u5': [],
+            'u2': []
+        }
     },
-    // A routine proposed BY the current user that is still pending
+    // A routine proposed BY the current user ('u5') that was declined
     {
-        id: 'shr3',
-        routineId: 't4',
-        proposerId: 'u5',
-        proposeeId: 'u2',
-        status: 'pending',
-        progress: { 'u5': [], 'u2': [] }
-    },
-     // A routine proposed BY the current user that was declined
-    {
-        id: 'shr4',
-        routineId: 't1',
-        proposerId: 'u5',
-        proposeeId: 'u4',
+        id: 'shr-sent-declined',
+        routineId: 't1', // Morning Athkar
+        proposerId: 'u5', // Proposed by me
+        proposeeId: 'u4', // Proposed to Yusuf
         status: 'declined',
-        progress: { 'u5': [], 'u4': [] }
+        progress: {
+            'u5': [],
+            'u4': []
+        }
+    },
+    // A completed routine
+    {
+        id: 'shr-completed',
+        routineId: '2', // Daily Steps Goal
+        proposerId: 'u5',
+        proposeeId: 'u1',
+        status: 'completed',
+        progress: {
+            'u5': [
+                {id: '2-1', completed: true},
+                {id: '2-2', completed: true},
+                {id: '2-3', completed: true},
+            ],
+            'u1': [
+                {id: '2-1', completed: true},
+                {id: '2-2', completed: true},
+                {id: '2-3', completed: true},
+            ]
+        }
     }
 ];
-
-    
