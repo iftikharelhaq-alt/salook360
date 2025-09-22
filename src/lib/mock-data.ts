@@ -297,7 +297,7 @@ export const mockSharedRoutine: Routine = {
 }
 
 // Add the shared routine to the main routines list so it can be found by ID
-mockRoutines.push(mockSharedRoutine);
+// mockRoutines.push(mockSharedRoutine);
 // Also make it available as a template
 mockTemplates.push({ ...mockSharedRoutine, isTemplate: true });
 
@@ -315,6 +315,18 @@ export const mockSharedRoutines: SharedRoutine[] = [
             'u1': []
         }
     },
+     // A routine proposed BY the current user ('u5') that is still pending
+    {
+        id: 'shr-sent-by-me-pending',
+        routineId: 't4', // Digital Detox
+        proposerId: 'u5', // Proposed by me
+        proposeeId: 'u2', // Proposed to Bilal
+        status: 'pending',
+        progress: {
+            'u5': [],
+            'u2': []
+        }
+    },
     // An active routine with a buddy
     {
         id: 'shr-active',
@@ -330,7 +342,7 @@ export const mockSharedRoutines: SharedRoutine[] = [
                 { id: 'sr1-4', completed: false },
                 { id: 'sr1-5', completed: false },
                 { id: 'sr1-6', completed: false },
-                { id: 'sr1-7', completed: false },
+                { id_A: 'sr1-7', completed: false },
             ],
             'u2': [ // Bilal's progress
                 { id: 'sr1-1', completed: true },
@@ -341,18 +353,6 @@ export const mockSharedRoutines: SharedRoutine[] = [
                 { id: 'sr1-6', completed: false },
                 { id: 'sr1-7', completed: false },
             ]
-        }
-    },
-    // A routine proposed BY the current user ('u5') that is still pending
-    {
-        id: 'shr-sent-pending',
-        routineId: 't4', // Digital Detox
-        proposerId: 'u5', // Proposed by me
-        proposeeId: 'u2', // Proposed to Bilal
-        status: 'pending',
-        progress: {
-            'u5': [],
-            'u2': []
         }
     },
     // A routine proposed BY the current user ('u5') that was declined
