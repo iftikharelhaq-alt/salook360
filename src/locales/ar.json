@@ -291,10 +291,7 @@
   "proposalSent": "تم إرسال الاقتراح!",
   "proposalSentDesc": "تم إرسال اقتراح الروتين الخاص بك. سيظهر تحت 'الروتينات النشطة' بمجرد قبوله.",
   "pendingProposals": "الاقتراحات المعلقة",
-  "activeRoutines": "الروتينات النشطة",
   "completedRoutines": "الروتينات المكتملة",
-  "noSharedRoutines": "لا توجد روتينات مشتركة بعد",
-  "noSharedRoutinesDesc": "اقترح روتينًا على صديق لبدء رحلتكما المشتركة.",
   "proposedBy": "مقترح من {name}",
   "accept": "قبول",
   "decline": "رفض",
@@ -319,7 +316,7 @@
   "proposedTo": "مقترح إلى {name}",
   "pending": "قيد الانتظار",
   "declined": "مرفوض",
-  "sharedRoutines": "الروتينات المشتركة",
+  "sharedRoutineTracker": "متتبع الروتين المشترك",
   "manageConnections": "إدارة الاتصالات",
   "manageConnectionsDesc": "عرض رفاقك وإدارة الطلبات المعلقة.",
   "noChallengesYet": "لا توجد تحديات بعد",
@@ -330,5 +327,7 @@
   "noSentProposals": "لا توجد اقتراحات مرسلة",
   "noSentProposalsDesc": "اقترح روتيناً على صديق للبدء!",
   "noPendingProposals": "لا توجد اقتراحات معلقة",
-  "noPendingProposalsDesc": "ستظهر هنا اقتراحات الروتين من أصدقائك."
+  "noPendingProposalsDesc": "ستظهر هنا اقتراحات الروتين من أصدقائك.",
+  "noSharedRoutines": "لا توجد روتينات مشتركة نشطة",
+  "noSharedRoutinesDesc": "اقبل اقتراحًا أو اقترح روتينًا على صديق لبدء تتبع تقدمكما معًا."
 }

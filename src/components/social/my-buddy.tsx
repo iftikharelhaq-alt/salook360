@@ -177,29 +177,24 @@ export function SharedRoutines() {
     const activeRoutines = routines.filter(r => r.status === 'active' && (r.proposeeId === currentUserId || r.proposerId === currentUserId));
     const completedRoutines = routines.filter(r => r.status === 'completed' && (r.proposeeId === currentUserId || r.proposerId === currentUserId));
 
-    if (activeRoutines.length === 0) {
-        return (
-             <div className="text-center py-10 px-4 mt-4 border-2 border-dashed rounded-lg">
-                <Users className="mx-auto h-12 w-12 text-muted-foreground" />
-                <h3 className="mt-4 text-lg font-semibold text-foreground">{t('noSharedRoutines')}</h3>
-                <p className="text-sm text-muted-foreground mt-2">
-                    {t('noSharedRoutinesDesc')}
-                </p>
-            </div>
-        );
-    }
-
-
     return (
         <div className="space-y-6">
-            {activeRoutines.length > 0 && (
-                 <div>
-                    <h2 className="text-xl font-headline text-primary mb-2">Shared Routine Tracker</h2>
+            <div>
+                <h2 className="text-xl font-headline text-primary mb-4">{t('sharedRoutineTracker')}</h2>
+                 {activeRoutines.length > 0 ? (
                     <div className="space-y-4">
                         {activeRoutines.map(r => <ActiveRoutineCard key={r.id} sharedRoutine={r} />)}
                     </div>
-                </div>
-            )}
+                ) : (
+                    <div className="text-center py-6 px-4 border-2 border-dashed rounded-lg">
+                        <Users className="mx-auto h-12 w-12 text-muted-foreground" />
+                        <h3 className="mt-4 text-lg font-semibold text-foreground">{t('noSharedRoutines')}</h3>
+                        <p className="text-sm text-muted-foreground mt-2">
+                            {t('noSharedRoutinesDesc')}
+                        </p>
+                    </div>
+                )}
+            </div>
             
             {(completedRoutines.length > 0) && (
                  <Sheet>

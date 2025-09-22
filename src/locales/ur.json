@@ -291,10 +291,7 @@
   "proposalSent": "تجویز بھیج دی گئی!",
   "proposalSentDesc": "آپ کی روٹین کی تجویز بھیج دی گئی ہے۔ قبول ہونے کے بعد یہ 'فعال روٹینز' کے تحت ظاہر ہوگی۔",
   "pendingProposals": "زیر التواء تجاویز",
-  "activeRoutines": "فعال روٹینز",
   "completedRoutines": "مکمل شدہ روٹینز",
-  "noSharedRoutines": "ابھی تک کوئی مشترکہ روٹینز نہیں ہیں",
-  "noSharedRoutinesDesc": "اپنے مشترکہ سفر کو شروع کرنے کے لیے کسی دوست کو روٹین تجویز کریں۔",
   "proposedBy": "{name} کی طرف سے تجویز کردہ",
   "accept": "قبول کریں",
   "decline": "مسترد کریں",
@@ -319,7 +316,7 @@
   "proposedTo": "کو تجویز کیا گیا {name}",
   "pending": "زیر التواء",
   "declined": "مسترد کر دیا گیا",
-  "sharedRoutines": "مشترکہ معمولات",
+  "sharedRoutineTracker": "مشترکہ روٹین ٹریکر",
   "manageConnections": "رابطوں کا نظم کریں",
   "manageConnectionsDesc": "اپنے دوستوں کو دیکھیں اور زیر التواء درخواستوں کا نظم کریں۔",
   "noChallengesYet": "ابھی تک کوئی چیلنج نہیں ہے",
@@ -330,5 +327,7 @@
   "noSentProposals": "کوئی بھیجی گئی تجاویز نہیں ہیں",
   "noSentProposalsDesc": "شروع کرنے کے لیے کسی دوست کو روٹین تجویز کریں!",
   "noPendingProposals": "کوئی زیر التواء تجاویز نہیں ہیں",
-  "noPendingProposalsDesc": "آپ کے دوستوں سے روٹین کی تجاویز یہاں ظاہر ہوں گی۔"
+  "noPendingProposalsDesc": "آپ کے دوستوں سے روٹین کی تجاویز یہاں ظاہر ہوں گی۔",
+  "noSharedRoutines": "کوئی فعال مشترکہ معمولات نہیں",
+  "noSharedRoutinesDesc": "ایک تجویز قبول کریں یا کسی دوست کو ایک معمول تجویز کریں تاکہ آپ اپنی پیشرفت کو ایک ساتھ ٹریک کرنا شروع کر سکیں۔"
 }

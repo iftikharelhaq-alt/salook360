@@ -291,10 +291,7 @@
   "proposalSent": "Proposal Sent!",
   "proposalSentDesc": "Your routine proposal has been sent. It will appear under 'Active Routines' once accepted.",
   "pendingProposals": "Pending Proposals",
-  "activeRoutines": "Active Routines",
   "completedRoutines": "Completed Routines",
-  "noSharedRoutines": "No Shared Routines Yet",
-  "noSharedRoutinesDesc": "Propose a routine to a buddy to get started on your shared journey.",
   "proposedBy": "Proposed by {name}",
   "accept": "Accept",
   "decline": "Decline",
@@ -319,7 +316,7 @@
   "proposedTo": "Proposed to {name}",
   "pending": "Pending",
   "declined": "Declined",
-  "sharedRoutines": "Shared Routines",
+  "sharedRoutineTracker": "Shared Routine Tracker",
   "manageConnections": "Manage Connections",
   "manageConnectionsDesc": "View your buddies and manage pending requests.",
   "noChallengesYet": "No Challenges Yet",
@@ -330,5 +327,7 @@
   "noSentProposals": "No Sent Proposals",
   "noSentProposalsDesc": "Propose a routine to a buddy to get started!",
   "noPendingProposals": "No Pending Proposals",
-  "noPendingProposalsDesc": "Routine proposals from your buddies will appear here."
+  "noPendingProposalsDesc": "Routine proposals from your buddies will appear here.",
+  "noSharedRoutines": "No Active Shared Routines",
+  "noSharedRoutinesDesc": "Accept a proposal or propose a routine to a buddy to start tracking your progress together."
 }
