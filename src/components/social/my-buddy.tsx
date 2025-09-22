@@ -138,6 +138,14 @@ function ActiveRoutineCard({ sharedRoutine }: { sharedRoutine: SharedRoutineType
         toast({ title: t('buddyNudged'), description: t('buddyNudgedDesc', { name: buddy.name }) });
     }
 
+    const routineSteps = userSteps.map(step => {
+        const stepData = routine.steps.find(s => s.id === step.id);
+        return {
+            ...step,
+            text: stepData?.textKey ? t(stepData.textKey) : (stepData?.text || '')
+        }
+    });
+
     return (
         <Card className="overflow-hidden shadow-lg border-primary/10 transform hover:shadow-xl transition-shadow duration-300 w-full">
             <CardHeader className="p-4">
@@ -163,16 +171,13 @@ function ActiveRoutineCard({ sharedRoutine }: { sharedRoutine: SharedRoutineType
                 </div>
                  <Separator />
                 <div className="space-y-3 max-h-32 overflow-y-auto pr-2">
-                     {userSteps.map((step) => {
-                        const stepData = routine.steps.find(s => s.id === step.id);
-                        const stepText = stepData?.textKey ? t(stepData.textKey) : (stepData?.text || '');
-                        return (
+                     {routineSteps.map((step) => (
                             <div key={step.id} className="flex items-center gap-3">
                                 <Checkbox id={`user-${step.id}`} checked={step.completed} onCheckedChange={() => handleStepToggle(step.id)} />
-                                <label htmlFor={`user-${step.id}`} className={cn("text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70", step.completed && "line-through text-muted-foreground")}>{stepText}</label>
+                                <label htmlFor={`user-${step.id}`} className={cn("text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70", step.completed && "line-through text-muted-foreground")}>{step.text}</label>
                             </div>
                         )
-                    })}
+                    )}
                 </div>
             </CardContent>
             <CardFooter className="bg-card p-2 border-t">
