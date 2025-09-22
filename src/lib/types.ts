@@ -13,7 +13,7 @@ export type Routine = {
   title?: string;
   titleKey?: string;
   pillar: Pillar;
-  steps: Step[];
+  steps: Omit<Step, 'completed'>[];
   isTemplate?: boolean;
   description?: string;
   creatorId?: string;
@@ -74,12 +74,14 @@ export type BuddyRequest = {
 export type Language = 'English' | 'Arabic' | 'Urdu';
 
 export type SharedRoutine = {
-    id: string;
+    id:string;
     routineId: string;
     proposerId: string;
     proposeeId: string;
     status: 'pending' | 'active' | 'completed';
     progress: {
-        [userId: string]: Step[];
+        [userId: string]: Omit<Step, 'text' | 'textKey'>[];
     };
 };
+
+    

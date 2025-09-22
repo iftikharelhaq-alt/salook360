@@ -1,6 +1,6 @@
 
 import type { Routine, Post, User, Pillar, Challenge, ChallengeCategory, BuddyRequest, SharedRoutine } from './types';
-import { HandHeart, Smile, BookOpen, Users, Droplets, Bird, Briefcase } from 'lucide-react';
+import { HandHeart, Smile, BookOpen, Users, Droplets, Bird, Briefcase, Shield } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 export const mockUsers: User[] = [
@@ -29,10 +29,10 @@ export const mockTemplates: Routine[] = [
     isTemplate: true,
     creatorId: 'u1',
     steps: [
-      { id: 't1-1', text: 'Recite Ayat al-Kursi', completed: false },
-      { id: 't1-2', text: 'Say "SubhanAllah", "Alhamdulillah", "Allahu Akbar" (33 times each)', completed: false },
-      { id: 't1-3', text: 'Recite morning supplications (e.g., from Hisnul Muslim)', completed: false },
-      { id: 't1-4', text: 'Set a positive intention for the day', completed: false },
+      { id: 't1-1', text: 'Recite Ayat al-Kursi' },
+      { id: 't1-2', text: 'Say "SubhanAllah", "Alhamdulillah", "Allahu Akbar" (33 times each)' },
+      { id: 't1-3', text: 'Recite morning supplications (e.g., from Hisnul Muslim)' },
+      { id: 't1-4', text: 'Set a positive intention for the day' },
     ],
   },
   {
@@ -43,11 +43,11 @@ export const mockTemplates: Routine[] = [
     isTemplate: true,
     creatorId: 'u2',
     steps: [
-      { id: 't2-1', text: 'Start meals with "Bismillah"', completed: false },
-      { id: 't2-2', text: 'Eat with your right hand', completed: false },
-      { id: 't2-3', text: 'Incorporate dates, honey, and olives into your diet', completed: false },
-      { id: 't2-4', text: 'Practice mindful eating, filling 1/3 stomach for food, 1/3 for water, 1/3 for air', completed: false },
-      { id: 't2-5', text: 'Avoid overeating', completed: false },
+      { id: 't2-1', text: 'Start meals with "Bismillah"' },
+      { id: 't2-2', text: 'Eat with your right hand' },
+      { id: 't2-3', text: 'Incorporate dates, honey, and olives into your diet' },
+      { id: 't2-4', text: 'Practice mindful eating, filling 1/3 stomach for food, 1/3 for water, 1/3 for air' },
+      { id: 't2-5', text: 'Avoid overeating' },
     ],
   },
   {
@@ -58,13 +58,13 @@ export const mockTemplates: Routine[] = [
     isTemplate: true,
     creatorId: 'u3',
     steps: [
-      { id: 't3-1', text: 'Day 1: Read Surah Al-Fatihah with translation', completed: false },
-      { id: 't3-2', text: 'Day 2: Read first 5 verses of Surah Al-Baqarah', completed: false },
-      { id: 't3-3', text: 'Read a page from a Juz you enjoy', completed: false },
-      { id: 't3-4', text: 'Listen to a short Quran recitation', completed: false },
-      { id: 't3-5', text: 'Reflect on one verse that stood out to you', completed: false },
-      { id: 't3-6', text: 'Learn the meaning of a new Arabic word from the Quran', completed: false },
-      { id: 't3-7', text: 'Share what you learned with a friend or family member', completed: false },
+      { id: 't3-1', text: 'Day 1: Read Surah Al-Fatihah with translation' },
+      { id: 't3-2', text: 'Day 2: Read first 5 verses of Surah Al-Baqarah' },
+      { id: 't3-3', text: 'Read a page from a Juz you enjoy' },
+      { id: 't3-4', text: 'Listen to a short Quran recitation' },
+      { id: 't3-5', text: 'Reflect on one verse that stood out to you' },
+      { id: 't3-6', text: 'Learn the meaning of a new Arabic word from the Quran' },
+      { id: 't3-7', text: 'Share what you learned with a friend or family member' },
     ],
   },
    {
@@ -75,10 +75,10 @@ export const mockTemplates: Routine[] = [
     isTemplate: true,
     creatorId: 'u4',
     steps: [
-      { id: 't4-1', text: 'No phone for the first hour of the day', completed: false },
-      { id: 't4-2', text: 'Set a 30-minute time limit for social media', completed: false },
-      { id: 't4-3', text: 'Turn off non-essential notifications', completed: false },
-      { id: 't4-4', text: 'Read a physical book for 15 minutes', completed: false },
+      { id: 't4-1', text: 'No phone for the first hour of the day' },
+      { id: 't4-2', text: 'Set a 30-minute time limit for social media' },
+      { id: 't4-3', text: 'Turn off non-essential notifications' },
+      { id: 't4-4', text: 'Read a physical book for 15 minutes' },
     ],
   },
 ];
@@ -90,15 +90,15 @@ export const mockRoutines: Routine[] = [
     titleKey: 'dailySalah',
     pillar: 'Faith',
     steps: [
-      { id: '1-1', textKey: 'fajr', completed: true },
-      { id: '1-9', textKey: 'ishraaq', completed: false },
-      { id: '1-6', textKey: 'chasht', completed: false },
-      { id: '1-2', textKey: 'dhuhr', completed: true },
-      { id: '1-3', textKey: 'asr', completed: false },
-      { id: '1-4', textKey: 'maghrib', completed: false },
-      { id: '1-7', textKey: 'awabeen', completed: false },
-      { id: '1-5', textKey: 'isha', completed: false },
-      { id: '1-8', textKey: 'tahajjud', completed: false },
+      { id: '1-1', textKey: 'fajr' },
+      { id: '1-9', textKey: 'ishraaq' },
+      { id: '1-6', textKey: 'chasht' },
+      { id: '1-2', textKey: 'dhuhr' },
+      { id: '1-3', textKey: 'asr' },
+      { id: '1-4', textKey: 'maghrib' },
+      { id: '1-7', textKey: 'awabeen' },
+      { id: '1-5', textKey: 'isha' },
+      { id: '1-8', textKey: 'tahajjud' },
     ],
   },
   {
@@ -106,14 +106,14 @@ export const mockRoutines: Routine[] = [
     titleKey: 'waterIntake',
     pillar: 'Fitness',
     steps: [
-      { id: '4-1', text: 'Glass 1', completed: true },
-      { id: '4-2', text: 'Glass 2', completed: true },
-      { id: '4-3', text: 'Glass 3', completed: false },
-      { id: '4-4', text: 'Glass 4', completed: false },
-      { id: '4-5', text: 'Glass 5', completed: false },
-      { id: '4-6', text: 'Glass 6', completed: false },
-      { id: '4-7', text: 'Glass 7', completed: false },
-      { id: '4-8', text: 'Glass 8', completed: false },
+      { id: '4-1', text: 'Glass 1' },
+      { id: '4-2', text: 'Glass 2' },
+      { id: '4-3', text: 'Glass 3' },
+      { id: '4-4', text: 'Glass 4' },
+      { id: '4-5', text: 'Glass 5' },
+      { id: '4-6', text: 'Glass 6' },
+      { id: '4-7', text: 'Glass 7' },
+      { id: '4-8', text: 'Glass 8' },
     ]
   },
   {
@@ -121,9 +121,9 @@ export const mockRoutines: Routine[] = [
     titleKey: 'dailyStepsGoal',
     pillar: 'Fitness',
     steps: [
-      { id: '2-1', textKey: 'morningWalk', completed: true },
-      { id: '2-2', textKey: 'lunchBreakWalk', completed: false },
-      { id: '2-3', textKey: 'eveningStroll', completed: false },
+      { id: '2-1', textKey: 'morningWalk' },
+      { id: '2-2', textKey: 'lunchBreakWalk' },
+      { id: '2-3', textKey: 'eveningStroll' },
     ],
   },
   {
@@ -131,10 +131,10 @@ export const mockRoutines: Routine[] = [
     titleKey: 'deepWorkTips',
     pillar: 'Focus',
     steps: [
-      { id: '3-1', textKey: 'eliminateDistractions', completed: false },
-      { id: '3-2', textKey: 'usePomodoro', completed: false },
-      { id: '3-3', textKey: 'defineMostImportantTask', completed: false },
-      { id: '3-4', textKey: 'scheduleDeepWork', completed: false },
+      { id: '3-1', textKey: 'eliminateDistractions' },
+      { id: '3-2', textKey: 'usePomodoro' },
+      { id: '3-3', textKey: 'defineMostImportantTask' },
+      { id: '3-4', textKey: 'scheduleDeepWork' },
     ],
   },
   {
@@ -142,9 +142,9 @@ export const mockRoutines: Routine[] = [
     titleKey: 'todaysToDoList',
     pillar: 'Focus',
     steps: [
-      { id: '5-1', textKey: 'planTop3Priorities', completed: false },
-      { id: '5-2', textKey: 'reviewYesterdaysAccomplishments', completed: false },
-      { id: '5-3', textKey: 'tidyWorkspace', completed: false },
+      { id: '5-1', textKey: 'planTop3Priorities' },
+      { id: '5-2', textKey: 'reviewYesterdaysAccomplishments' },
+      { id: '5-3', textKey: 'tidyWorkspace' },
     ],
   },
 ];
@@ -188,6 +188,7 @@ export const challengeIcons: { [key: string]: LucideIcon } = {
     Droplets,
     Bird,
     Briefcase,
+    Shield,
 };
 
 export const mockChallenges: Challenge[] = [
@@ -306,13 +307,13 @@ export const mockSharedRoutine: Routine = {
     creatorId: 'u3',
     description: 'Build a consistent relationship with the Quran over 7 days with a buddy.',
     steps: [
-      { id: 'sr1-1', textKey: 'quranHabitDay1', completed: false },
-      { id: 'sr1-2', textKey: 'quranHabitDay2', completed: false },
-      { id: 'sr1-3', textKey: 'quranHabitDay3', completed: false },
-      { id: 'sr1-4', textKey: 'quranHabitDay4', completed: false },
-      { id: 'sr1-5', textKey: 'quranHabitDay5', completed: false },
-      { id: 'sr1-6', textKey: 'quranHabitDay6', completed: false },
-      { id: 'sr1-7', textKey: 'quranHabitDay7', completed: false },
+      { id: 'sr1-1', textKey: 'quranHabitDay1' },
+      { id: 'sr1-2', textKey: 'quranHabitDay2' },
+      { id: 'sr1-3', textKey: 'quranHabitDay3' },
+      { id: 'sr1-4', textKey: 'quranHabitDay4' },
+      { id: 'sr1-5', textKey: 'quranHabitDay5' },
+      { id: 'sr1-6', textKey: 'quranHabitDay6' },
+      { id: 'sr1-7', textKey: 'quranHabitDay7' },
     ],
 }
 
@@ -343,5 +344,30 @@ export const mockSharedRoutines: SharedRoutine[] = [
                 { id: 'sr1-7', completed: false },
             ]
         }
+    },
+    {
+        id: 'shr2',
+        routineId: 't2',
+        proposerId: 'u1',
+        proposeeId: 'u5',
+        status: 'pending',
+        progress: {
+            'u5': [
+                { id: 't2-1', completed: false },
+                { id: 't2-2', completed: false },
+                { id: 't2-3', completed: false },
+                { id: 't2-4', completed: false },
+                { id: 't2-5', completed: false },
+            ],
+            'u1': [
+                 { id: 't2-1', completed: false },
+                { id: 't2-2', completed: false },
+                { id: 't2-3', completed: false },
+                { id: 't2-4', completed: false },
+                { id: 't2-5', completed: false },
+            ]
+        }
     }
 ];
+
+    

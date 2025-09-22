@@ -11,8 +11,8 @@ import { generateDashboardTip } from "@/ai/flows/generate-dashboard-tip";
 import { chat as chatFlow } from "@/ai/flows/chat";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
-import type { Routine, Message, SharedRoutine } from '@/lib/types';
-import { mockRoutines, mockSharedRoutines, mockTemplates } from "./mock-data";
+import type { Routine, Message, SharedRoutine, Step } from '@/lib/types';
+import { mockRoutines, mockSharedRoutines, mockTemplates, mockSharedRoutine } from "./mock-data";
 
 const routineSchema = z.object({
   prompt: z.string().min(10, "Please provide a more detailed prompt."),
@@ -143,24 +143,32 @@ export async function chat(input: { messages: Message[] }) {
 // Buddy Hub Actions
 export async function proposeRoutineToBuddy(routineData: Omit<Routine, 'id'>, proposeeId: string) {
     const newRoutineId = `routine-${Date.now()}`;
+    // Create a new routine object from the proposal data
     const newRoutine: Routine = { ...routineData, id: newRoutineId };
     
-    // In a real app, you'd save this to a 'routines' collection in Firestore
+    // In a real app, this would be saved to a persistent 'routines' collection.
+    // For now, we add it to our in-memory mock data.
+    // We add it to both `mockRoutines` and `mockSharedRoutine` to ensure it can be found.
     mockRoutines.push(newRoutine);
+    if (mockSharedRoutine.id !== newRoutine.id) {
+      mockRoutines.push(mockSharedRoutine)
+    }
 
+
+    // Create the shared routine object with a 'pending' status
     const newSharedRoutine: SharedRoutine = {
         id: `shared-${Date.now()}`,
         routineId: newRoutineId,
-        proposerId: 'u5', // Mock current user
+        proposerId: 'u5', // Mocked current user ID
         proposeeId: proposeeId,
         status: 'pending',
         progress: {
-            ['u5']: newRoutine.steps.map(s => ({...s, completed: false})),
-            [proposeeId]: newRoutine.steps.map(s => ({...s, completed: false})),
+            ['u5']: newRoutine.steps.map(s => ({ id: s.id, completed: false })),
+            [proposeeId]: newRoutine.steps.map(s => ({ id: s.id, completed: false })),
         }
     };
     
-    // In a real app, you'd save this to a 'shared_routines' collection
+    // Add the new proposal to our mock data
     mockSharedRoutines.push(newSharedRoutine);
     
     revalidatePath('/'); // Revalidate home page to update social hub
@@ -182,10 +190,12 @@ export async function declineRoutineProposal(sharedRoutineId: string) {
     revalidatePath('/');
 }
 
-export async function updateSharedRoutineProgress(sharedRoutineId: string, userSteps: any[]) {
+export async function updateSharedRoutineProgress(sharedRoutineId: string, userSteps: Omit<Step, 'text' | 'textKey'>[]) {
     const routine = mockSharedRoutines.find(r => r.id === sharedRoutineId);
     if (routine) {
         routine.progress['u5'] = userSteps; // Mock current user
     }
     revalidatePath('/');
 }
+
+    

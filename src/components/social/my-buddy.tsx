@@ -8,7 +8,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Button } from "../ui/button";
 import Link from 'next/link';
 import { Checkbox } from '../ui/checkbox';
-import { ArrowRight, Bell, Check, CheckCircle, Flame, Send, Target, ThumbsUp, Users, X } from "lucide-react";
+import { ArrowRight, Bell, Check, CheckCircle, Flame, Send, Shield, Target, ThumbsUp, Users, X } from "lucide-react";
 import { Progress } from "../ui/progress";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "../ui/carousel";
 import { mockSharedRoutine, mockRoutines, mockUsers, mockSharedRoutines } from "@/lib/mock-data";
@@ -38,9 +38,11 @@ function PendingRoutineCard({ sharedRoutine, onAction }: { sharedRoutine: Shared
 
     if (!routine || !proposer) return null;
 
+    const routineTitle = routine.titleKey ? t(routine.titleKey) : routine.title;
+
     const handleAccept = async () => {
         await acceptRoutineProposal(sharedRoutine.id);
-        toast({ title: t('proposalAccepted'), description: t('proposalAcceptedDesc', { routine: routine.title, name: proposer.name }) });
+        toast({ title: t('proposalAccepted'), description: t('proposalAcceptedDesc', { routine: routineTitle, name: proposer.name }) });
         onAction();
     }
     
@@ -53,7 +55,7 @@ function PendingRoutineCard({ sharedRoutine, onAction }: { sharedRoutine: Shared
     return (
         <Card className="border-dashed border-accent">
             <CardHeader>
-                <CardTitle className="font-headline text-lg">{routine.titleKey ? t(routine.titleKey) : routine.title}</CardTitle>
+                <CardTitle className="font-headline text-lg">{routineTitle}</CardTitle>
                 <CardDescription>{t('proposedBy', { name: proposer.name })}</CardDescription>
             </CardHeader>
             <CardContent>
@@ -67,7 +69,7 @@ function PendingRoutineCard({ sharedRoutine, onAction }: { sharedRoutine: Shared
     )
 }
 
-function ActiveRoutineCard({ sharedRoutine, onAction }: { sharedRoutine: SharedRoutineType, onAction: () => void }) {
+function ActiveRoutineCard({ sharedRoutine }: { sharedRoutine: SharedRoutineType }) {
     const { t } = useTranslation();
     const { toast } = useToast();
     const routine = mockRoutines.concat(mockSharedRoutine).find(r => r.id === sharedRoutine.routineId);
@@ -81,7 +83,7 @@ function ActiveRoutineCard({ sharedRoutine, onAction }: { sharedRoutine: SharedR
 
     const routineTitle = routine.titleKey ? t(routine.titleKey) : routine.title;
     
-    const buddyProgress = calculateProgress(sharedRoutine.progress[buddy.id]);
+    const buddyProgress = calculateProgress(sharedRoutine.progress[buddy.id] || []);
     const userProgress = calculateProgress(userSteps);
 
     const handleStepToggle = async (stepId: string) => {
@@ -120,11 +122,12 @@ function ActiveRoutineCard({ sharedRoutine, onAction }: { sharedRoutine: SharedR
                  <Separator />
                 <div className="space-y-3 max-h-32 overflow-y-auto pr-2">
                      {userSteps.map((step) => {
-                        const stepText = routine.steps.find(s => s.id === step.id)?.textKey;
+                        const stepData = routine.steps.find(s => s.id === step.id);
+                        const stepText = stepData?.textKey ? t(stepData.textKey) : (stepData?.text || '');
                         return (
                             <div key={step.id} className="flex items-center gap-3">
                                 <Checkbox id={`user-${step.id}`} checked={step.completed} onCheckedChange={() => handleStepToggle(step.id)} />
-                                <label htmlFor={`user-${step.id}`} className={cn("text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70", step.completed && "line-through text-muted-foreground")}>{stepText ? t(stepText) : step.text}</label>
+                                <label htmlFor={`user-${step.id}`} className={cn("text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70", step.completed && "line-through text-muted-foreground")}>{stepText}</label>
                             </div>
                         )
                     })}
@@ -195,7 +198,7 @@ export function SharedRoutines({ buddies }: { buddies?: User[] }) {
                  <div>
                     <h2 className="text-xl font-headline text-primary mb-2">{t('activeRoutines')}</h2>
                     <div className="space-y-4">
-                        {activeRoutines.map(r => <ActiveRoutineCard key={r.id} sharedRoutine={r} onAction={handleAction} />)}
+                        {activeRoutines.map(r => <ActiveRoutineCard key={r.id} sharedRoutine={r} />)}
                     </div>
                 </div>
             )}
@@ -259,3 +262,5 @@ export function MyBuddies({ buddies }: { buddies?: User[] }) {
         </ScrollArea>
     );
 }
+
+    
