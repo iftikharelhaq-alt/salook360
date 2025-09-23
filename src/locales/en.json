@@ -388,7 +388,13 @@
   "accountDeactivatedTitle": "Account Deactivated",
   "accountDeactivatedDesc": "You have 90 days to reactivate it by logging in.",
   "accountDeletedTitle": "Account Deleted",
-  "accountDeletedDesc": "Your account and all its data have been permanently removed."
+  "accountDeletedDesc": "Your account and all its data have been permanently removed.",
+  "courses": "Courses",
+  "library": "Library",
+  "resources": "Resources",
+  "coursesDesc": "Interactive courses to deepen your knowledge.",
+  "libraryDesc": "A curated collection of books, articles, and lectures.",
+  "resourcesDesc": "Tools and assets to support your growth."
 }
 
     

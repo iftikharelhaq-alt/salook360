@@ -93,8 +93,10 @@ export default function Home() {
                             <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('store'); setMenuOpen(false);}}>
                                 <ShoppingBag /> {t('store')}
                             </Button>
-                             <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => { setMenuOpen(false);}}>
+                            <Button asChild variant="ghost" className="justify-start gap-3 text-base h-12">
+                              <Link href="/slooki-academy" onClick={() => setMenuOpen(false)}>
                                 <BookMarked /> {t('slook360Academy')}
+                              </Link>
                             </Button>
                              <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('settings'); setMenuOpen(false);}}>
                                 <Settings /> {t('accountSettings')}
@@ -165,8 +167,10 @@ export default function Home() {
                             <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('store'); setMenuOpen(false);}}>
                                 <ShoppingBag /> {t('store')}
                             </Button>
-                            <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => { setMenuOpen(false);}}>
+                            <Button asChild variant="ghost" className="justify-start gap-3 text-base h-12">
+                              <Link href="/slooki-academy" onClick={() => setMenuOpen(false)}>
                                 <BookMarked /> {t('slook360Academy')}
+                              </Link>
                             </Button>
                              <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('settings'); setMenuOpen(false);}}>
                                 <Settings /> {t('accountSettings')}

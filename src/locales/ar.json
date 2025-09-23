@@ -388,7 +388,13 @@
   "accountDeactivatedTitle": "تم إلغاء تنشيط الحساب",
   "accountDeactivatedDesc": "لديك 90 يومًا لإعادة تنشيطه عن طريق تسجيل الدخول.",
   "accountDeletedTitle": "تم حذف الحساب",
-  "accountDeletedDesc": "تم حذف حسابك وجميع بياناتك نهائيًا."
+  "accountDeletedDesc": "تم حذف حسابك وجميع بياناتك نهائيًا.",
+  "courses": "الدورات",
+  "library": "المكتبة",
+  "resources": "المصادر",
+  "coursesDesc": "دورات تفاعلية لتعميق معرفتك.",
+  "libraryDesc": "مجموعة منسقة من الكتب والمقالات والمحاضرات.",
+  "resourcesDesc": "أدوات وأصول لدعم نموك."
 }
 
     
