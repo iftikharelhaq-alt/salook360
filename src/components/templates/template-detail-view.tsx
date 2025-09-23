@@ -10,6 +10,7 @@ import { Button } from '../ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { useTranslation } from '@/hooks/use-translation';
+import { ScrollArea } from '../ui/scroll-area';
 
 const pillarIcons: Record<Pillar, React.ElementType> = {
   Faith: Hand,
@@ -77,14 +78,16 @@ export function TemplateDetailView({ templateId }: { templateId: string }) {
         </CardHeader>
         <CardContent>
             <h3 className="mb-4 text-lg font-semibold text-foreground">{t('stepsInThisRoutine')}</h3>
-            <ul className="space-y-4">
-                {template.steps.map(step => (
-                    <li key={step.id} className="flex items-start gap-3 text-base text-muted-foreground">
-                        <CheckCircle2 className="h-5 w-5 text-primary/50 mt-1 shrink-0" />
-                        <span>{step.text}</span>
-                    </li>
-                ))}
-            </ul>
+            <ScrollArea className="h-72">
+              <ul className="space-y-4 pr-6">
+                  {template.steps.map(step => (
+                      <li key={step.id} className="flex items-start gap-3 text-base text-muted-foreground">
+                          <CheckCircle2 className="h-5 w-5 text-primary/50 mt-1 shrink-0" />
+                          <span>{step.text}</span>
+                      </li>
+                  ))}
+              </ul>
+            </ScrollArea>
         </CardContent>
         <CardFooter className="flex items-center gap-2 p-4 border-t">
             <Button onClick={handleAddToRoutines} className="flex-1 bg-primary/90 hover:bg-primary text-primary-foreground">
