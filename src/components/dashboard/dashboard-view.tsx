@@ -3,19 +3,11 @@
 
 import Link from "next/link";
 import { DailyTip } from "./daily-tip";
-import { Routines } from "./routines";
-import Logo from "../logo";
 import { mockRoutines } from "@/lib/mock-data";
 import { Card } from "../ui/card";
-import { BookCopy, Dumbbell, Hand, Search, BookOpenCheck, ShieldCheck, HeartPulse, Salad, Check, ChevronDown, Target, BookText } from "lucide-react";
+import { BookCopy, Dumbbell, Hand, BookOpenCheck, ShieldCheck, HeartPulse, Salad, Target, BookText } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 import { WaterIntakeCard } from "./water-intake-card";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion"
 import { useTranslation } from "@/hooks/use-translation";
 import { TodoList } from "./todo-list";
 import { SalahTracker } from "./salah-tracker";
@@ -23,9 +15,6 @@ import { SalahTracker } from "./salah-tracker";
 
 export function DashboardView({ header }: { header: React.ReactNode }) {
   const { t } = useTranslation();
-  const faithRoutines = mockRoutines.filter(r => r.pillar === 'Faith');
-  const fitnessRoutines = mockRoutines.filter(r => r.pillar === 'Fitness' && r.id !== '4'); // Exclude water intake
-  const focusRoutines = mockRoutines.filter(r => r.pillar === 'Focus' && r.id !== '5'); // Exclude todo list
   const waterRoutine = mockRoutines.find(r => r.id === '4');
 
 
@@ -52,7 +41,6 @@ export function DashboardView({ header }: { header: React.ReactNode }) {
                 </TabsList>
                 <TabsContent value="faith" className="space-y-4">
                     <SalahTracker />
-                    <Routines routines={faithRoutines} pillar="Faith" />
                     <Link href="/quran">
                         <Card className="flex items-center p-4 gap-4 hover:bg-primary/5 transition-colors">
                             <div className="p-3 bg-primary/10 rounded-lg">
@@ -78,7 +66,6 @@ export function DashboardView({ header }: { header: React.ReactNode }) {
                 </TabsContent>
                 <TabsContent value="fitness" className="space-y-4">
                     {waterRoutine && <WaterIntakeCard routine={waterRoutine} />}
-                    <Routines routines={fitnessRoutines} pillar="Fitness" />
                     <Link href="/workouts">
                         <Card className="flex items-center p-4 gap-4 hover:bg-secondary/5 transition-colors">
                             <div className="p-3 bg-secondary/10 rounded-lg">
@@ -104,7 +91,6 @@ export function DashboardView({ header }: { header: React.ReactNode }) {
                 </TabsContent>
                 <TabsContent value="focus" className="space-y-4">
                     <TodoList />
-                    <Routines routines={focusRoutines} pillar="Focus" />
                      <Link href="/monthly-goal">
                         <Card className="flex items-center p-4 gap-4 hover:bg-primary/5 transition-colors">
                             <div className="p-3 bg-primary/10 rounded-lg">
