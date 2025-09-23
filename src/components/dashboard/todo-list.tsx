@@ -110,11 +110,15 @@ export function TodoList() {
             </CardHeader>
             <CardContent>
                 <ScrollArea className="h-24">
-                    <ul className="space-y-2 pr-4">
+                    <ul className="space-y-3 pr-4">
                         {tasks.map(task => (
                             <li key={task.id} className="flex items-center gap-3">
-                                <div className={cn("h-4 w-4 rounded-sm border border-primary flex-shrink-0", task.completed && "bg-primary")}/>
-                                <label className={cn("text-sm font-medium", task.completed && "line-through text-muted-foreground")}>
+                                <Checkbox 
+                                    id={`dashboard-task-${task.id}`} 
+                                    checked={task.completed} 
+                                    onCheckedChange={() => handleTaskToggle(task.id)}
+                                />
+                                <label htmlFor={`dashboard-task-${task.id}`} className={cn("text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70", task.completed && "line-through text-muted-foreground")}>
                                     {task.text}
                                 </label>
                             </li>
