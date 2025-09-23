@@ -20,7 +20,7 @@ export default function SlookiAcademyPage() {
             </Link>
         </Button>
         <h1 className="text-xl font-headline font-bold text-primary text-center flex-1">
-            {t('slook360Academy')}
+            {t('academy')}
         </h1>
          <Button variant="ghost" size="icon" className="opacity-0 cursor-default">
             <ChevronLeft className="h-6 w-6" />
