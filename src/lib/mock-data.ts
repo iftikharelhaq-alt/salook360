@@ -384,5 +384,5 @@ if (!mockRoutines.find(r => r.id === 't2')) {
     mockRoutines.push(...mockTemplates.filter(t => t.id === 't2'));
 }
 if (!mockRoutines.find(r => r.id === 'sr1')) {
-    mockRoutines.push(...mockTemplates.filter(t => t.id === 'sr1'));
+    // mockRoutines.push(...mockTemplates.filter(t => t.id === 'sr1'));
 }
