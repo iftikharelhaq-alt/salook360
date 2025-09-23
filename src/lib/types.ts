@@ -6,6 +6,10 @@ export type Step = {
   text?: string;
   completed: boolean;
   textKey?: string;
+  reminder?: {
+    time: string;
+    enabled: boolean;
+  };
 };
 
 export type Routine = {
@@ -87,7 +91,7 @@ export type SharedRoutine = {
     proposeeId: string;
     status: 'pending' | 'active' | 'completed' | 'declined';
     progress: {
-        [userId: string]: Omit<Step, 'text' | 'textKey'>[];
+        [userId: string]: Omit<Step, 'text' | 'textKey' | 'reminder'>[];
     };
 };
 
