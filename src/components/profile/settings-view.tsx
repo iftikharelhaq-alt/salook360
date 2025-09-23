@@ -4,6 +4,11 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card";
 import { NotificationSettings } from "./notification-settings";
 import { useTranslation } from "@/hooks/use-translation";
+import { PrivacySettings } from "./privacy-settings";
+import { LocationSettings } from "./location-settings";
+import { SubscriptionSettings } from "./subscription-settings";
+import { Separator } from "../ui/separator";
+import { User, MapPin, Bell, Shield, Mail } from "lucide-react";
 
 export function SettingsView({ header }: { header: React.ReactNode }) {
   const { t } = useTranslation();
@@ -12,17 +17,42 @@ export function SettingsView({ header }: { header: React.ReactNode }) {
        {header}
         <div className="p-4 md:p-6 space-y-6">
             <Card>
-                <CardHeader>
-                    <CardTitle className="font-headline">{t('appSettings')}</CardTitle>
-                    <CardDescription>{t('appSettingsDesc')}</CardDescription>
-                </CardHeader>
-            </Card>
-            <Card>
-                <CardHeader>
-                <CardTitle className="font-headline">{t('notifications')}</CardTitle>
+                <CardHeader className="flex-row items-center gap-4">
+                    <User className="h-6 w-6 text-primary" />
+                    <CardTitle className="font-headline">{t('account')}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                <NotificationSettings />
+                    <LocationSettings />
+                </CardContent>
+            </Card>
+
+            <Card>
+                <CardHeader className="flex-row items-center gap-4">
+                    <Shield className="h-6 w-6 text-primary" />
+                    <CardTitle className="font-headline">{t('privacy')}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <PrivacySettings />
+                </CardContent>
+            </Card>
+
+            <Card>
+                <CardHeader className="flex-row items-center gap-4">
+                    <Bell className="h-6 w-6 text-primary" />
+                    <CardTitle className="font-headline">{t('notifications')}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <NotificationSettings />
+                </CardContent>
+            </Card>
+
+            <Card>
+                <CardHeader className="flex-row items-center gap-4">
+                     <Mail className="h-6 w-6 text-primary" />
+                    <CardTitle className="font-headline">{t('subscriptions')}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <SubscriptionSettings />
                 </CardContent>
             </Card>
         </div>
