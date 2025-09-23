@@ -17,7 +17,7 @@ export type Routine = {
   isTemplate?: boolean;
   description?: string;
   creatorId?: string;
-  days?: string[];
+  duration?: number;
   reminderTime?: string;
 };
 
@@ -90,5 +90,7 @@ export type SharedRoutine = {
         [userId: string]: Omit<Step, 'text' | 'textKey'>[];
     };
 };
+
+    
 
     

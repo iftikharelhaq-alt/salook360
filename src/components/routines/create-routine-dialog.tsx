@@ -39,7 +39,12 @@ const pillarOptions: {value: Pillar, labelKey: string, icon: React.ElementType}[
     { value: 'Focus', labelKey: 'focus', icon: BookCopy },
 ];
 
-const dayOptions = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+const durationOptions = [
+    { value: '7', label: '7 Days' },
+    { value: '21', label: '21 Days' },
+    { value: '40', label: '40 Days' },
+    { value: 'custom', label: 'Custom' }
+];
 
 export function CreateRoutineDialog({ children, open, onOpenChange, onRoutineSet }: CreateRoutineDialogProps) {
   const { t } = useTranslation();
@@ -47,7 +52,8 @@ export function CreateRoutineDialog({ children, open, onOpenChange, onRoutineSet
   const [description, setDescription] = useState('');
   const [pillar, setPillar] = useState<Pillar>('Focus');
   const [steps, setSteps] = useState<Partial<Step>[]>([]);
-  const [selectedDays, setSelectedDays] = useState<string[]>([]);
+  const [duration, setDuration] = useState('7');
+  const [customDuration, setCustomDuration] = useState(10);
   const [setReminder, setSetReminder] = useState(false);
   const [reminderTime, setReminderTime] = useState('09:00');
   const [isPending, startTransition] = useTransition();
@@ -59,7 +65,8 @@ export function CreateRoutineDialog({ children, open, onOpenChange, onRoutineSet
         setDescription('');
         setPillar('Focus');
         setSteps([]);
-        setSelectedDays([]);
+        setDuration('7');
+        setCustomDuration(10);
         setSetReminder(false);
         setReminderTime('09:00');
     }
@@ -81,12 +88,6 @@ export function CreateRoutineDialog({ children, open, onOpenChange, onRoutineSet
     });
   };
 
-  const handleDayToggle = (day: string) => {
-    setSelectedDays(prev => 
-      prev.includes(day) ? prev.filter(d => d !== day) : [...prev, day]
-    );
-  }
-
   const handleStepChange = (index: number, text: string) => {
     const newSteps = [...steps];
     newSteps[index].text = text;
@@ -106,6 +107,12 @@ export function CreateRoutineDialog({ children, open, onOpenChange, onRoutineSet
         toast({ variant: 'destructive', description: t('fillAllFields') });
         return;
     }
+    const routineDuration = duration === 'custom' ? customDuration : parseInt(duration);
+    if (isNaN(routineDuration) || routineDuration <= 0) {
+        toast({ variant: 'destructive', description: "Please enter a valid custom duration." });
+        return;
+    }
+
     const newRoutineId = `${title.replace(/\s+/g, '-')}-${Date.now()}-${Math.random()}`;
     const newRoutine: Routine = {
         id: newRoutineId,
@@ -118,7 +125,7 @@ export function CreateRoutineDialog({ children, open, onOpenChange, onRoutineSet
             text: s.text!,
             completed: false
         })),
-        days: selectedDays,
+        duration: routineDuration,
         reminderTime: setReminder ? reminderTime : undefined,
     };
     onRoutineSet(newRoutine);
@@ -134,6 +141,7 @@ export function CreateRoutineDialog({ children, open, onOpenChange, onRoutineSet
             {t('createRoutineDesc')}
           </DialogDescription>
         </DialogHeader>
+        <ScrollArea className="max-h-[70vh] pr-6">
         <div className="grid gap-4 py-4">
             <div className="space-y-2">
                 <Label htmlFor="routine-title">{t('title')}</Label>
@@ -181,20 +189,34 @@ export function CreateRoutineDialog({ children, open, onOpenChange, onRoutineSet
               <Label>Scheduling</Label>
               <div className='p-3 rounded-lg border space-y-4'>
                  <div>
-                    <Label className="text-xs text-muted-foreground">Frequency</Label>
-                    <div className="flex justify-between gap-1 mt-1">
-                        {dayOptions.map((day, index) => (
-                            <Button 
-                                key={index} 
-                                variant={selectedDays.includes(day) ? 'default' : 'outline'}
-                                size="icon" 
-                                className="h-8 w-8 rounded-full"
-                                onClick={() => handleDayToggle(day)}
+                    <Label className="text-xs text-muted-foreground">Duration</Label>
+                     <RadioGroup 
+                        value={duration} 
+                        onValueChange={setDuration}
+                        className="grid grid-cols-4 gap-2 mt-1"
+                    >
+                        {durationOptions.map(opt => (
+                            <Label 
+                                key={opt.value}
+                                htmlFor={`duration-${opt.value}`} 
+                                className="flex items-center justify-center text-sm rounded-md border-2 border-muted bg-popover p-2 text-center hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary"
                             >
-                                {day}
-                            </Button>
+                                <RadioGroupItem value={opt.value} id={`duration-${opt.value}`} className="sr-only" />
+                                {opt.label}
+                            </Label>
                         ))}
-                    </div>
+                    </RadioGroup>
+                    {duration === 'custom' && (
+                        <div className='relative mt-2'>
+                            <Input
+                                type="number"
+                                value={customDuration}
+                                onChange={(e) => setCustomDuration(parseInt(e.target.value))}
+                                className="pr-12"
+                            />
+                            <span className="absolute inset-y-0 right-3 flex items-center text-muted-foreground text-sm">days</span>
+                        </div>
+                    )}
                 </div>
                  <div>
                     <Label className="text-xs text-muted-foreground">Notifications</Label>
@@ -244,6 +266,7 @@ export function CreateRoutineDialog({ children, open, onOpenChange, onRoutineSet
             </Button>
           </div>
         </div>
+        </ScrollArea>
         <DialogFooter>
           <Button onClick={handleSave}>{t('saveRoutine')}</Button>
         </DialogFooter>
@@ -251,3 +274,5 @@ export function CreateRoutineDialog({ children, open, onOpenChange, onRoutineSet
     </Dialog>
   );
 }
+
+    
