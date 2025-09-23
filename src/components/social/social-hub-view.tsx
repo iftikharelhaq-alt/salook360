@@ -70,16 +70,13 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
             </TabsContent>
             <TabsContent value="buddy" className="flex-1 bg-muted/20">
                  <div className="p-4 md:p-6 space-y-6">
-                    <div className="grid grid-cols-1 gap-4">
+                    <div className="grid grid-cols-3 gap-4">
                          <Sheet>
                             <SheetTrigger asChild>
-                                <Button variant="outline" className="w-full justify-start h-auto p-4 text-left">
-                                    <UserCheck className="h-6 w-6 mr-4 text-primary"/>
-                                    <div>
-                                        <h3 className="font-semibold">{t('myBuddies')}</h3>
-                                        <p className="text-xs text-muted-foreground">{t('myBuddiesDesc')}</p>
-                                    </div>
-                                </Button>
+                                <Card className="relative flex flex-col items-center justify-center p-4 text-center hover:bg-card/90 transition-colors cursor-pointer">
+                                    <UserCheck className="h-8 w-8 mb-2 text-primary"/>
+                                    <h3 className="font-semibold text-sm">{t('myBuddies')}</h3>
+                                </Card>
                             </SheetTrigger>
                             <SheetContent>
                                 <SheetHeader>
@@ -90,16 +87,13 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
                         </Sheet>
                         <Sheet>
                             <SheetTrigger asChild>
-                                <Button variant="outline" className="w-full justify-start h-auto p-4 text-left relative">
-                                    <UserPlus className="h-6 w-6 mr-4 text-primary"/>
-                                    <div>
-                                        <h3 className="font-semibold">{t('buddyRequests')}</h3>
-                                        <p className="text-xs text-muted-foreground">{t('buddyRequestsDesc')}</p>
-                                    </div>
-                                    {pendingRequestsCount > 0 && (
-                                        <Badge className="absolute top-3 right-3">{pendingRequestsCount}</Badge>
+                                <Card className="relative flex flex-col items-center justify-center p-4 text-center hover:bg-card/90 transition-colors cursor-pointer">
+                                     {pendingRequestsCount > 0 && (
+                                        <Badge className="absolute top-2 right-2 px-1.5 py-0.5 h-auto">{pendingRequestsCount}</Badge>
                                     )}
-                                </Button>
+                                    <UserPlus className="h-8 w-8 mb-2 text-primary"/>
+                                    <h3 className="font-semibold text-sm">{t('buddyRequests')}</h3>
+                                </Card>
                             </SheetTrigger>
                             <SheetContent>
                                 <SheetHeader>
@@ -110,16 +104,13 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
                         </Sheet>
                          <Sheet>
                             <SheetTrigger asChild>
-                                <Button variant="outline" className="w-full justify-start h-auto p-4 text-left relative">
-                                    <Mail className="h-6 w-6 mr-4 text-primary"/>
-                                    <div>
-                                        <h3 className="font-semibold">{t('inbox')}</h3>
-                                        <p className="text-xs text-muted-foreground">{t('inboxDesc')}</p>
-                                    </div>
+                                <Card className="relative flex flex-col items-center justify-center p-4 text-center hover:bg-card/90 transition-colors cursor-pointer">
                                     {pendingProposalsCount > 0 && (
-                                        <Badge className="absolute top-3 right-3">{pendingProposalsCount}</Badge>
+                                        <Badge className="absolute top-2 right-2 px-1.5 py-0.5 h-auto">{pendingProposalsCount}</Badge>
                                     )}
-                                </Button>
+                                    <Mail className="h-8 w-8 mb-2 text-primary"/>
+                                    <h3 className="font-semibold text-sm">{t('inbox')}</h3>
+                                </Card>
                             </SheetTrigger>
                             <SheetContent>
                                 <SheetHeader>
