@@ -1,4 +1,6 @@
 
+'use client';
+
 import { TemplateDetailView } from '@/components/templates/template-detail-view';
 import Link from 'next/link';
 import { ChevronLeft } from 'lucide-react';
@@ -15,9 +17,12 @@ export default function TemplateDetailPage({ params: { id } }: { params: { id: s
                 <ChevronLeft className="h-6 w-6" />
             </Link>
         </Button>
-        <h1 className="text-xl font-headline font-bold text-primary text-center">
+        <h1 className="text-xl font-headline font-bold text-primary text-center flex-1">
             {t('templateDetails')}
         </h1>
+        <Button variant="ghost" size="icon" className="opacity-0 cursor-default">
+            <ChevronLeft className="h-6 w-6" />
+        </Button>
       </header>
       <div className="flex-1 overflow-y-auto">
         <TemplateDetailView templateId={id} />
