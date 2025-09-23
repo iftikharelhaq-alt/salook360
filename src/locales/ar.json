@@ -7,6 +7,7 @@
   "dashboard": "لوحة التحكم",
   "profile": "الملف الشخصي",
   "store": "المتجر",
+  "slook360Academy": "أكاديمية SALOOK360",
   "accountSettings": "إعدادات الحساب",
   "language": "اللغة",
   "logOut": "تسجيل الخروج",
@@ -389,3 +390,5 @@
   "accountDeletedTitle": "تم حذف الحساب",
   "accountDeletedDesc": "تم حذف حسابك وجميع بياناتك نهائيًا."
 }
+
+    

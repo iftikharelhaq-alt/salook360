@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useState, useRef } from 'react';
-import { Home as HomeIcon, Users, User, ShoppingBag, Menu, ClipboardList, LayoutGrid, LogOut, Settings, Languages, Check } from 'lucide-react';
+import { Home as HomeIcon, Users, User, ShoppingBag, Menu, ClipboardList, LayoutGrid, LogOut, Settings, Languages, Check, BookMarked } from 'lucide-react';
 import Link from 'next/link';
 import { DashboardView } from '@/components/dashboard/dashboard-view';
 import { SocialHubView } from '@/components/social/social-hub-view';
@@ -93,6 +93,9 @@ export default function Home() {
                             <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('store'); setMenuOpen(false);}}>
                                 <ShoppingBag /> {t('store')}
                             </Button>
+                             <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => { setMenuOpen(false);}}>
+                                <BookMarked /> {t('slook360Academy')}
+                            </Button>
                              <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('settings'); setMenuOpen(false);}}>
                                 <Settings /> {t('accountSettings')}
                             </Button>
@@ -161,6 +164,9 @@ export default function Home() {
                             </Button>
                             <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('store'); setMenuOpen(false);}}>
                                 <ShoppingBag /> {t('store')}
+                            </Button>
+                            <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => { setMenuOpen(false);}}>
+                                <BookMarked /> {t('slook360Academy')}
                             </Button>
                              <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('settings'); setMenuOpen(false);}}>
                                 <Settings /> {t('accountSettings')}
@@ -290,3 +296,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
