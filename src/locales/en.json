@@ -6,7 +6,7 @@
   "socialHub": "Social Hub",
   "dashboard": "Dashboard",
   "profile": "Profile",
-  "store": "Store",
+  "store": "SALOOK360 Store",
   "slook360Academy": "SALOOK360 Academy",
   "accountSettings": "Account Settings",
   "language": "Language",
@@ -396,5 +396,7 @@
   "libraryDesc": "A curated collection of books, articles, and lectures.",
   "resourcesDesc": "Tools and assets to support your growth."
 }
+
+    
 
     

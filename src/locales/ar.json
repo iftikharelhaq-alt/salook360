@@ -6,7 +6,7 @@
   "socialHub": "المركز الاجتماعي",
   "dashboard": "لوحة التحكم",
   "profile": "الملف الشخصي",
-  "store": "المتجر",
+  "store": "متجر SALOOK360",
   "slook360Academy": "أكاديمية SALOOK360",
   "accountSettings": "إعدادات الحساب",
   "language": "اللغة",
@@ -396,5 +396,7 @@
   "libraryDesc": "مجموعة منسقة من الكتب والمقالات والمحاضرات.",
   "resourcesDesc": "أدوات وأصول لدعم نموك."
 }
+
+    
 
     
