@@ -151,6 +151,13 @@
   "defineMostImportantTask": "Clearly define your single most important task.",
   "scheduleDeepWork": "Schedule your deep work sessions in your calendar.",
   "todaysToDoList": "Today's To-Do List",
+  "manageToDoList": "Manage To-Do List",
+  "manageToDoListDesc": "Add, remove, or edit your tasks for the day.",
+  "tasks": "Tasks",
+  "newTaskPlaceholder": "Add a new task...",
+  "reminderSettings": "Reminder Settings",
+  "setReminder": "Set Reminder",
+  "saveChanges": "Save Changes",
   "planTop3Priorities": "Plan your top 3 priorities",
   "reviewYesterdaysAccomplishments": "Review yesterday's accomplishments",
   "tidyWorkspace": "Tidy up your workspace for 5 minutes",
@@ -397,7 +404,3 @@
   "libraryDesc": "A curated collection of books, articles, and lectures.",
   "resourcesDesc": "Tools and assets to support your growth."
 }
-
-    
-
-    

@@ -151,6 +151,13 @@
   "defineMostImportantTask": "اپنے سب سے اہم کام کو واضح طور پر بیان کریں۔",
   "scheduleDeepWork": "اپنے گہرے کام کے سیشن کو اپنے کیلنڈر میں شیڈول کریں۔",
   "todaysToDoList": "آج کی کرنے کی فہرست",
+  "manageToDoList": "ٹو ڈو لسٹ کا نظم کریں",
+  "manageToDoListDesc": "آج کے لیے اپنے کاموں کو شامل کریں، ہٹائیں یا ترمیم کریں۔",
+  "tasks": "کام",
+  "newTaskPlaceholder": "نیا کام شامل کریں...",
+  "reminderSettings": "یاد دہانی کی ترتیبات",
+  "setReminder": "یاد دہانی سیٹ کریں",
+  "saveChanges": "تبدیلیاں محفوظ کریں",
   "planTop3Priorities": "اپنی ٹاپ 3 ترجیحات کی منصوبہ بندی کریں۔",
   "reviewYesterdaysAccomplishments": "کل کی کامیابیوں کا جائزہ لیں۔",
   "tidyWorkspace": "اپنے کام کی جگہ کو 5 منٹ کے لیے صاف کریں۔",
@@ -384,7 +391,7 @@
   "deactivateAccount": "اکاؤنٹ غیر فعال کریں",
   "deletePermanently": "مستقل طور پر حذف کریں",
   "areYouSure": "کیا آپ بالکل یقینی ہیں؟",
-  "deleteConfirmationDesc": "یہ کارروائی آپ کے اکاؤنٹ کو مستقل طور پر حذف کر دے گی۔ اس کارروائی کو واپس نہیں لیا جا सकता۔",
+  "deleteConfirmationDesc": "یہ کارروائی آپ کے اکاؤنٹ کو مستقل طور پر حذف کر دے گی۔ اس کارروائی کو واپس نہیں لیا جا سکتا۔",
   "confirmDelete": "ہاں، میرا اکاؤنٹ حذف کریں",
   "accountDeactivatedTitle": "اکاؤنٹ غیر فعال کر دیا گیا",
   "accountDeactivatedDesc": "آپ کے پاس اسے دوبارہ فعال کرنے کے لیے 90 دن ہیں بذریعہ لاگ ان۔",
@@ -397,7 +404,3 @@
   "libraryDesc": "کتابوں، مضامین اور لیکچرز کا ایک منتخب کردہ مجموعہ۔",
   "resourcesDesc": "آپ کی ترقی کی حمایت کے لئے اوزار اور اثاثے۔"
 }
-
-    
-
-    

@@ -17,13 +17,14 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import { useTranslation } from "@/hooks/use-translation";
+import { TodoList } from "./todo-list";
 
 
 export function DashboardView({ header }: { header: React.ReactNode }) {
   const { t } = useTranslation();
   const faithRoutines = mockRoutines.filter(r => r.pillar === 'Faith');
   const fitnessRoutines = mockRoutines.filter(r => r.pillar === 'Fitness' && r.id !== '4'); // Exclude water intake
-  const focusRoutines = mockRoutines.filter(r => r.pillar === 'Focus');
+  const focusRoutines = mockRoutines.filter(r => r.pillar === 'Focus' && r.id !== '5'); // Exclude todo list
   const waterRoutine = mockRoutines.find(r => r.id === '4');
 
 
@@ -100,6 +101,7 @@ export function DashboardView({ header }: { header: React.ReactNode }) {
                     </Link>
                 </TabsContent>
                 <TabsContent value="focus" className="space-y-4">
+                    <TodoList />
                     <Routines routines={focusRoutines} pillar="Focus" />
                      <Link href="/monthly-goal">
                         <Card className="flex items-center p-4 gap-4 hover:bg-primary/5 transition-colors">

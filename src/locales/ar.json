@@ -151,6 +151,13 @@
   "defineMostImportantTask": "حدد بوضوح مهمتك الأكثر أهمية.",
   "scheduleDeepWork": "حدد جلسات عملك العميق في تقويمك.",
   "todaysToDoList": "قائمة مهام اليوم",
+  "manageToDoList": "إدارة قائمة المهام",
+  "manageToDoListDesc": "أضف أو أزل أو عدّل مهامك لليوم.",
+  "tasks": "المهام",
+  "newTaskPlaceholder": "إضافة مهمة جديدة...",
+  "reminderSettings": "إعدادات التذكير",
+  "setReminder": "ضبط التذكير",
+  "saveChanges": "حفظ التغييرات",
   "planTop3Priorities": "خطط لأولوياتك الثلاثة الأولى",
   "reviewYesterdaysAccomplishments": "راجع إنجازات الأمس",
   "tidyWorkspace": "رتب مساحة عملك لمدة 5 دقائق",
@@ -397,7 +404,3 @@
   "libraryDesc": "مجموعة منسقة من الكتب والمقالات والمحاضرات.",
   "resourcesDesc": "أدوات وأصول لدعم نموك."
 }
-
-    
-
-    
