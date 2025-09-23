@@ -24,6 +24,7 @@ import { cn } from '@/lib/utils';
 import { Progress } from '../ui/progress';
 import { useTranslation } from '@/hooks/use-translation';
 import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover';
+import { ScrollArea } from '../ui/scroll-area';
 
 
 const initialTasks: Step[] = [
@@ -105,17 +106,18 @@ export function TodoList() {
                 {hasReminders && <BellRing className="h-4 w-4 text-accent" />}
             </CardHeader>
             <CardContent>
-                <ul className="space-y-2">
-                    {tasks.slice(0,2).map(task => (
-                         <li key={task.id} className="flex items-center gap-3">
-                            <div className={cn("h-4 w-4 rounded-sm border border-primary", task.completed && "bg-primary")}/>
-                            <label className={cn("text-sm font-medium", task.completed && "line-through text-muted-foreground")}>
-                                {task.text}
-                            </label>
-                        </li>
-                    ))}
-                    {tasks.length > 2 && <li className='text-sm text-muted-foreground'>...and {tasks.length - 2} more.</li>}
-                </ul>
+                <ScrollArea className="h-24">
+                    <ul className="space-y-2 pr-4">
+                        {tasks.map(task => (
+                            <li key={task.id} className="flex items-center gap-3">
+                                <div className={cn("h-4 w-4 rounded-sm border border-primary flex-shrink-0", task.completed && "bg-primary")}/>
+                                <label className={cn("text-sm font-medium", task.completed && "line-through text-muted-foreground")}>
+                                    {task.text}
+                                </label>
+                            </li>
+                        ))}
+                    </ul>
+                </ScrollArea>
             </CardContent>
             <CardContent>
                  <div className="text-xs text-muted-foreground mb-1">{t('stepsCompleted', { completed: completedTasks, total: totalTasks })}</div>
