@@ -8,6 +8,7 @@ import { generateMilestones } from "@/ai/flows/generate-milestones";
 import { generateDiaryTip } from "@/ai/flows/generate-diary-tip";
 import { generateRoutineSteps } from "@/ai/flows/generate-routine-steps";
 import { generateDashboardTip } from "@/ai/flows/generate-dashboard-tip";
+import { generateRetentionTip } from "@/ai/flows/generate-retention-tip";
 import { chat as chatFlow } from "@/ai/flows/chat";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
@@ -57,6 +58,17 @@ export async function getDashboardTip(input: any) {
         return { tip: "Could not fetch a performance tip. Please try again later.", error: "AI Error" };
     }
 }
+
+export async function getRetentionTip(input: any) {
+    try {
+        const { tip } = await generateRetentionTip(input);
+        return { tip, error: null };
+    } catch (error) {
+        console.error(error);
+        return { tip: "We're sorry to see you go. We appreciate your feedback.", error: "AI Error" };
+    }
+}
+
 
 export async function createRoutine(language: string, prevState: any, formData: FormData) {
   const validatedFields = routineSchema.safeParse({
@@ -193,5 +205,3 @@ export async function updateSharedRoutineProgress(sharedRoutineId: string, userS
     }
     revalidatePath('/');
 }
-
-    

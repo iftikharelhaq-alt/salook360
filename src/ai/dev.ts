@@ -10,4 +10,6 @@ import '@/ai/flows/generate-diary-tip.ts';
 import '@/ai/flows/chat.ts';
 import '@/ai/flows/generate-routine-steps.ts';
 import '@/ai/flows/generate-dashboard-tip.ts';
+import '@/ai/flows/generate-retention-tip.ts';
+
 

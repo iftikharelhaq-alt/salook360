@@ -7,8 +7,8 @@ import { useTranslation } from "@/hooks/use-translation";
 import { PrivacySettings } from "./privacy-settings";
 import { LocationSettings } from "./location-settings";
 import { SubscriptionSettings } from "./subscription-settings";
-import { Separator } from "../ui/separator";
-import { User, MapPin, Bell, Shield, Mail } from "lucide-react";
+import { User, Bell, Shield, Mail, UserX } from "lucide-react";
+import { DeactivationDialog } from "./deactivation-dialog";
 
 export function SettingsView({ header }: { header: React.ReactNode }) {
   const { t } = useTranslation();
@@ -53,6 +53,17 @@ export function SettingsView({ header }: { header: React.ReactNode }) {
                 </CardHeader>
                 <CardContent>
                     <SubscriptionSettings />
+                </CardContent>
+            </Card>
+
+            <Card>
+                <CardHeader className="flex-row items-center gap-4">
+                    <UserX className="h-6 w-6 text-destructive" />
+                    <CardTitle className="font-headline text-destructive">{t('accountDeactivation')}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <p className="text-sm text-muted-foreground mb-4">{t('accountDeactivationDesc')}</p>
+                    <DeactivationDialog />
                 </CardContent>
             </Card>
         </div>
