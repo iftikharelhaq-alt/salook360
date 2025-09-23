@@ -70,56 +70,64 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
             </TabsContent>
             <TabsContent value="buddy" className="flex-1 bg-muted/20">
                  <div className="p-4 md:p-6 space-y-6">
-                    <div className="grid grid-cols-3 gap-4">
-                         <Sheet>
-                            <SheetTrigger asChild>
-                                <Card className="relative flex flex-col items-center justify-center p-4 text-center hover:bg-card/90 transition-colors cursor-pointer">
-                                    <UserCheck className="h-8 w-8 mb-2 text-primary"/>
-                                    <h3 className="font-semibold text-sm">{t('myBuddies')}</h3>
-                                </Card>
-                            </SheetTrigger>
-                            <SheetContent>
-                                <SheetHeader>
-                                    <SheetTitle className="font-headline text-primary text-2xl">{t('myBuddies')}</SheetTitle>
-                                </SheetHeader>
-                                <MyBuddies buddies={currentUser?.buddies} />
-                            </SheetContent>
-                        </Sheet>
-                        <Sheet>
-                            <SheetTrigger asChild>
-                                <Card className="relative flex flex-col items-center justify-center p-4 text-center hover:bg-card/90 transition-colors cursor-pointer">
-                                     {pendingRequestsCount > 0 && (
-                                        <Badge className="absolute top-2 right-2 px-1.5 py-0.5 h-auto">{pendingRequestsCount}</Badge>
-                                    )}
-                                    <UserPlus className="h-8 w-8 mb-2 text-primary"/>
-                                    <h3 className="font-semibold text-sm">{t('buddyRequests')}</h3>
-                                </Card>
-                            </SheetTrigger>
-                            <SheetContent>
-                                <SheetHeader>
-                                    <SheetTitle className="font-headline text-primary text-2xl">{t('buddyRequests')}</SheetTitle>
-                                </SheetHeader>
-                                <BuddyRequests requests={mockBuddyRequests} />
-                            </SheetContent>
-                        </Sheet>
-                         <Sheet>
-                            <SheetTrigger asChild>
-                                <Card className="relative flex flex-col items-center justify-center p-4 text-center hover:bg-card/90 transition-colors cursor-pointer">
-                                    {pendingProposalsCount > 0 && (
-                                        <Badge className="absolute top-2 right-2 px-1.5 py-0.5 h-auto">{pendingProposalsCount}</Badge>
-                                    )}
-                                    <Mail className="h-8 w-8 mb-2 text-primary"/>
-                                    <h3 className="font-semibold text-sm">{t('inbox')}</h3>
-                                </Card>
-                            </SheetTrigger>
-                            <SheetContent>
-                                <SheetHeader>
-                                    <SheetTitle className="font-headline text-primary text-2xl">{t('inbox')}</SheetTitle>
-                                </SheetHeader>
-                                <PendingProposals />
-                            </SheetContent>
-                        </Sheet>
-                    </div>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-lg">{t('manageConnections')}</CardTitle>
+                        </CardHeader>
+                        <CardContent className="flex justify-around items-center">
+                            <Sheet>
+                                <SheetTrigger asChild>
+                                    <div className="relative">
+                                        <Button variant="outline" size="icon" className="rounded-full h-16 w-16">
+                                            <UserCheck className="h-8 w-8 text-primary"/>
+                                        </Button>
+                                    </div>
+                                </SheetTrigger>
+                                <SheetContent>
+                                    <SheetHeader>
+                                        <SheetTitle className="font-headline text-primary text-2xl">{t('myBuddies')}</SheetTitle>
+                                    </SheetHeader>
+                                    <MyBuddies buddies={currentUser?.buddies} />
+                                </SheetContent>
+                            </Sheet>
+                            <Sheet>
+                                <SheetTrigger asChild>
+                                    <div className="relative">
+                                        <Button variant="outline" size="icon" className="rounded-full h-16 w-16">
+                                            <UserPlus className="h-8 w-8 text-primary"/>
+                                        </Button>
+                                        {pendingRequestsCount > 0 && (
+                                            <Badge className="absolute -top-1 -right-1 px-1.5 py-0.5 h-auto">{pendingRequestsCount}</Badge>
+                                        )}
+                                    </div>
+                                </SheetTrigger>
+                                <SheetContent>
+                                    <SheetHeader>
+                                        <SheetTitle className="font-headline text-primary text-2xl">{t('buddyRequests')}</SheetTitle>
+                                    </SheetHeader>
+                                    <BuddyRequests requests={mockBuddyRequests} />
+                                </SheetContent>
+                            </Sheet>
+                             <Sheet>
+                                <SheetTrigger asChild>
+                                     <div className="relative">
+                                        <Button variant="outline" size="icon" className="rounded-full h-16 w-16">
+                                            <Mail className="h-8 w-8 text-primary"/>
+                                        </Button>
+                                        {pendingProposalsCount > 0 && (
+                                            <Badge className="absolute -top-1 -right-1 px-1.5 py-0.5 h-auto">{pendingProposalsCount}</Badge>
+                                        )}
+                                    </div>
+                                </SheetTrigger>
+                                <SheetContent>
+                                    <SheetHeader>
+                                        <SheetTitle className="font-headline text-primary text-2xl">{t('inbox')}</SheetTitle>
+                                    </SheetHeader>
+                                    <PendingProposals />
+                                </SheetContent>
+                            </Sheet>
+                        </CardContent>
+                    </Card>
 
                     <ProposeRoutineDialog 
                         open={isProposeOpen}
