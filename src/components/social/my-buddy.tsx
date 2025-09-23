@@ -1,8 +1,7 @@
-
 'use client';
 
 import { useState } from 'react';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "../ui/card";
 import type { User, Routine, Step, SharedRoutine as SharedRoutineType } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Button } from "../ui/button";
@@ -11,7 +10,7 @@ import { Checkbox } from '../ui/checkbox';
 import { BookCheck, Check, Clock, Send, ThumbsUp, Users, X, XCircle, MessageCircle } from "lucide-react";
 import { Progress } from "../ui/progress";
 import { mockRoutines, mockUsers, mockSharedRoutines } from "@/lib/mock-data";
-import { cn } from "@/lib/utils";
+import { cn, getChatId } from "@/lib/utils";
 import { useTranslation } from "@/hooks/use-translation";
 import { Separator } from '../ui/separator';
 import { ScrollArea } from '../ui/scroll-area';
@@ -41,7 +40,7 @@ export function MyBuddies({ buddies }: { buddies?: User[] }) {
         <ScrollArea className="h-[calc(100vh-120px)]">
             <div className="p-4 space-y-1">
             {buddies.map(buddy => {
-                const chatId = [currentUserId, buddy.id].sort().join('_');
+                const chatId = getChatId(currentUserId, buddy.id);
                 return (
                     <div key={buddy.id} className="flex items-center gap-2 p-2 rounded-lg hover:bg-muted transition-colors">
                         <Link href={`/profile/${buddy.id}`} className="flex items-center gap-4 flex-1">
@@ -66,6 +65,45 @@ export function MyBuddies({ buddies }: { buddies?: User[] }) {
         </ScrollArea>
     );
 }
+
+export function ChatListView({ buddies }: { buddies?: User[] }) {
+    const { t } = useTranslation();
+
+    if (!buddies || buddies.length === 0) {
+         return (
+            <div className="text-center py-10 px-4 mt-4">
+                <Users className="mx-auto h-12 w-12 text-muted-foreground" />
+                <h3 className="mt-4 text-lg font-semibold text-foreground">{t('noBuddiesYet')}</h3>
+                <p className="text-sm text-muted-foreground mt-2">
+                    {t('noBuddiesYetDesc')}
+                </p>
+            </div>
+        );
+    }
+    
+    return (
+        <ScrollArea className="h-[calc(100vh-120px)]">
+            <div className="p-4 space-y-1">
+            {buddies.map(buddy => {
+                const chatId = getChatId(currentUserId, buddy.id);
+                return (
+                    <Link key={buddy.id} href={`/chat/${chatId}?buddyId=${buddy.id}`} className="flex items-center gap-4 p-2 rounded-lg hover:bg-muted transition-colors">
+                        <Avatar className="h-12 w-12">
+                            <AvatarImage src={buddy.avatarUrl} alt={buddy.name} />
+                            <AvatarFallback>{buddy.name.charAt(0)}</AvatarFallback>
+                        </Avatar>
+                        <div className='flex-1'>
+                            <p className="font-semibold">{buddy.name}</p>
+                            <p className="text-xs text-muted-foreground truncate">Start a conversation...</p>
+                        </div>
+                    </Link>
+                )
+            })}
+            </div>
+        </ScrollArea>
+    );
+}
+
 
 export function SentProposals() {
     const { t } = useTranslation();
@@ -205,8 +243,3 @@ export function PendingProposals() {
         </ScrollArea>
     )
 }
-
-    
-
-
-  

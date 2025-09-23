@@ -1,4 +1,3 @@
-
 'use client';
 
 import { mockFeed, challengeCategories, mockBuddyRequests, mockUsers, mockSharedRoutines } from "@/lib/mock-data";
@@ -6,12 +5,12 @@ import { PostCard } from "./post-card";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card";
 import { Textarea } from "../ui/textarea";
 import { Button } from "../ui/button";
-import { Send, Users, Shield, Trophy, PlusCircle, UserCheck, UserPlus, Wand2, Mail } from "lucide-react";
+import { Send, Users, Shield, Trophy, PlusCircle, UserCheck, UserPlus, Wand2, Mail, MessageSquare } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Link from "next/link";
 import { CreateChallengeDialog } from "../challenges/create-challenge-dialog";
 import { BuddyRequests } from "./buddy-requests";
-import { MyBuddies, SentProposals, PendingProposals } from "./my-buddy";
+import { MyBuddies, SentProposals, PendingProposals, ChatListView } from "./my-buddy";
 import { useTranslation } from "@/hooks/use-translation";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "../ui/sheet";
 import { Badge } from "../ui/badge";
@@ -112,18 +111,18 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
                                 <SheetTrigger asChild>
                                      <div className="relative">
                                         <Button variant="outline" size="icon" className="rounded-full h-16 w-16">
-                                            <Mail className="h-8 w-8 text-primary"/>
+                                            <MessageSquare className="h-8 w-8 text-primary"/>
                                         </Button>
-                                        {pendingProposalsCount > 0 && (
+                                        {/* {pendingProposalsCount > 0 && (
                                             <Badge className="absolute -top-1 -right-1 px-1.5 py-0.5 h-auto">{pendingProposalsCount}</Badge>
-                                        )}
+                                        )} */}
                                     </div>
                                 </SheetTrigger>
                                 <SheetContent>
                                     <SheetHeader>
-                                        <SheetTitle className="font-headline text-primary text-2xl">{t('inbox')}</SheetTitle>
+                                        <SheetTitle className="font-headline text-primary text-2xl">{t('messages')}</SheetTitle>
                                     </SheetHeader>
-                                    <PendingProposals />
+                                    <ChatListView buddies={currentUser?.buddies} />
                                 </SheetContent>
                             </Sheet>
                         </CardContent>
@@ -194,5 +193,3 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
     </div>
   );
 }
-
-    
