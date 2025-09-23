@@ -18,7 +18,7 @@ import { Bell, CheckSquare, Plus, Trash2, BellRing, Edit } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import type { Step } from '@/lib/types';
 import { Switch } from '../ui/switch';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Checkbox } from '../ui/checkbox';
 import { cn } from '@/lib/utils';
 import { Progress } from '../ui/progress';
@@ -96,17 +96,18 @@ export function TodoList() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Card className="cursor-pointer hover:border-primary transition-colors">
+        <Card>
              <CardHeader className="flex flex-row items-center justify-between pb-2">
                 <CardTitle className="text-lg font-headline flex items-center gap-2">
                     <CheckSquare className="h-5 w-5 text-primary" />
                     {t('todaysToDoList')}
                     {hasReminders && <BellRing className="h-4 w-4 text-accent" />}
                 </CardTitle>
-                <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground">
-                    <Edit className="h-4 w-4" />
-                </Button>
+                <DialogTrigger asChild>
+                    <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground">
+                        <Edit className="h-4 w-4" />
+                    </Button>
+                </DialogTrigger>
             </CardHeader>
             <CardContent>
                 <ScrollArea className="h-24">
@@ -117,7 +118,6 @@ export function TodoList() {
                                     id={`dashboard-task-${task.id}`} 
                                     checked={task.completed} 
                                     onCheckedChange={() => handleTaskToggle(task.id)}
-                                    onClick={(e) => e.stopPropagation()}
                                 />
                                 <label htmlFor={`dashboard-task-${task.id}`} className={cn("text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70", task.completed && "line-through text-muted-foreground")}>
                                     {task.text}
@@ -132,7 +132,6 @@ export function TodoList() {
                 <Progress value={progress} className="h-2" />
             </CardContent>
         </Card>
-      </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{t('manageToDoList')}</DialogTitle>
@@ -210,5 +209,3 @@ export function TodoList() {
 }
 
 export default TodoList;
-
-    
