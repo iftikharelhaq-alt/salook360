@@ -22,7 +22,7 @@ export function DiscoverView({ newTemplates = [] }: { newTemplates?: Routine[] }
     return (
         <div className="p-4 md:p-6 space-y-6">
             <div className="relative">
-                <h2 className="text-2xl font-headline text-primary mb-4">{t('allTemplates')}</h2>
+                <h2 className="text-2xl font-headline text-primary mb-4">SALOOK360 Templates</h2>
                 <div className="space-y-4">
                 {allTemplates.map((template) => {
                     const Icon = pillarIcons[template.pillar];
@@ -75,3 +75,5 @@ export function DiscoverView({ newTemplates = [] }: { newTemplates?: Routine[] }
         </div>
     );
 }
+
+    

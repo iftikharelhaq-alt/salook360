@@ -23,6 +23,96 @@ export const mockUsers: User[] = [
 
 export const mockTemplates: Routine[] = [
   {
+    id: 'founder-routine',
+    title: "The Founder's Grind: Maximize Productivity",
+    description: 'A routine for early-stage founders to stay sharp, focused, and balanced.',
+    pillar: 'Focus',
+    isTemplate: true,
+    creatorId: 'u5',
+    steps: [
+      { id: 'fr-1', text: 'Fajr & Morning Adhkar to start with intention.' },
+      { id: 'fr-2', text: 'Deep Work Block 1: Tackle the Most Important Task (90 mins).' },
+      { id: 'fr-3', text: 'Quick Workout/Walk (30 mins) to energize.' },
+      { id: 'fr-4', text: 'Dhuhr & Mindful Lunch Break (No screens).' },
+      { id: 'fr-5', text: 'Deep Work Block 2: Investor/User outreach (90 mins).' },
+      { id: 'fr-6', text: 'Asr & Strategic Review: Plan tomorrow’s MIT.' },
+      { id: 'fr-7', text: 'Family/Downtime after Maghrib. Disconnect completely.' },
+      { id: 'fr-8', text: 'Isha & Final journal entry to clear the mind for sleep.' },
+    ],
+  },
+  {
+    id: 'businessman-routine',
+    title: "The Executive's Edge",
+    description: 'For busy professionals to maintain peak performance and spiritual connection.',
+    pillar: 'Focus',
+    isTemplate: true,
+    creatorId: 'u5',
+    steps: [
+      { id: 'br-1', text: 'Fajr, Quran reading (10 mins), and plan day’s top 3 priorities.' },
+      { id: 'br-2', text: 'Review emails & delegate tasks (30 mins).' },
+      { id: 'br-3', text: 'First meeting block (max 2 hours).' },
+      { id: 'br-4', text: 'Dhuhr, followed by a 15-min walk outside.' },
+      { id: 'br-5', text: 'Focused work on a key project (60 mins).' },
+      { id: 'br-6', text: 'Asr, then handle calls and communications.' },
+      { id: 'br-7', text: 'Commute with Islamic lecture/podcast after Maghrib.' },
+      { id: 'br-8', text: 'Isha, followed by quality time with family.' },
+    ],
+  },
+  {
+    id: 'job-man-routine',
+    title: "The Professional's Plan (9-to-5)",
+    description: 'A balanced routine for professionals to excel at work and in life.',
+    pillar: 'Focus',
+    isTemplate: true,
+    creatorId: 'u5',
+    steps: [
+      { id: 'jmr-1', text: 'Fajr, Adhkar, and a healthy breakfast.' },
+      { id: 'jmr-2', text: 'Morning commute: Listen to something beneficial (Quran/podcast).' },
+      { id: 'jmr-3', text: 'Prioritize tasks for the day upon arrival at work.' },
+      { id: 'jmr-4', text: 'Dhuhr prayer on time, take a full lunch break away from the desk.' },
+      { id: 'jmr-5', text: 'Afternoon work session with short breaks.' },
+      { id: 'jmr-6', text: 'Asr prayer, then wrap up work and plan for the next day.' },
+      { id: 'jmr-7', text: 'Post-work gym or home workout (45 mins) before/after Maghrib.' },
+      { id: 'jmr-8', text: 'Isha, dinner, and an hour of screen-free relaxation before bed.' },
+    ],
+  },
+  {
+    id: 'student-routine',
+    title: "The Scholar's Schedule",
+    description: 'A student-focused routine to optimize learning and manage stress.',
+    pillar: 'Focus',
+    isTemplate: true,
+    creatorId: 'u5',
+    steps: [
+      { id: 'sr-1', text: 'Fajr & 15 mins of Quran with translation.' },
+      { id: 'sr-2', text: 'Review notes from yesterday before classes (20 mins).' },
+      { id: 'sr-3', text: 'Attend classes with full attention, take effective notes.' },
+      { id: 'sr-4', text: 'Dhuhr, have lunch, and take a 20-minute power nap.' },
+      { id: 'sr-5', text: 'Dedicated study session (2-hour block) with Pomodoro technique.' },
+      { id: 'sr-6', text: 'Asr, followed by physical activity (sports/walk).' },
+      { id: 'sr-7', text: 'Maghrib, then work on assignments or group projects.' },
+      { id: 'sr-8', text: 'Isha, then organize study materials for the next day and relax.' },
+    ],
+  },
+  {
+    id: 'homemaker-routine',
+    title: "The Homemaker's Harmony",
+    description: 'A routine to manage the home and prioritize personal well-being.',
+    pillar: 'Faith',
+    isTemplate: true,
+    creatorId: 'u5',
+    steps: [
+      { id: 'hmr-1', text: 'Fajr, Adhkar, and enjoy a quiet cup of tea/coffee.' },
+      { id: 'hmr-2', text: 'Morning Chores & Meal Prep (e.g., plan dinner).' },
+      { id: 'hmr-3', text: 'Mid-morning: Personal development (read, online course, etc.) for 45 mins.' },
+      { id: 'hmr-4', text: 'Dhuhr, followed by a 30-min home workout routine.' },
+      { id: 'hmr-5', text: 'Run errands or manage household tasks.' },
+      { id: 'hmr-6', text: 'Asr, then spend quality time on a hobby or with kids.' },
+      { id: 'hmr-7', text: 'Maghrib prayer with the family.' },
+      { id: 'hmr-8', text: 'Isha, then wind down with journaling or light reading.' },
+    ],
+  },
+  {
     id: 't1',
     title: 'Morning Athkar',
     description: 'Start your day with remembrance of Allah.',
@@ -370,3 +460,5 @@ if (!mockRoutines.find(r => r.id === 't2')) {
 if (!mockRoutines.find(r => r.id === 'sr1')) {
     // mockRoutines.push(...mockTemplates.filter(t => t.id === 'sr1'));
 }
+
+    
