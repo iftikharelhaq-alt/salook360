@@ -1,0 +1,40 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper function to check if a user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper function to generate chat ID
+    function getChatId(uid1, uid2) {
+      return uid1 < uid2 ? uid1 + '_' + uid2 : uid2 + '_' + uid1;
+    }
+
+    // Chats collection
+    match /chats/{chatId} {
+      // Allow read/write access only to the two users involved in the chat
+      allow read, write: if isAuthenticated() && (request.auth.uid in chatId.split('_'));
+
+      // Messages subcollection
+      match /messages/{messageId} {
+        // Allow create only if the sender is the authenticated user
+        allow create: if isAuthenticated() && request.resource.data.senderId == request.auth.uid;
+        
+        // Allow read only by participants of the chat
+        allow read: if isAuthenticated() && (request.auth.uid in chatId.split('_'));
+
+        // Disallow update and delete for message immutability
+        allow update, delete: if false;
+      }
+    }
+
+    // Disallow any other access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -8,7 +8,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Button } from "../ui/button";
 import Link from 'next/link';
 import { Checkbox } from '../ui/checkbox';
-import { BookCheck, Check, Clock, Send, ThumbsUp, Users, X, XCircle } from "lucide-react";
+import { BookCheck, Check, Clock, Send, ThumbsUp, Users, X, XCircle, MessageCircle } from "lucide-react";
 import { Progress } from "../ui/progress";
 import { mockRoutines, mockUsers, mockSharedRoutines } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
@@ -238,21 +238,29 @@ export function MyBuddies({ buddies }: { buddies?: User[] }) {
     
     return (
         <ScrollArea className="h-[calc(100vh-120px)]">
-            <div className="p-4 space-y-4">
-            {buddies.map(buddy => (
-                <Link key={buddy.id} href={`/profile/${buddy.id}`}>
-                    <div className="flex items-center gap-4 p-3 rounded-lg hover:bg-muted transition-colors">
-                        <Avatar className="h-12 w-12">
-                            <AvatarImage src={buddy.avatarUrl} alt={buddy.name} />
-                            <AvatarFallback>{buddy.name.charAt(0)}</AvatarFallback>
-                        </Avatar>
-                        <div>
-                             <p className="font-semibold">{buddy.name}</p>
-                             <p className="text-xs text-muted-foreground">@{buddy.name.toLowerCase().replace(' ', '')}</p>
-                        </div>
+            <div className="p-4 space-y-1">
+            {buddies.map(buddy => {
+                const chatId = [currentUserId, buddy.id].sort().join('_');
+                return (
+                    <div key={buddy.id} className="flex items-center gap-2 p-2 rounded-lg hover:bg-muted transition-colors">
+                        <Link href={`/profile/${buddy.id}`} className="flex items-center gap-4 flex-1">
+                            <Avatar className="h-12 w-12">
+                                <AvatarImage src={buddy.avatarUrl} alt={buddy.name} />
+                                <AvatarFallback>{buddy.name.charAt(0)}</AvatarFallback>
+                            </Avatar>
+                            <div>
+                                <p className="font-semibold">{buddy.name}</p>
+                                <p className="text-xs text-muted-foreground">@{buddy.name.toLowerCase().replace(' ', '')}</p>
+                            </div>
+                        </Link>
+                        <Button asChild variant="ghost" size="icon">
+                            <Link href={`/chat/${chatId}?buddyId=${buddy.id}`}>
+                                <MessageCircle className="text-primary" />
+                            </Link>
+                        </Button>
                     </div>
-                </Link>
-            ))}
+                )
+            })}
             </div>
         </ScrollArea>
     );

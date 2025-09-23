@@ -61,8 +61,13 @@ export type Challenge = {
 };
 
 export type Message = {
-  role: 'user' | 'model';
-  content: string;
+  id: string;
+  senderId: string;
+  recipientId: string;
+  encryptedText: string;
+  timestamp: Date;
+  text?: string; // Decrypted text, only available on the client
+  status: 'sent' | 'delivered' | 'read' | 'failed';
 };
 
 export type BuddyRequest = {
