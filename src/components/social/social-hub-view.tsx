@@ -70,46 +70,66 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
             </TabsContent>
             <TabsContent value="buddy" className="flex-1 bg-muted/20">
                  <div className="p-4 md:p-6 space-y-6">
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className='font-headline text-2xl'>{t('manageConnections')}</CardTitle>
-                            <CardDescription>{t('manageConnectionsDesc')}</CardDescription>
-                        </CardHeader>
-                        <CardContent className="grid grid-cols-2 gap-4">
-                            <Sheet>
-                                <SheetTrigger asChild>
-                                    <Button variant="outline" className="h-20 flex-col gap-1">
-                                        <UserCheck className="h-6 w-6 text-primary"/>
-                                        <span className="font-semibold">{t('myBuddies')}</span>
-                                    </Button>
-                                </SheetTrigger>
-                                <SheetContent>
-                                    <SheetHeader>
-                                        <SheetTitle className="font-headline text-primary text-2xl">{t('myBuddies')}</SheetTitle>
-                                    </SheetHeader>
-                                    <MyBuddies buddies={currentUser?.buddies} />
-                                </SheetContent>
-                            </Sheet>
-                            <Sheet>
-                                <SheetTrigger asChild>
-                                    <Button variant="outline" className="h-20 flex-col gap-1 relative">
-                                        {pendingRequestsCount > 0 && (
-                                            <Badge className="absolute -top-2 -right-2">{pendingRequestsCount}</Badge>
-                                        )}
-                                        <UserPlus className="h-6 w-6 text-primary"/>
-                                        <span className="font-semibold">{t('buddyRequests')}</span>
-                                    </Button>
-                                </SheetTrigger>
-                                <SheetContent>
-                                    <SheetHeader>
-                                        <SheetTitle className="font-headline text-primary text-2xl">{t('buddyRequests')}</SheetTitle>
-                                        <CardDescription>{t('buddyRequestsDesc')}</CardDescription>
-                                    </SheetHeader>
-                                    <BuddyRequests requests={mockBuddyRequests} />
-                                </SheetContent>
-                            </Sheet>
-                        </CardContent>
-                    </Card>
+                    <div className="grid grid-cols-1 gap-4">
+                         <Sheet>
+                            <SheetTrigger asChild>
+                                <Button variant="outline" className="w-full justify-start h-auto p-4 text-left">
+                                    <UserCheck className="h-6 w-6 mr-4 text-primary"/>
+                                    <div>
+                                        <h3 className="font-semibold">{t('myBuddies')}</h3>
+                                        <p className="text-xs text-muted-foreground">{t('myBuddiesDesc')}</p>
+                                    </div>
+                                </Button>
+                            </SheetTrigger>
+                            <SheetContent>
+                                <SheetHeader>
+                                    <SheetTitle className="font-headline text-primary text-2xl">{t('myBuddies')}</SheetTitle>
+                                </SheetHeader>
+                                <MyBuddies buddies={currentUser?.buddies} />
+                            </SheetContent>
+                        </Sheet>
+                        <Sheet>
+                            <SheetTrigger asChild>
+                                <Button variant="outline" className="w-full justify-start h-auto p-4 text-left relative">
+                                    <UserPlus className="h-6 w-6 mr-4 text-primary"/>
+                                    <div>
+                                        <h3 className="font-semibold">{t('buddyRequests')}</h3>
+                                        <p className="text-xs text-muted-foreground">{t('buddyRequestsDesc')}</p>
+                                    </div>
+                                    {pendingRequestsCount > 0 && (
+                                        <Badge className="absolute top-3 right-3">{pendingRequestsCount}</Badge>
+                                    )}
+                                </Button>
+                            </SheetTrigger>
+                            <SheetContent>
+                                <SheetHeader>
+                                    <SheetTitle className="font-headline text-primary text-2xl">{t('buddyRequests')}</SheetTitle>
+                                </SheetHeader>
+                                <BuddyRequests requests={mockBuddyRequests} />
+                            </SheetContent>
+                        </Sheet>
+                         <Sheet>
+                            <SheetTrigger asChild>
+                                <Button variant="outline" className="w-full justify-start h-auto p-4 text-left relative">
+                                    <Mail className="h-6 w-6 mr-4 text-primary"/>
+                                    <div>
+                                        <h3 className="font-semibold">{t('inbox')}</h3>
+                                        <p className="text-xs text-muted-foreground">{t('inboxDesc')}</p>
+                                    </div>
+                                    {pendingProposalsCount > 0 && (
+                                        <Badge className="absolute top-3 right-3">{pendingProposalsCount}</Badge>
+                                    )}
+                                </Button>
+                            </SheetTrigger>
+                            <SheetContent>
+                                <SheetHeader>
+                                    <SheetTitle className="font-headline text-primary text-2xl">{t('inbox')}</SheetTitle>
+                                </SheetHeader>
+                                <PendingProposals />
+                            </SheetContent>
+                        </Sheet>
+                    </div>
+
                     <ProposeRoutineDialog 
                         open={isProposeOpen}
                         onOpenChange={setProposeOpen}
@@ -136,25 +156,6 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
                             <SentProposals />
                         </SheetContent>
                     </Sheet>
-                    
-                    <Sheet>
-                        <SheetTrigger asChild>
-                            <Button variant="outline" className="w-full relative">
-                                {pendingProposalsCount > 0 && (
-                                    <Badge className="absolute top-0 right-0 -mt-2 -mr-2">{pendingProposalsCount}</Badge>
-                                )}
-                                <Mail className="mr-2" />
-                                {t('pendingProposals')}
-                            </Button>
-                        </SheetTrigger>
-                        <SheetContent>
-                            <SheetHeader>
-                                <SheetTitle className="font-headline text-primary text-2xl">{t('pendingProposals')}</SheetTitle>
-                            </SheetHeader>
-                            <PendingProposals />
-                        </SheetContent>
-                    </Sheet>
-
                 </div>
             </TabsContent>
             <TabsContent value="challenges" className="flex-1">
@@ -194,3 +195,5 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
     </div>
   );
 }
+
+    

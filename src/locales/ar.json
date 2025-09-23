@@ -57,13 +57,16 @@
   "challenges": "التحديات",
   "shareYourThoughts": "شارك بأفكارك...",
   "myBuddies": "رفاقي",
+  "myBuddiesDesc": "عرض والدردشة مع اتصالاتك.",
   "noBuddiesYet": "ليس لديك رفاق بعد.",
   "noBuddiesYetDesc": "اقبل طلبًا أو ابحث عن رفيق في آخر الأخبار!",
   "dayStreak": "يوم متتالي",
   "complete": "مكتمل",
   "viewGoal": "عرض الهدف",
   "buddyRequests": "طلبات الرفقة",
-  "buddyRequestsDesc": "اقبل أو ارفض طلبات التواصل مع الآخرين.",
+  "buddyRequestsDesc": "اقبل أو ارفض طلبات التواصل.",
+  "inbox": "صندوق الوارد",
+  "inboxDesc": "مراجعة مقترحات الروتين من رفاقك.",
   "noNewRequests": "لا توجد طلبات جديدة",
   "noNewRequestsDesc": "ليس لديك طلبات رفقة معلقة في الوقت الحالي.",
   "wantsToBeYourBuddy": "يريد أن يكون رفيقك",
@@ -336,3 +339,5 @@
   "yourAkhiraStock": "رصيدك للآخرة",
   "totalRecitations": "إجمالي التلاوات"
 }
+
+    

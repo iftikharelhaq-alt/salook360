@@ -57,13 +57,16 @@
   "challenges": "Challenges",
   "shareYourThoughts": "Share your thoughts...",
   "myBuddies": "My Buddies",
+  "myBuddiesDesc": "View and chat with your connections.",
   "noBuddiesYet": "You don't have any buddies yet.",
   "noBuddiesYetDesc": "Accept a request or find a buddy in the feed!",
   "dayStreak": "Day Streak",
   "complete": "Complete",
   "viewGoal": "View Goal",
   "buddyRequests": "Buddy Requests",
-  "buddyRequestsDesc": "Accept or decline requests to connect with others.",
+  "buddyRequestsDesc": "Accept or decline requests to connect.",
+  "inbox": "Inbox",
+  "inboxDesc": "Review routine proposals from your buddies.",
   "noNewRequests": "No New Requests",
   "noNewRequestsDesc": "You have no pending buddy requests at this time.",
   "wantsToBeYourBuddy": "Wants to be your buddy",
@@ -336,3 +339,5 @@
   "yourAkhiraStock": "Your Akhira Stock",
   "totalRecitations": "Total Recitations"
 }
+
+    
