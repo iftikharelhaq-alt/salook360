@@ -19,20 +19,18 @@ import { Switch } from '../ui/switch';
 import { Label } from '../ui/label';
 
 // Mock data for prayer times. In a real app, this would come from an API.
-const prayerTimesData = {
-    Fajr: '04:30',
-    Dhuhr: '13:15',
-    Asr: '16:45',
-    Maghrib: '19:00',
-    Isha: '20:30',
-};
-
-const optionalPrayers = [
-    { id: 'ishraaq', nameKey: 'ishraaq' },
-    { id: 'chasht', nameKey: 'chasht' },
-    { id: 'awabeen', nameKey: 'awabeen' },
-    { id: 'tahajjud', nameKey: 'tahajjud' },
+const salahData = [
+    { nameKey: 'tahajjud', time: '03:00', isOptional: true },
+    { nameKey: 'fajr', time: '04:30', isOptional: false },
+    { nameKey: 'ishraaq', time: '06:15', isOptional: true },
+    { nameKey: 'chasht', time: '10:00', isOptional: true },
+    { nameKey: 'dhuhr', time: '13:15', isOptional: false },
+    { nameKey: 'asr', time: '16:45', isOptional: false },
+    { nameKey: 'maghrib', time: '19:00', isOptional: false },
+    { nameKey: 'awabeen', time: '19:20', isOptional: true },
+    { nameKey: 'isha', time: '20:30', isOptional: false },
 ];
+
 
 type Prayer = {
     id: string;
@@ -48,20 +46,14 @@ export function SalahTracker() {
     const [reminders, setReminders] = useState(true);
 
     useEffect(() => {
-        const initialPrayers: Prayer[] = Object.entries(prayerTimesData).map(([name, time]) => ({
-            id: name.toLowerCase(),
-            name: t(name.toLowerCase()),
-            time,
+        const initialPrayers: Prayer[] = salahData.map(salah => ({
+            id: salah.nameKey,
+            name: t(salah.nameKey),
+            time: salah.time,
             completed: false,
-            isOptional: false,
+            isOptional: salah.isOptional,
         }));
-        const initialOptionalPrayers: Prayer[] = optionalPrayers.map(p => ({
-            id: p.id,
-            name: t(p.nameKey),
-            completed: false,
-            isOptional: true,
-        }));
-        setPrayers([...initialPrayers, ...initialOptionalPrayers]);
+        setPrayers(initialPrayers);
     }, [t]);
 
     const handlePrayerToggle = (prayerId: string) => {
