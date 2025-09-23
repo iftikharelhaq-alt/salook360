@@ -15,7 +15,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '../ui/textarea';
-import { Wand2, Trash2 } from 'lucide-react';
+import { Wand2, Trash2, Bell } from 'lucide-react';
 import { getRoutineStepsForGoal } from '@/lib/actions';
 import { useToast } from '@/hooks/use-toast';
 import type { Routine, Step, Pillar } from '@/lib/types';
@@ -23,6 +23,8 @@ import { ScrollArea } from '../ui/scroll-area';
 import { RadioGroup, RadioGroupItem } from '../ui/radio-group';
 import { BookCopy, Dumbbell, Hand } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
+import { cn } from '@/lib/utils';
+import { Switch } from '../ui/switch';
 
 interface CreateRoutineDialogProps {
   children: React.ReactNode;
@@ -37,12 +39,17 @@ const pillarOptions: {value: Pillar, labelKey: string, icon: React.ElementType}[
     { value: 'Focus', labelKey: 'focus', icon: BookCopy },
 ];
 
+const dayOptions = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+
 export function CreateRoutineDialog({ children, open, onOpenChange, onRoutineSet }: CreateRoutineDialogProps) {
   const { t } = useTranslation();
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [pillar, setPillar] = useState<Pillar>('Focus');
   const [steps, setSteps] = useState<Partial<Step>[]>([]);
+  const [selectedDays, setSelectedDays] = useState<string[]>([]);
+  const [setReminder, setSetReminder] = useState(false);
+  const [reminderTime, setReminderTime] = useState('09:00');
   const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
   
@@ -52,6 +59,9 @@ export function CreateRoutineDialog({ children, open, onOpenChange, onRoutineSet
         setDescription('');
         setPillar('Focus');
         setSteps([]);
+        setSelectedDays([]);
+        setSetReminder(false);
+        setReminderTime('09:00');
     }
   }, [open]);
 
@@ -70,6 +80,12 @@ export function CreateRoutineDialog({ children, open, onOpenChange, onRoutineSet
       }
     });
   };
+
+  const handleDayToggle = (day: string) => {
+    setSelectedDays(prev => 
+      prev.includes(day) ? prev.filter(d => d !== day) : [...prev, day]
+    );
+  }
 
   const handleStepChange = (index: number, text: string) => {
     const newSteps = [...steps];
@@ -102,6 +118,8 @@ export function CreateRoutineDialog({ children, open, onOpenChange, onRoutineSet
             text: s.text!,
             completed: false
         })),
+        days: selectedDays,
+        reminderTime: setReminder ? reminderTime : undefined,
     };
     onRoutineSet(newRoutine);
   };
@@ -158,6 +176,45 @@ export function CreateRoutineDialog({ children, open, onOpenChange, onRoutineSet
                     )
                 })}
                 </RadioGroup>
+          </div>
+           <div className='space-y-3'>
+              <Label>Scheduling</Label>
+              <div className='p-3 rounded-lg border space-y-4'>
+                 <div>
+                    <Label className="text-xs text-muted-foreground">Frequency</Label>
+                    <div className="flex justify-between gap-1 mt-1">
+                        {dayOptions.map((day, index) => (
+                            <Button 
+                                key={index} 
+                                variant={selectedDays.includes(day) ? 'default' : 'outline'}
+                                size="icon" 
+                                className="h-8 w-8 rounded-full"
+                                onClick={() => handleDayToggle(day)}
+                            >
+                                {day}
+                            </Button>
+                        ))}
+                    </div>
+                </div>
+                 <div>
+                    <Label className="text-xs text-muted-foreground">Notifications</Label>
+                     <div className="flex items-center justify-between rounded-lg border p-3 mt-1">
+                        <div className="flex items-center gap-3">
+                            <Bell className="h-5 w-5 text-primary" />
+                            <Label htmlFor="reminder-switch" className="text-base">Set Reminder</Label>
+                        </div>
+                        <Switch id="reminder-switch" checked={setReminder} onCheckedChange={setSetReminder} />
+                    </div>
+                     {setReminder && (
+                         <Input 
+                            type="time" 
+                            value={reminderTime} 
+                            onChange={(e) => setReminderTime(e.target.value)} 
+                            className="mt-2"
+                        />
+                    )}
+                 </div>
+              </div>
           </div>
           <div className='space-y-2'>
             <div className='flex justify-between items-center'>

@@ -17,6 +17,8 @@ export type Routine = {
   isTemplate?: boolean;
   description?: string;
   creatorId?: string;
+  days?: string[];
+  reminderTime?: string;
 };
 
 export type User = {
