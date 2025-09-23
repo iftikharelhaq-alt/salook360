@@ -305,8 +305,8 @@ export const mockSharedRoutines: SharedRoutine[] = [
         proposeeId: 'u5', // Proposed to me
         status: 'pending',
         progress: {
-            'u5': [],
-            'u1': []
+            ['u5']: [],
+            ['u1']: []
         }
     },
      // A routine proposed BY the current user ('u5') that is still pending
@@ -317,36 +317,8 @@ export const mockSharedRoutines: SharedRoutine[] = [
         proposeeId: 'u2', // Proposed to Bilal
         status: 'pending',
         progress: {
-            'u5': [],
-            'u2': []
-        }
-    },
-    // An active routine with a buddy
-    {
-        id: 'shr-active',
-        routineId: 'sr1', // 7-Day Quran Habit
-        proposerId: 'u2', // Proposed by Bilal
-        proposeeId: 'u5', // Proposed to me (and I accepted)
-        status: 'active',
-        progress: {
-            'u5': [ // My progress
-                { id: 'sr1-1', completed: true },
-                { id: 'sr1-2', completed: true },
-                { id: 'sr1-3', completed: false },
-                { id: 'sr1-4', completed: false },
-                { id: 'sr1-5', completed: false },
-                { id: 'sr1-6', completed: false },
-                { id: 'sr1-7', completed: false },
-            ],
-            'u2': [ // Bilal's progress
-                { id: 'sr1-1', completed: true },
-                { id: 'sr1-2', completed: true },
-                { id: 'sr1-3', completed: true },
-                { id: 'sr1-4', completed: true },
-                { id: 'sr1-5', completed: false },
-                { id: 'sr1-6', completed: false },
-                { id: 'sr1-7', completed: false },
-            ]
+            ['u5']: [],
+            ['u2']: []
         }
     },
      // A second active routine with a different buddy
@@ -381,8 +353,8 @@ export const mockSharedRoutines: SharedRoutine[] = [
         proposeeId: 'u4', // Proposed to Yusuf
         status: 'declined',
         progress: {
-            'u5': [],
-            'u4': []
+            ['u5']: [],
+            ['u4']: []
         }
     },
     // A completed routine
