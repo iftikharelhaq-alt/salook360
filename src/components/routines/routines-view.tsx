@@ -4,14 +4,15 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import type { Routine, User } from '@/lib/types';
-import { Search, Wand2 } from 'lucide-react';
+import { Search, Wand2, Users } from 'lucide-react';
 import Link from 'next/link';
 import { Card } from '../ui/card';
 import { mockTemplates, mockUsers } from '@/lib/mock-data';
 import { CreateRoutineDialog } from './create-routine-dialog';
 import { useTranslation } from '@/hooks/use-translation';
-import { SharedRoutines } from '../social/my-buddy';
+import { SharedRoutines } from '../social/shared-routines';
 import { RoutineCard } from '../dashboard/routines';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '../ui/sheet';
 
 const currentUserId = 'u5';
 
@@ -63,7 +64,20 @@ export function RoutinesView({ header }: { header: React.ReactNode }) {
                     )}
                 </div>
                 
-                <SharedRoutines />
+                 <Sheet>
+                    <SheetTrigger asChild>
+                        <Button variant="outline" className="w-full">
+                            <Users className="mr-2" />
+                            {t('sharedRoutineTracker')}
+                        </Button>
+                    </SheetTrigger>
+                    <SheetContent>
+                        <SheetHeader>
+                            <SheetTitle className="font-headline text-primary text-2xl">{t('sharedRoutineTracker')}</SheetTitle>
+                        </SheetHeader>
+                        <SharedRoutines />
+                    </SheetContent>
+                </Sheet>
 
                 <div className="relative pt-6">
                   <Link href="/discover">
