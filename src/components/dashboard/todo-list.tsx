@@ -117,6 +117,7 @@ export function TodoList() {
                                     id={`dashboard-task-${task.id}`} 
                                     checked={task.completed} 
                                     onCheckedChange={() => handleTaskToggle(task.id)}
+                                    onClick={(e) => e.stopPropagation()}
                                 />
                                 <label htmlFor={`dashboard-task-${task.id}`} className={cn("text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70", task.completed && "line-through text-muted-foreground")}>
                                     {task.text}
