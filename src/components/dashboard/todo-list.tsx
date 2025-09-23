@@ -14,7 +14,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Bell, CheckSquare, Plus, Trash2, BellRing } from 'lucide-react';
+import { Bell, CheckSquare, Plus, Trash2, BellRing, Edit } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import type { Step } from '@/lib/types';
 import { Switch } from '../ui/switch';
@@ -102,8 +102,11 @@ export function TodoList() {
                 <CardTitle className="text-lg font-headline flex items-center gap-2">
                     <CheckSquare className="h-5 w-5 text-primary" />
                     {t('todaysToDoList')}
+                    {hasReminders && <BellRing className="h-4 w-4 text-accent" />}
                 </CardTitle>
-                {hasReminders && <BellRing className="h-4 w-4 text-accent" />}
+                <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground">
+                    <Edit className="h-4 w-4" />
+                </Button>
             </CardHeader>
             <CardContent>
                 <ScrollArea className="h-24">
@@ -202,3 +205,5 @@ export function TodoList() {
 }
 
 export default TodoList;
+
+    
