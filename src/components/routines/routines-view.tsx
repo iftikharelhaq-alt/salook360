@@ -10,9 +10,7 @@ import { Card } from '../ui/card';
 import { mockTemplates, mockUsers } from '@/lib/mock-data';
 import { CreateRoutineDialog } from './create-routine-dialog';
 import { useTranslation } from '@/hooks/use-translation';
-import { SharedRoutines } from '../social/shared-routines';
 import { RoutineCard } from '../dashboard/routines';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '../ui/sheet';
 
 const currentUserId = 'u5';
 
@@ -64,20 +62,12 @@ export function RoutinesView({ header }: { header: React.ReactNode }) {
                     )}
                 </div>
                 
-                 <Sheet>
-                    <SheetTrigger asChild>
-                        <Button variant="outline" className="w-full">
-                            <Users className="mr-2" />
-                            {t('sharedRoutineTracker')}
-                        </Button>
-                    </SheetTrigger>
-                    <SheetContent>
-                        <SheetHeader>
-                            <SheetTitle className="font-headline text-primary text-2xl">{t('sharedRoutineTracker')}</SheetTitle>
-                        </SheetHeader>
-                        <SharedRoutines />
-                    </SheetContent>
-                </Sheet>
+                 <Button asChild variant="outline" className="w-full">
+                    <Link href="/shared-routines">
+                        <Users className="mr-2" />
+                        {t('sharedRoutineTracker')}
+                    </Link>
+                </Button>
 
                 <div className="relative pt-6">
                   <Link href="/discover">
