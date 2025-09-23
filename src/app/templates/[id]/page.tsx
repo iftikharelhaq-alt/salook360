@@ -6,11 +6,12 @@ import Link from 'next/link';
 import { ChevronLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useTranslation } from '@/hooks/use-translation';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 export default function TemplateDetailPage({ params: { id } }: { params: { id: string } }) {
   const { t } = useTranslation();
   return (
-    <div className="bg-background flex-1 flex flex-col">
+    <div className="bg-background flex-1 flex flex-col h-full">
        <header className="sticky top-0 bg-background/80 backdrop-blur-sm z-10 p-4 border-b flex items-center gap-4">
         <Button asChild variant="ghost" size="icon">
             <Link href="/">
@@ -24,9 +25,9 @@ export default function TemplateDetailPage({ params: { id } }: { params: { id: s
             <ChevronLeft className="h-6 w-6" />
         </Button>
       </header>
-      <div className="flex-1 overflow-y-auto">
+      <ScrollArea className="flex-1">
         <TemplateDetailView templateId={id} />
-      </div>
+      </ScrollArea>
     </div>
   );
 }
