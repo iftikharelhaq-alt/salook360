@@ -87,22 +87,6 @@ export const mockTemplates: Routine[] = [
 
 export const mockRoutines: Routine[] = [
   {
-    id: '1',
-    titleKey: 'dailySalah',
-    pillar: 'Faith',
-    steps: [
-      { id: '1-1', textKey: 'fajr' },
-      { id: '1-9', textKey: 'ishraaq' },
-      { id: '1-6', textKey: 'chasht' },
-      { id: '1-2', textKey: 'dhuhr' },
-      { id: '1-3', textKey: 'asr' },
-      { id: '1-4', textKey: 'maghrib' },
-      { id: '1-7', textKey: 'awabeen' },
-      { id: '1-5', textKey: 'isha' },
-      { id: '1-8', textKey: 'tahajjud' },
-    ],
-  },
-  {
     id: '4',
     titleKey: 'waterIntake',
     pillar: 'Fitness',

@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/accordion"
 import { useTranslation } from "@/hooks/use-translation";
 import { TodoList } from "./todo-list";
+import { SalahTracker } from "./salah-tracker";
 
 
 export function DashboardView({ header }: { header: React.ReactNode }) {
@@ -50,6 +51,7 @@ export function DashboardView({ header }: { header: React.ReactNode }) {
                     </TabsTrigger>
                 </TabsList>
                 <TabsContent value="faith" className="space-y-4">
+                    <SalahTracker />
                     <Routines routines={faithRoutines} pillar="Faith" />
                     <Link href="/quran">
                         <Card className="flex items-center p-4 gap-4 hover:bg-primary/5 transition-colors">
