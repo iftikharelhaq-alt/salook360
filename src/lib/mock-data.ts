@@ -349,6 +349,30 @@ export const mockSharedRoutines: SharedRoutine[] = [
             ]
         }
     },
+     // A second active routine with a different buddy
+    {
+        id: 'shr-active-2',
+        routineId: 't2', // Prophetic Diet Basics
+        proposerId: 'u5', // Proposed by me
+        proposeeId: 'u1', // Proposed to Aisha
+        status: 'active',
+        progress: {
+            'u5': [ // My progress for diet
+                { id: 't2-1', completed: true },
+                { id: 't2-2', completed: false },
+                { id: 't2-3', completed: false },
+                { id: 't2-4', completed: false },
+                { id: 't2-5', completed: false },
+            ],
+            'u1': [ // Aisha's progress for diet
+                { id: 't2-1', completed: true },
+                { id: 't2-2', completed: true },
+                { id: 't2-3', completed: true },
+                { id: 't2-4', completed: false },
+                { id: 't2-5', completed: false },
+            ]
+        }
+    },
     // A routine proposed BY the current user ('u5') that was declined
     {
         id: 'shr-sent-declined',
@@ -382,3 +406,11 @@ export const mockSharedRoutines: SharedRoutine[] = [
         }
     }
 ];
+
+// Add the template routines to the main routines list for demonstration
+if (!mockRoutines.find(r => r.id === 't2')) {
+    mockRoutines.push(...mockTemplates.filter(t => t.id === 't2'));
+}
+if (!mockRoutines.find(r => r.id === 'sr1')) {
+    mockRoutines.push(...mockTemplates.filter(t => t.id === 'sr1'));
+}
