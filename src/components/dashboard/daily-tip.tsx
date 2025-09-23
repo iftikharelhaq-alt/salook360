@@ -31,7 +31,7 @@ export function DailyTip() {
   }, [language]);
 
   return (
-    <Card className="bg-gradient-to-br from-primary to-green-800 text-primary-foreground border-none shadow-lg">
+    <Card className="bg-gradient-to-br from-primary to-green-800 text-primary-foreground border-none">
       <CardHeader className="flex flex-row items-center justify-between pb-2">
         <CardTitle className="text-xl font-headline flex items-center gap-2">
           <Lightbulb className="text-accent" />

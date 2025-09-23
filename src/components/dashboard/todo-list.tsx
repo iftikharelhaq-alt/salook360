@@ -91,9 +91,7 @@ export function TodoList() {
   const completedTasks = tasks.filter(t => t.completed).length;
   const totalTasks = tasks.length;
   const progress = totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 0;
-  const hasReminders = tasks.some(t => t.reminder?.enabled);
-
-
+  
   return (
     <Dialog open={open} onOpenChange={setOpen}>
         <Card>

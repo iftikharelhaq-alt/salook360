@@ -39,14 +39,13 @@ export function WaterIntakeCard({ routine: initialRoutine }: { routine: Routine 
             <CardContent>
                 <div className="grid grid-cols-4 gap-4">
                     {routine.steps.map((step, index) => (
-                        <Button
+                        <button
                             key={step.id}
-                            variant="ghost"
                             className={cn(
-                                "h-16 w-full flex items-center justify-center rounded-lg border-2 transition-all",
+                                "h-16 w-full flex items-center justify-center rounded-lg border-2 transition-all neumorphic-press",
                                 step.completed 
-                                    ? "bg-blue-100 dark:bg-blue-900 border-blue-500" 
-                                    : "bg-muted/50"
+                                    ? "bg-blue-100 dark:bg-blue-900 border-blue-500 shadow-neumorphic-inset" 
+                                    : "bg-muted/50 shadow-neumorphic"
                             )}
                             onClick={() => handleStepToggle(step.id)}
                         >
@@ -54,7 +53,7 @@ export function WaterIntakeCard({ routine: initialRoutine }: { routine: Routine 
                                 "h-8 w-8 transition-colors",
                                 step.completed ? "text-blue-500 fill-current" : "text-muted-foreground"
                             )} />
-                        </Button>
+                        </button>
                     ))}
                 </div>
             </CardContent>

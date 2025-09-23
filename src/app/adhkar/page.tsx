@@ -38,7 +38,7 @@ export default function AdhkarPage() {
         </Button>
       </header>
       <div className="flex-1 overflow-y-auto p-4 md:p-6 flex flex-col items-center space-y-6">
-        <Card className="w-full max-w-md shadow-lg">
+        <Card className="w-full max-w-md">
             <CardHeader className="text-center">
                 <CardTitle className="font-headline text-2xl text-primary">{t('ayatKarima')}</CardTitle>
                 <CardDescription className="text-xl font-arabic py-2" lang="ar" dir="rtl">
@@ -56,8 +56,8 @@ export default function AdhkarPage() {
                     disabled={count >= targetCount}
                     className="w-32 h-32 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-5xl font-bold
                                transition-all duration-300 ease-in-out
-                               shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95
-                               disabled:bg-muted disabled:text-muted-foreground disabled:scale-100"
+                               neumorphic-press
+                               disabled:bg-muted disabled:text-muted-foreground disabled:shadow-none"
                 >
                     {count}
                 </button>

@@ -14,6 +14,12 @@ export default {
         headline: ['Playfair Display', 'serif'],
         code: ['monospace'],
       },
+       boxShadow: {
+        'neumorphic': '5px 5px 10px #bec8e4, -5px -5px 10px #ffffff',
+        'neumorphic-inset': 'inset 5px 5px 10px #bec8e4, inset -5px -5px 10px #ffffff',
+        'neumorphic-dark': '5px 5px 10px #1a202c, -5px -5px 10px #2d3748',
+        'neumorphic-inset-dark': 'inset 5px 5px 10px #1a202c, inset -5px -5px 10px #2d3748',
+      },
       colors: {
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',

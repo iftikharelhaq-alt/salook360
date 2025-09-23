@@ -65,7 +65,7 @@ export function SalahTracker() {
     };
 
     return (
-        <Card>
+        <Card className='shadow-neumorphic'>
             <CardHeader className="flex flex-row items-center justify-between pb-4">
                 <CardTitle className="text-lg font-headline flex items-center gap-2">
                     <Hand className="h-5 w-5 text-primary" />
