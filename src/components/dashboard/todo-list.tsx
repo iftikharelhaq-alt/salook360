@@ -101,7 +101,6 @@ export function TodoList() {
                 <CardTitle className="text-lg font-headline flex items-center gap-2">
                     <CheckSquare className="h-5 w-5 text-primary" />
                     {t('todaysToDoList')}
-                    {hasReminders && <BellRing className="h-4 w-4 text-accent" />}
                 </CardTitle>
                 <DialogTrigger asChild>
                     <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground">
