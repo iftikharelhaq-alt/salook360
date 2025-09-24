@@ -5,30 +5,46 @@ const Logo = () => {
     <svg
       width="200"
       height="180"
-      viewBox="0 0 220 200"
+      viewBox="0 0 1000 850"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      aria-labelledby="logoTitle logoDesc"
     >
-      {/* Outer Gold Circle */}
-      <circle cx="110" cy="80" r="50" stroke="#D4AF37" strokeWidth="8" fill="none" />
+      <title id="logoTitle">SALOOK 360 Logo</title>
+      <desc id="logoDesc">A meditating figure inside a broken golden circle, above a wave, with the text SALOOK 360 and the tagline Faith, Fitness, Focus — A 360° Journey.</desc>
+      
+      {/* Ring */}
+      <path 
+        d="M 800 400 A 300 300 0 1 1 200 400" 
+        stroke="#B07913" 
+        strokeWidth="60" 
+        strokeLinecap="round"
+        fill="none" 
+      />
 
-      {/* Person Silhouette (Green) */}
-      <circle cx="110" cy="65" r="15" fill="#2E8B57" />
-      <path d="M85 80 C 95 110, 125 110, 135 80 Q 110 95, 85 80 Z" fill="#2E8B57" />
+      {/* Figure */}
+      <g id="Figure">
+        {/* Head */}
+        <circle cx="500" cy="280" r="60" fill="#315E3D" />
+        {/* Body and Legs */}
+        <path d="M500 340 C 450 420, 420 500, 350 520 C 420 500, 480 500, 500 550 C 520 500, 580 500, 650 520 C 580 500, 550 420, 500 340 Z" fill="#315E3D" />
+      </g>
+      
+      {/* Wave */}
+      <path 
+        d="M325 530 Q 500 580, 675 530 C 600 550, 400 550, 325 530 Z" 
+        fill="#426B66" 
+      />
 
-      {/* Water (Blue) */}
-      <path d="M70 105 C 90 120, 130 120, 150 105 C 130 115, 90 115, 70 105 Z" fill="#4682B4" />
-      <path d="M75 115 C 95 130, 125 130, 145 115 C 125 125, 95 125, 75 115 Z" fill="#4169E1" />
-
-      {/* Main Text */}
-      <text x="50%" y="160" dominantBaseline="middle" textAnchor="middle" fontFamily="PT Sans, sans-serif" fontSize="30" fontWeight="bold">
-        <tspan fill="#2E8B57">SALOOK</tspan>
-        <tspan fill="#D4AF37" dx="5">360</tspan>
+      {/* Primary Text */}
+      <text x="500" y="700" textAnchor="middle" fontFamily="Montserrat, Poppins, sans-serif" fontSize="120" fontWeight="600">
+        <tspan fill="#315E3D">SALOOK</tspan>
+        <tspan fill="#B07913" dx="10">360</tspan>
       </text>
-
-      {/* Tagline Text */}
-       <text x="50%" y="185" dominantBaseline="middle" textAnchor="middle" fontFamily="PT Sans, sans-serif" fontSize="12" fill="hsl(var(--muted-foreground))">
-        Faith, Fitness, Focus – A 360° Journey
+      
+      {/* Tagline */}
+      <text x="500" y="780" textAnchor="middle" fontFamily="Montserrat, Poppins, sans-serif" fontSize="48" fontWeight="400" fill="#4B6652" letterSpacing="2">
+        Faith, Fitness, Focus — A 360° Journey
       </text>
     </svg>
   );
