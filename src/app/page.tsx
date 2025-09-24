@@ -67,7 +67,7 @@ export default function Home() {
                 </SheetTrigger>
                    <SheetContent side="left" className="p-0 flex flex-col">
                       <SheetHeader className="p-4 border-b">
-                          <SheetTitle className="font-headline text-primary flex items-center gap-3">
+                          <SheetTitle className="font-headline text-primary flex items-center justify-center gap-3">
                               <Logo />
                           </SheetTitle>
                       </SheetHeader>
@@ -142,7 +142,7 @@ export default function Home() {
                 </SheetTrigger>
                   <SheetContent side="left" className="p-0 flex flex-col">
                       <SheetHeader className="p-4 border-b">
-                          <SheetTitle className="font-headline text-primary flex items-center gap-3">
+                          <SheetTitle className="font-headline text-primary flex items-center justify-center gap-3">
                               <Logo />
                           </SheetTitle>
                       </SheetHeader>
@@ -194,7 +194,8 @@ export default function Home() {
                              <Button asChild variant="ghost" className="justify-start gap-3 text-base h-12 w-full text-destructive hover:text-destructive">
                                 <Link href="/welcome">
                                     <LogOut /> {t('logOut')}
-                                </Link>
+                               
+                            </Link>
                             </Button>
                         </div>
                       </div>
@@ -302,7 +303,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
-
-    
