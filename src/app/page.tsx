@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useState, useRef } from 'react';
-import { Home as HomeIcon, Users, User, ShoppingBag, Menu, ClipboardList, LayoutGrid, LogOut, Settings, Languages, Check, BookMarked } from 'lucide-react';
+import { Home as HomeIcon, Users, User, ShoppingBag, Menu, ClipboardList, LayoutGrid, LogOut, Settings, Languages, Check, GraduationCap } from 'lucide-react';
 import Link from 'next/link';
 import { DashboardView } from '@/components/dashboard/dashboard-view';
 import { SocialHubView } from '@/components/social/social-hub-view';
@@ -95,7 +95,7 @@ export default function Home() {
                             </Button>
                             <Button asChild variant="ghost" className="justify-start gap-3 text-base h-12">
                               <Link href="/slooki-academy" onClick={() => setMenuOpen(false)}>
-                                <BookMarked /> {t('academy')}
+                                <GraduationCap /> {t('academy')}
                               </Link>
                             </Button>
                              <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('settings'); setMenuOpen(false);}}>
@@ -171,7 +171,7 @@ export default function Home() {
                             </Button>
                             <Button asChild variant="ghost" className="justify-start gap-3 text-base h-12">
                               <Link href="/slooki-academy" onClick={() => setMenuOpen(false)}>
-                                <BookMarked /> {t('academy')}
+                                <GraduationCap /> {t('academy')}
                               </Link>
                             </Button>
                              <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('settings'); setMenuOpen(false);}}>
