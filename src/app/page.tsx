@@ -117,8 +117,10 @@ export default function Home() {
                             </DropdownMenu>
                         </nav>
                         <div className="p-4 border-t">
-                            <Button variant="ghost" className="justify-start gap-3 text-base h-12 w-full text-destructive hover:text-destructive">
-                                <LogOut /> {t('logOut')}
+                            <Button asChild variant="ghost" className="justify-start gap-3 text-base h-12 w-full text-destructive hover:text-destructive">
+                                <Link href="/welcome">
+                                    <LogOut /> {t('logOut')}
+                                </Link>
                             </Button>
                         </div>
                       </div>
@@ -191,8 +193,10 @@ export default function Home() {
                             </DropdownMenu>
                         </nav>
                         <div className="p-4 border-t">
-                             <Button variant="ghost" className="justify-start gap-3 text-base h-12 w-full text-destructive hover:text-destructive">
-                                <LogOut /> {t('logOut')}
+                             <Button asChild variant="ghost" className="justify-start gap-3 text-base h-12 w-full text-destructive hover:text-destructive">
+                                <Link href="/welcome">
+                                    <LogOut /> {t('logOut')}
+                                </Link>
                             </Button>
                         </div>
                       </div>
@@ -300,7 +304,5 @@ export default function Home() {
     </div>
   );
 }
-
-    
 
     
