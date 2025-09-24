@@ -65,11 +65,10 @@ export default function Home() {
                         <Menu className="h-6 w-6" />
                     </Button>
                 </SheetTrigger>
-                   <SheetContent side="left" className="p-0">
+                   <SheetContent side="left" className="p-0 flex flex-col">
                       <SheetHeader className="p-4 border-b">
                           <SheetTitle className="font-headline text-primary flex items-center gap-3">
                               <Logo />
-                              SALOOK360
                           </SheetTitle>
                       </SheetHeader>
                       <div className="p-4">
@@ -85,7 +84,7 @@ export default function Home() {
                           </div>
                           <Separator />
                       </div>
-                      <div className="flex flex-col justify-between h-[calc(100%-200px)]">
+                      <div className="flex flex-col justify-between flex-grow">
                         <nav className="grid gap-2 px-4">
                             <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
                                 <User /> {t('profile')}
@@ -141,11 +140,10 @@ export default function Home() {
                         <Menu className="h-6 w-6" />
                     </Button>
                 </SheetTrigger>
-                  <SheetContent side="left" className="p-0">
+                  <SheetContent side="left" className="p-0 flex flex-col">
                       <SheetHeader className="p-4 border-b">
                           <SheetTitle className="font-headline text-primary flex items-center gap-3">
                               <Logo />
-                              SALOOK360
                           </SheetTitle>
                       </SheetHeader>
                       <div className="p-4">
@@ -161,7 +159,7 @@ export default function Home() {
                           </div>
                           <Separator />
                       </div>
-                      <div className="flex flex-col justify-between h-[calc(100%-200px)]">
+                      <div className="flex flex-col justify-between flex-grow">
                         <nav className="grid gap-2 px-4">
                             <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
                                 <User /> {t('profile')}
@@ -304,5 +302,7 @@ export default function Home() {
     </div>
   );
 }
+
+    
 
     
