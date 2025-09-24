@@ -154,23 +154,6 @@ export const mockTemplates: Routine[] = [
       { id: 't4-3', text: 'Turn off non-essential notifications' },
       { id: 't4-4', text: 'Read a physical book for 15 minutes' },
     ],
-  },
-    {
-    id: 'sr1',
-    titleKey: 'quranHabitChallengeTitle',
-    pillar: 'Faith',
-    creatorId: 'u3',
-    description: 'Build a consistent relationship with the Quran over 7 days with a buddy.',
-    isTemplate: true,
-    steps: [
-      { id: 'sr1-1', textKey: 'quranHabitDay1' },
-      { id: 'sr1-2', textKey: 'quranHabitDay2' },
-      { id: 'sr1-3', textKey: 'quranHabitDay3' },
-      { id: 'sr1-4', textKey: 'quranHabitDay4' },
-      { id: 'sr1-5', textKey: 'quranHabitDay5' },
-      { id: 'sr1-6', textKey: 'quranHabitDay6' },
-      { id: 'sr1-7', textKey: 'quranHabitDay7' },
-    ],
   }
 ];
 
