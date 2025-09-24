@@ -2,27 +2,16 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { ChevronLeft, Gift, Users, Award, Share2, Edit, Send } from 'lucide-react';
 import Link from 'next/link';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useTranslation } from '@/hooks/use-translation';
-import { Input } from '@/components/ui/input';
-import { useToast } from '@/hooks/use-toast';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 
-export default function ReferralsPage() {
+export default function SadaqaJariyahPage() {
   const { t } = useTranslation();
-  const { toast } = useToast();
-
-  const handleNotify = (e: React.FormEvent) => {
-    e.preventDefault();
-    toast({
-      title: "You're on the list!",
-      description: "We'll notify you as soon as the Sadaqa Jariyah program launches.",
-    });
-    (e.target as HTMLFormElement).reset();
-  }
 
   return (
     <div className="bg-background flex flex-col h-full">
@@ -40,29 +29,52 @@ export default function ReferralsPage() {
         </Button>
       </header>
       <ScrollArea className="flex-1">
-        <div className="p-4 md:p-6 flex items-center justify-center min-h-[calc(100vh-150px)]">
-           <Card className="w-full max-w-md text-center">
-                <CardHeader className="items-center">
-                    <div className='p-4 bg-accent/10 rounded-full mb-2'>
-                        <Gift className="h-12 w-12 text-accent"/>
-                    </div>
-                    <CardTitle className="font-headline text-2xl">The Ripple Effect of Goodness is Coming</CardTitle>
-                    <CardDescription>
-                        Soon, you'll be able to invite friends to share in the barakah of mindful growth, and dedicated community leaders can apply to become beacons of change. Every share, a continuous reward.
-                    </CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <p className="font-semibold mb-4">Be the first to know.</p>
-                    <form onSubmit={handleNotify} className="flex items-center gap-2">
-                        <Input type="email" placeholder="Your email address" required />
-                        <Button type="submit" size="icon">
-                            <Send className="h-4 w-4" />
-                        </Button>
-                    </form>
-                </CardContent>
-            </Card>
+        <div className="p-4 md:p-6">
+            <Tabs defaultValue="refer" className="w-full">
+                <TabsList className="grid w-full grid-cols-2">
+                    <TabsTrigger value="refer">
+                        <Users className="mr-2" /> Refer Friends
+                    </TabsTrigger>
+                    <TabsTrigger value="ambassador">
+                        <Award className="mr-2" /> Ambassador Program
+                    </TabsTrigger>
+                </TabsList>
+                <TabsContent value="refer">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Share the Barakah</CardTitle>
+                            <CardDescription>Invite friends to join SALOOK360 and earn rewards for every person who starts their journey.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <p className="text-muted-foreground text-center py-4 font-semibold">Our referral program is coming soon!</p>
+                        </CardContent>
+                        <CardFooter>
+                            <Button className="w-full" disabled>
+                                <Share2 className="mr-2 h-4 w-4" /> Get Your Invite Link
+                            </Button>
+                        </CardFooter>
+                    </Card>
+                </TabsContent>
+                <TabsContent value="ambassador">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Become a SALOOK360 Ambassador</CardTitle>
+                            <CardDescription>For creators, influencers, and community leaders. Partner with us to spread mindful growth and make a lasting impact.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <p className="text-muted-foreground text-center py-4 font-semibold">The Ambassador Program is launching soon!</p>
+                        </CardContent>
+                         <CardFooter>
+                            <Button className="w-full" disabled>
+                                <Edit className="mr-2 h-4 w-4" /> Apply Now
+                            </Button>
+                        </CardFooter>
+                    </Card>
+                </TabsContent>
+            </Tabs>
         </div>
       </ScrollArea>
     </div>
   );
 }
+
