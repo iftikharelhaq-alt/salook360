@@ -14,13 +14,15 @@ const Logo = () => {
       <desc id="logoDesc">A meditating figure inside a broken golden circle, above a wave, with the text SALOOK 360 and the tagline Faith, Fitness, Focus — A 360° Journey.</desc>
       
       {/* Ring */}
-      <path 
-        d="M 800 400 A 300 300 0 1 1 200 400" 
-        stroke="#B07913" 
-        strokeWidth="60" 
-        strokeLinecap="round"
-        fill="none" 
-      />
+      <g id="Ring">
+        <path 
+          d="M 800 400 A 300 300 0 1 1 200 400" 
+          stroke="#B07913" 
+          strokeWidth="60" 
+          strokeLinecap="round"
+          fill="none" 
+        />
+      </g>
 
       {/* Figure */}
       <g id="Figure">
@@ -31,21 +33,27 @@ const Logo = () => {
       </g>
       
       {/* Wave */}
-      <path 
-        d="M325 530 Q 500 580, 675 530 C 600 550, 400 550, 325 530 Z" 
-        fill="#426B66" 
-      />
+      <g id="Wave">
+        <path 
+          d="M325 530 Q 500 580, 675 530 C 600 550, 400 550, 325 530 Z" 
+          fill="#426B66" 
+        />
+      </g>
 
       {/* Primary Text */}
-      <text x="500" y="700" textAnchor="middle" fontFamily="Montserrat, Poppins, sans-serif" fontSize="120" fontWeight="600">
-        <tspan fill="#315E3D">SALOOK</tspan>
-        <tspan fill="#B07913" dx="10">360</tspan>
-      </text>
+      <g id="TextPrimary">
+        <text x="500" y="700" textAnchor="middle" fontFamily="Montserrat, Poppins, sans-serif" fontSize="120" fontWeight="600">
+          <tspan fill="#315E3D">SALOOK</tspan>
+          <tspan fill="#B07913" dx="10">360</tspan>
+        </text>
+      </g>
       
       {/* Tagline */}
-      <text x="500" y="780" textAnchor="middle" fontFamily="Montserrat, Poppins, sans-serif" fontSize="48" fontWeight="400" fill="#4B6652" letterSpacing="2">
-        Faith, Fitness, Focus — A 360° Journey
-      </text>
+      <g id="TextTagline">
+        <text x="500" y="780" textAnchor="middle" fontFamily="Montserrat, Poppins, sans-serif" fontSize="48" fontWeight="400" fill="#4B6652" letterSpacing="2">
+          Faith, Fitness, Focus — A 360° Journey
+        </text>
+      </g>
     </svg>
   );
 };
