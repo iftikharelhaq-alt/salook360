@@ -28,6 +28,8 @@ export type Routine = {
 export type User = {
   id: string;
   name: string;
+  fullName?: string;
+  dob?: Date;
   avatarUrl: string;
   bio?: string;
   focusPreference?: string;
@@ -98,3 +100,4 @@ export type SharedRoutine = {
     
 
     
+
