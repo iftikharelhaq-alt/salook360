@@ -8,6 +8,7 @@
   "profile": "Profile",
   "store": "Store",
   "academy": "Academy",
+  "sadaqaJariyah": "Sadaqa Jariyah",
   "accountSettings": "Account Settings",
   "language": "Language",
   "logOut": "Log Out",
@@ -404,3 +405,5 @@
   "libraryDesc": "A curated collection of books, articles, and lectures.",
   "resourcesDesc": "Tools and assets to support your growth."
 }
+
+    
