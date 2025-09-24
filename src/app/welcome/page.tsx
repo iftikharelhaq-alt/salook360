@@ -10,14 +10,12 @@ export default function WelcomePage() {
     const { t } = useTranslation();
     return (
         <div className="bg-background flex flex-col h-full justify-center items-center p-8 text-center">
-            <div className="mb-8">
+            <div className="mb-4">
                 <Logo />
             </div>
-            <h1 className="text-4xl font-headline font-bold text-primary mb-2">
-                SALOOK360
-            </h1>
+            
             <p className="text-lg text-muted-foreground mb-12 max-w-sm">
-                Your companion for mindful growth in Faith, Fitness & Focus.
+                Faith, Fitness, Focus - A 360° Journey
             </p>
 
             <div className="w-full max-w-xs space-y-4">
