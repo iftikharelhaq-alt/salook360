@@ -23,7 +23,6 @@ export default function SignUpPage() {
                         <div className="mx-auto mb-4">
                             <Logo />
                         </div>
-                        <CardTitle className="font-headline text-3xl">Join SALOOK360</CardTitle>
                         <CardDescription>Start your mindful growth journey today.</CardDescription>
                     </CardHeader>
                     <CardContent>
