@@ -36,7 +36,7 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
     <div className="bg-background flex-1 flex flex-col">
       {header}
       <div className="flex-1 overflow-y-auto">
-        <Tabs defaultValue="feed" className="w-full flex flex-col h-full">
+        <Tabs defaultValue="buddy" className="w-full flex flex-col h-full">
             <TabsList className="grid w-full grid-cols-3 sticky top-0 bg-background z-10 rounded-none">
                 <TabsTrigger value="feed">
                     <Users className="mr-2" /> {t('feed')}
@@ -77,11 +77,9 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
                         <CardContent className="flex justify-around items-center">
                             <Sheet>
                                 <SheetTrigger asChild>
-                                    <div className="relative">
-                                        <Button variant="outline" size="icon" className="rounded-full h-16 w-16">
-                                            <UserCheck className="h-8 w-8 text-primary"/>
-                                        </Button>
-                                    </div>
+                                    <Button variant="outline" size="icon" className="rounded-full h-16 w-16 border-2 border-accent hover:bg-accent/10">
+                                        <UserCheck className="h-8 w-8 text-primary"/>
+                                    </Button>
                                 </SheetTrigger>
                                 <SheetContent>
                                     <SheetHeader>
@@ -93,7 +91,7 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
                             <Sheet>
                                 <SheetTrigger asChild>
                                     <div className="relative">
-                                        <Button variant="outline" size="icon" className="rounded-full h-16 w-16">
+                                        <Button variant="outline" size="icon" className="rounded-full h-16 w-16 border-2 border-accent hover:bg-accent/10">
                                             <UserPlus className="h-8 w-8 text-primary"/>
                                         </Button>
                                         {pendingRequestsCount > 0 && (
@@ -111,7 +109,7 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
                              <Sheet>
                                 <SheetTrigger asChild>
                                      <div className="relative">
-                                        <Button variant="outline" size="icon" className="rounded-full h-16 w-16">
+                                        <Button variant="outline" size="icon" className="rounded-full h-16 w-16 border-2 border-accent hover:bg-accent/10">
                                             <MessageSquare className="h-8 w-8 text-primary"/>
                                         </Button>
                                         {/* {pendingProposalsCount > 0 && (
