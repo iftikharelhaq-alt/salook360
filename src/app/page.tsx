@@ -95,7 +95,7 @@ export default function Home() {
                             </Button>
                             <Button asChild variant="ghost" className="justify-start gap-3 text-base h-12">
                               <Link href="/slooki-academy" onClick={() => setMenuOpen(false)}>
-                                <BookMarked /> {t('slook360Academy')}
+                                <BookMarked /> {t('academy')}
                               </Link>
                             </Button>
                              <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('settings'); setMenuOpen(false);}}>
@@ -169,7 +169,7 @@ export default function Home() {
                             </Button>
                             <Button asChild variant="ghost" className="justify-start gap-3 text-base h-12">
                               <Link href="/slooki-academy" onClick={() => setMenuOpen(false)}>
-                                <BookMarked /> {t('slook360Academy')}
+                                <BookMarked /> {t('academy')}
                               </Link>
                             </Button>
                              <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('settings'); setMenuOpen(false);}}>
