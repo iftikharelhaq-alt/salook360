@@ -98,7 +98,7 @@ export default function Home() {
                               </Link>
                             </Button>
                              <Button asChild variant="ghost" className="justify-start gap-3 text-base h-12">
-                              <Link href="/referrals" onClick={() => setMenuOpen(false)}>
+                              <Link href="/sadaqa-jariyah" onClick={() => setMenuOpen(false)}>
                                 <Gift /> {t('sadaqaJariyah')}
                               </Link>
                             </Button>
@@ -178,7 +178,7 @@ export default function Home() {
                               </Link>
                             </Button>
                              <Button asChild variant="ghost" className="justify-start gap-3 text-base h-12">
-                              <Link href="/referrals" onClick={() => setMenuOpen(false)}>
+                              <Link href="/sadaqa-jariyah" onClick={() => setMenuOpen(false)}>
                                 <Gift /> {t('sadaqaJariyah')}
                               </Link>
                             </Button>
@@ -313,5 +313,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
