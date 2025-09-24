@@ -10,13 +10,9 @@ export default function WelcomePage() {
     const { t } = useTranslation();
     return (
         <div className="bg-background flex flex-col h-full justify-center items-center p-8 text-center">
-            <div className="mb-4">
+            <div className="mb-8">
                 <Logo />
             </div>
-            
-            <p className="text-lg text-muted-foreground mb-12 max-w-sm">
-                Faith, Fitness, Focus - A 360° Journey
-            </p>
 
             <div className="w-full max-w-xs space-y-4">
                 <Button asChild size="lg" className="w-full text-lg">
