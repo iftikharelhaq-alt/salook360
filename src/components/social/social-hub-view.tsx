@@ -1,3 +1,4 @@
+
 'use client';
 
 import { mockFeed, challengeCategories, mockBuddyRequests, mockUsers, mockSharedRoutines } from "@/lib/mock-data";
@@ -96,7 +97,7 @@ export function SocialHubView({ header }: { header: React.ReactNode }) {
                                             <UserPlus className="h-8 w-8 text-primary"/>
                                         </Button>
                                         {pendingRequestsCount > 0 && (
-                                            <Badge className="absolute -top-1 -right-1 px-1.5 py-0.5 h-auto">{pendingRequestsCount}</Badge>
+                                            <Badge className="absolute -top-1 -right-1 px-1.5 py-0.5 h-auto bg-accent text-accent-foreground">{pendingRequestsCount}</Badge>
                                         )}
                                     </div>
                                 </SheetTrigger>
