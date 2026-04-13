@@ -84,7 +84,7 @@ export default function Home() {
                           </div>
                           <Separator />
                       </div>
-                      <div className="flex flex-col justify-between flex-grow">
+                      <div className="flex flex-col flex-grow overflow-y-auto">
                         <nav className="grid gap-2 px-4">
                             <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
                                 <User /> {t('profile')}
@@ -120,13 +120,13 @@ export default function Home() {
                                 </DropdownMenuContent>
                             </DropdownMenu>
                         </nav>
-                        <div className="p-4 border-t">
-                            <Button asChild variant="ghost" className="justify-start gap-3 text-base h-12 w-full text-destructive hover:text-destructive">
-                                <Link href="/welcome">
-                                    <LogOut /> {t('logOut')}
-                                </Link>
-                            </Button>
-                        </div>
+                      </div>
+                      <div className="p-4 border-t mt-auto">
+                          <Button asChild variant="ghost" className="justify-start gap-3 text-base h-12 w-full text-destructive hover:text-destructive">
+                              <Link href="/welcome">
+                                  <LogOut /> {t('logOut')}
+                              </Link>
+                          </Button>
                       </div>
                   </SheetContent>
             </Sheet>
@@ -164,7 +164,7 @@ export default function Home() {
                           </div>
                           <Separator />
                       </div>
-                      <div className="flex flex-col justify-between flex-grow">
+                      <div className="flex flex-col flex-grow overflow-y-auto">
                         <nav className="grid gap-2 px-4">
                             <Button variant="ghost" className="justify-start gap-3 text-base h-12" onClick={() => {setActiveView('profile'); setMenuOpen(false);}}>
                                 <User /> {t('profile')}
@@ -200,14 +200,14 @@ export default function Home() {
                                 </DropdownMenuContent>
                             </DropdownMenu>
                         </nav>
-                        <div className="p-4 border-t">
-                             <Button asChild variant="ghost" className="justify-start gap-3 text-base h-12 w-full text-destructive hover:text-destructive">
-                                <Link href="/welcome">
-                                    <LogOut /> {t('logOut')}
-                               
-                            </Link>
-                            </Button>
-                        </div>
+                      </div>
+                      <div className="p-4 border-t mt-auto">
+                           <Button asChild variant="ghost" className="justify-start gap-3 text-base h-12 w-full text-destructive hover:text-destructive">
+                              <Link href="/welcome">
+                                  <LogOut /> {t('logOut')}
+                             
+                          </Link>
+                          </Button>
                       </div>
                   </SheetContent>
             </Sheet>
