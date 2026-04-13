@@ -13,7 +13,8 @@ import { chat as chatFlow } from "@/ai/flows/chat";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import type { Routine, Message, SharedRoutine, Step } from '@/lib/types';
-import { mockRoutines, mockSharedRoutines, mockTemplates } from "./mock-data";
+import { collection, addDoc, updateDoc, doc, serverTimestamp, increment } from "firebase/firestore";
+import { db, auth } from "@/lib/firebase";
 
 const routineSchema = z.object({
   prompt: z.string().min(10, "Please provide a more detailed prompt."),
@@ -89,24 +90,30 @@ export async function createRoutine(language: string, prevState: any, formData: 
       language: language
     });
     
-    const newRoutineId = `${title.replace(/\s+/g, '-')}-${Date.now()}-${Math.random()}`;
+    const userId = auth.currentUser?.uid || 'u5';
+    const routineSteps = steps.map((step, index) => ({ id: `step-${index}`, text: step }));
 
-    const newRoutine: Routine = {
-      id: newRoutineId,
+    // Real Firestore write for SAVING A ROUTINE
+    const docRef = await addDoc(collection(db, "routines"), {
+      userId: userId,
       title: title,
+      steps: routineSteps,
       pillar: pillar,
       description: validatedFields.data.prompt,
-      creatorId: 'u5', // Mock current user
-      steps: steps.map((step, index) => ({ id: `${newRoutineId}-step-${index}`, text: step, completed: false })),
+      createdAt: serverTimestamp(),
+    });
+
+    const newRoutine: Routine = {
+      id: docRef.id,
+      title: title,
+      pillar: pillar as any,
+      description: validatedFields.data.prompt,
+      creatorId: userId,
+      steps: routineSteps,
     };
     
-    // Add to mock data to simulate persistence
-    if (!mockTemplates.find(t => t.id === newRoutine.id)) {
-        mockTemplates.push({ ...newRoutine, isTemplate: true });
-    }
     revalidatePath('/discover');
     revalidatePath('/routines');
-
 
     return {
       error: null,
@@ -154,54 +161,114 @@ export async function chat(input: { messages: Message[] }) {
 
 // Buddy Hub Actions
 export async function proposeRoutineToBuddy(routineData: Omit<Routine, 'id'>, proposeeId: string) {
-    const newRoutineId = `routine-${Date.now()}`;
-    // Create a new routine object from the proposal data
-    const newRoutine: Routine = { ...routineData, id: newRoutineId };
+    const userId = auth.currentUser?.uid || 'u5';
     
-    // In a real app, this would be saved to a persistent 'routines' collection.
-    // For now, we add it to our in-memory mock data.
-    mockRoutines.push(newRoutine);
+    try {
+        // 1. Create the routine definition
+        const routineDoc = await addDoc(collection(db, "routines"), {
+            ...routineData,
+            userId: userId,
+            createdAt: serverTimestamp(),
+        });
 
-
-    // Create the shared routine object with a 'pending' status
-    const newSharedRoutine: SharedRoutine = {
-        id: `shared-${Date.now()}`,
-        routineId: newRoutineId,
-        proposerId: 'u5', // Mocked current user ID
-        proposeeId: proposeeId,
-        status: 'pending',
-        progress: {
-            ['u5']: newRoutine.steps.map(s => ({ id: s.id, completed: false })),
-            [proposeeId]: newRoutine.steps.map(s => ({ id: s.id, completed: false })),
-        }
-    };
-    
-    // Add the new proposal to our mock data
-    mockSharedRoutines.push(newSharedRoutine);
-    
-    revalidatePath('/'); // Revalidate home page to update social hub
+        // 2. Create the shared routine
+        await addDoc(collection(db, "shared_routines"), {
+            routineId: routineDoc.id,
+            proposerId: userId,
+            proposeeId: proposeeId,
+            status: 'pending',
+            progress: {
+                [userId]: routineData.steps.map(s => ({ id: s.id, completed: false })),
+                [proposeeId]: routineData.steps.map(s => ({ id: s.id, completed: false })),
+            },
+            createdAt: serverTimestamp(),
+        });
+        
+        revalidatePath('/');
+    } catch (e) {
+        console.error("Failed to propose routine", e);
+    }
 }
 
 export async function acceptRoutineProposal(sharedRoutineId: string) {
-    const routine = mockSharedRoutines.find(r => r.id === sharedRoutineId);
-    if (routine) {
-        routine.status = 'active';
+    try {
+        await updateDoc(doc(db, "shared_routines", sharedRoutineId), {
+            status: 'active'
+        });
+        revalidatePath('/');
+    } catch (e) {
+        console.error("Failed to accept proposal", e);
     }
-    revalidatePath('/');
 }
 
 export async function declineRoutineProposal(sharedRoutineId: string) {
-    const routine = mockSharedRoutines.find(r => r.id === sharedRoutineId);
-    if (routine) {
-        routine.status = 'declined';
+    try {
+        await updateDoc(doc(db, "shared_routines", sharedRoutineId), {
+            status: 'declined'
+        });
+        revalidatePath('/');
+    } catch (e) {
+        console.error("Failed to decline proposal", e);
     }
-revalidatePath('/');
 }
 
-export async function updateSharedRoutineProgress(sharedRoutineId: string, userSteps: Omit<Step, 'text' | 'textKey'>[]) {
-    const routine = mockSharedRoutines.find(r => r.id === sharedRoutineId);
-    if (routine) {
-        routine.progress['u5'] = userSteps; // Mock current user
+export async function updateSharedRoutineProgress(sharedRoutineId: string, userSteps: Omit<Step, 'text' | 'textKey' | 'reminder'>[]) {
+    const userId = auth.currentUser?.uid || 'u5';
+    try {
+        await updateDoc(doc(db, "shared_routines", sharedRoutineId), {
+            [`progress.${userId}`]: userSteps
+        });
+        revalidatePath('/');
+    } catch (e) {
+        console.error("Failed to update shared progress", e);
     }
+}
+
+/**
+ * CREATING A POST
+ */
+export async function createPost(postContent: string) {
+  try {
+    await addDoc(collection(db, "posts"), {
+      authorId: auth.currentUser?.uid || 'u5',
+      content: postContent,
+      createdAt: serverTimestamp(),
+      supportCount: 0,
+    });
     revalidatePath('/');
+  } catch (e) {
+    console.error("Failed to create post", e);
+  }
+}
+
+/**
+ * SUPPORTING (liking) A POST
+ */
+export async function supportPost(postId: string) {
+  try {
+    await updateDoc(doc(db, "posts", postId), {
+      supportCount: increment(1),
+    });
+    revalidatePath('/');
+  } catch (e) {
+    console.error("Failed to support post", e);
+  }
+}
+
+/**
+ * LOGGING A TRACKING ENTRY (Salah, Water, Quran, Workout)
+ */
+export async function logActivity(type: "salah" | "water" | "quran" | "workout", enteredValue: any) {
+  try {
+    await addDoc(collection(db, "logs"), {
+      userId: auth.currentUser?.uid || 'u5',
+      type: type,
+      value: enteredValue,
+      date: new Date().toISOString().split("T")[0],
+      createdAt: serverTimestamp(),
+    });
+    revalidatePath('/');
+  } catch (e) {
+    console.error("Failed to log activity", e);
+  }
 }
