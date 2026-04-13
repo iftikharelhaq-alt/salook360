@@ -1,5 +1,4 @@
-
-'use client';
+"use client";
 
 import { useState, useEffect, useRef, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
@@ -12,10 +11,13 @@ import type { Message } from '@/lib/types';
 import { MessageList } from '@/components/chat/message-list';
 import { ChatInput } from '@/components/chat/chat-input';
 import { getChatId } from '@/lib/utils';
+import { useRequireAuth } from "@/hooks/useRequireAuth";
+
 // Note: In a real app, you would get the current user from an auth context
 const currentUserId = 'u5';
 
 function ChatPageContents({ params }: { params: { chatId: string } }) {
+  const { user, loading } = useRequireAuth();
   const searchParams = useSearchParams();
   const buddyId = searchParams.get('buddyId');
 
@@ -43,6 +45,17 @@ function ChatPageContents({ params }: { params: { chatId: string } }) {
     console.log("Sending mocked message to Firestore:", newMessage);
     setMessages(prev => [...prev, newMessage]);
   };
+
+  if (loading) return (
+    <div style={{ 
+      display: "flex", 
+      alignItems: "center", 
+      justifyContent: "center", 
+      height: "100vh" 
+    }}>
+      <p>Loading...</p>
+    </div>
+  );
   
   if (!buddy) {
     return <div className="p-4 text-center">Buddy not found.</div>;
@@ -86,4 +99,3 @@ export default function ChatPage({ params }: { params: { chatId: string } }) {
         </Suspense>
     )
 }
-

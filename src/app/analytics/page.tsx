@@ -1,5 +1,4 @@
-
-'use client';
+"use client";
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -21,6 +20,7 @@ import {
 } from "@/components/ui/select"
 import { KeyMetrics } from '@/components/analytics/key-metrics';
 import { useTranslation } from '@/hooks/use-translation';
+import { useRequireAuth } from "@/hooks/useRequireAuth";
 
 
 // Mock Data - In a real app, this would come from state or a database
@@ -71,6 +71,7 @@ const dashboardTipData = {
 type ActivityFilter = 'day' | 'week' | 'month' | 'year';
 
 export default function AnalyticsPage() {
+  const { user, loading } = useRequireAuth();
   const { t } = useTranslation();
   const [activityFilter, setActivityFilter] = useState<ActivityFilter>('week');
   const [activityData, setActivityData] = useState<ActivityData[]>(weeklyActivityData);
@@ -93,6 +94,17 @@ export default function AnalyticsPage() {
         setActivityData(weeklyActivityData);
     }
   }, [activityFilter]);
+
+  if (loading) return (
+    <div style={{ 
+      display: "flex", 
+      alignItems: "center", 
+      justifyContent: "center", 
+      height: "100vh" 
+    }}>
+      <p>Loading...</p>
+    </div>
+  );
   
   return (
     <div className="bg-background flex flex-col h-full">

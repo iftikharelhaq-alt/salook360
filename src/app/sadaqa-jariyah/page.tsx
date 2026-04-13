@@ -1,5 +1,4 @@
-
-'use client';
+"use client";
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
@@ -8,10 +7,23 @@ import Link from 'next/link';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useTranslation } from '@/hooks/use-translation';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useRequireAuth } from "@/hooks/useRequireAuth";
 
 
 export default function SadaqaJariyahPage() {
+  const { user, loading } = useRequireAuth();
   const { t } = useTranslation();
+
+  if (loading) return (
+    <div style={{ 
+      display: "flex", 
+      alignItems: "center", 
+      justifyContent: "center", 
+      height: "100vh" 
+    }}>
+      <p>Loading...</p>
+    </div>
+  );
 
   return (
     <div className="bg-background flex flex-col h-full">

@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useRef } from 'react';
@@ -34,6 +33,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
 import { SettingsView } from '@/components/profile/settings-view';
 import { useTranslation } from '@/hooks/use-translation';
+import { useRequireAuth } from "@/hooks/useRequireAuth";
 
 
 type ActiveView = 'dashboard' | 'routines' | 'social' | 'profile' | 'store' | 'settings';
@@ -47,10 +47,22 @@ const mockUser = {
 };
 
 export default function Home() {
+  const { user, loading } = useRequireAuth();
   const [activeView, setActiveView] = useState<ActiveView>('dashboard');
   const [isMenuOpen, setMenuOpen] = useState(false);
   const mainContainerRef = useRef<HTMLDivElement>(null);
   const { t, setLanguage, language } = useTranslation();
+
+  if (loading) return (
+    <div style={{ 
+      display: "flex", 
+      alignItems: "center", 
+      justifyContent: "center", 
+      height: "100vh" 
+    }}>
+      <p>Loading...</p>
+    </div>
+  );
 
   const renderHeader = () => {
     const defaultHeader = (
